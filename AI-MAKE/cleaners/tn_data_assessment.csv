@@ -1,0 +1,5 @@
+vegetable,tn_records,tn_expected_days,tn_missing_pct,tn_max_gap_days,tn_n_gaps,corr_tn_national,extrapolation_score,recommended_method,verdict
+tomato,650,913,28.8,89,22,0.9002,48,long gaps → national/state imputation needed | strong national correlation → use national as reference,MODERATE — usable with careful imputation (score 48)
+onion,672,988,32.0,108,40,0.9464,45,long gaps → national/state imputation needed | strong national correlation → use national as reference,MODERATE — usable with careful imputation (score 45)
+potato,643,662,2.9,2,17,0.924,87,short gaps → linear/spline interpolation | strong national correlation → use national as reference,GOOD — suitable for modelling with minor cleaning (score 87)
+brinjal,643,662,2.9,2,17,0.1245,72,short gaps → linear/spline interpolation,GOOD — suitable for modelling with minor cleaning (score 72)

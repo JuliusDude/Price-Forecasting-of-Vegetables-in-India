@@ -1,0 +1,5 @@
+vegetable,total_days,date_start,date_end,observed_count,imputed_count,imputed_pct,price_min,price_max,price_mean
+tomato,913,2023-10-31,2026-04-30,670,243,26.6,35.21,6985.47,2388.34
+onion,988,2023-08-17,2026-04-30,692,296,30.0,32.29,7905.0,3651.0
+potato,682,2024-06-18,2026-04-30,663,19,2.8,47.4,6350.63,4147.25
+brinjal,899,2023-11-14,2026-04-30,672,227,25.3,32.3,7711.46,3175.88
