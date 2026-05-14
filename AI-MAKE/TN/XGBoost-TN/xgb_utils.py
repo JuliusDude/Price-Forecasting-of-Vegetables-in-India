@@ -183,6 +183,14 @@ def build_features(df: pd.DataFrame, lags: list[int], roll_wins: list[int]) -> p
     return feat
 
 
+def get_feature_cols(df_feat: pd.DataFrame) -> list[str]:
+    """Return only the engineered feature columns (drop raw price/arrivals)."""
+    # TUNE: if you add new columns to build_features(), they are included
+    #       automatically as long as they are not in this exclusion list.
+    exclude = {"price", "arrivals"}
+    return [c for c in df_feat.columns if c not in exclude]
+
+
 # ── Metrics ───────────────────────────────────────────────────────────────────
 
 def rmse(y_true, y_pred):

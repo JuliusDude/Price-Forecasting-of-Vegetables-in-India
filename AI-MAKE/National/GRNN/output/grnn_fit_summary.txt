@@ -1,0 +1,14 @@
+GRNN Model Summary — TN Potato Price Forecasting
+==================================================
+
+Lag (input window)  : 14 days
+Optimal σ (bandwidth): 0.039617
+Training samples    : 1542
+
+Training Metrics
+  RMSE : 25.94 Rs/Quintal
+  MAE  : 16.81 Rs/Quintal
+  MAPE : 1.48%
+
+Data period: 2021-01-01 → 2026-04-30
+Total observations: 1946
