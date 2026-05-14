@@ -1,3 +1,4 @@
+Commodity Group,Commodity,Date,Arrival Quantity 01-01-2026 to 30-04-2026,Arrival Unit,Modal Price 01-01-2026 to 30-04-2026,Price Unit
 Vegetables,Brinjal,01-01-2026,4692.94,Metric Tonnes,3504.38,Rs./Quintal
 Vegetables,Onion,01-01-2026,56224.05,Metric Tonnes,1579.01,Rs./Quintal
 Vegetables,Potato,01-01-2026,52358.38,Metric Tonnes,828.04,Rs./Quintal
@@ -478,5 +479,3 @@ Vegetables,Brinjal,30-04-2026,3609.18,Metric Tonnes,3427.32,Rs./Quintal
 Vegetables,Onion,30-04-2026,67935.82,Metric Tonnes,1052.32,Rs./Quintal
 Vegetables,Potato,30-04-2026,49007.28,Metric Tonnes,678.99,Rs./Quintal
 Vegetables,Tomato,30-04-2026,17755.73,Metric Tonnes,1760.39,Rs./Quintal
-
-
