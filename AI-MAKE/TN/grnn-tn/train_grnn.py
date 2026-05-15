@@ -178,11 +178,11 @@ def main():
     ensure_dirs()
 
     print("=" * 60)
-    print("  GRNN Training — National Potato Price Forecasting")
+    print("  GRNN Training — TN Potato Price Forecasting")
     print("=" * 60)
 
     # Load data
-    data_path = Path(__file__).resolve().parent / "data" / "N_potatoes21_26.csv"
+    data_path = Path(__file__).resolve().parent / "data" / "potato21_26.csv"
     series = load_potato(data_path)
     train, test = train_test_split(series, TRAIN_FRAC)
 

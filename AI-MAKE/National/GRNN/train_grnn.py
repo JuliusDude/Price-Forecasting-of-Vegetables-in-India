@@ -1,7 +1,7 @@
 """
 train_grnn.py
 =============
-Trains the GRNN model on TN Potato price data.
+Trains the GRNN model on National Potato price data.
 
 GIF Output — grnn_fit.gif
   Each frame shows the model fitting progressively more data (expanding window).
@@ -158,7 +158,7 @@ def build_fit_frame(
     # Footer
     fig.text(
         0.5, 0.01,
-        "TN Potato Price Forecasting  ·  GRNN Fitting  ·  Data: AGMARKET 2024–2026",
+        "National Potato Price Forecasting  ·  GRNN Fitting  ·  Data: AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -178,7 +178,7 @@ def main():
     ensure_dirs()
 
     print("=" * 60)
-    print("  GRNN Training — TN Potato Price Forecasting")
+    print("  GRNN Training — National Potato Price Forecasting")
     print("=" * 60)
 
     # Load data
@@ -290,7 +290,7 @@ def main():
     # Save summary
     summary_path = OUTPUT_DIR / "grnn_fit_summary.txt"
     with open(summary_path, "w", encoding="utf-8") as f:
-        f.write("GRNN Model Summary — TN Potato Price Forecasting\n")
+        f.write("GRNN Model Summary — National Potato Price Forecasting\n")
         f.write("=" * 50 + "\n\n")
         f.write(f"Lag (input window)  : {LAG} days\n")
         f.write(f"Optimal σ (bandwidth): {sigma:.6f}\n")

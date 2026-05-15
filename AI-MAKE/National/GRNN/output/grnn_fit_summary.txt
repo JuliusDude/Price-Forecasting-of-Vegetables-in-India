@@ -1,4 +1,4 @@
-GRNN Model Summary — TN Potato Price Forecasting
+GRNN Model Summary — National Potato Price Forecasting
 ==================================================
 
 Lag (input window)  : 14 days

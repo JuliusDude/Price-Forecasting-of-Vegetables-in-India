@@ -1,4 +1,4 @@
-XGBoost Model Summary — TN Potato Price Forecasting
+XGBoost Model Summary — National Potato Price Forecasting
 ====================================================
 
 Best hyperparameters:

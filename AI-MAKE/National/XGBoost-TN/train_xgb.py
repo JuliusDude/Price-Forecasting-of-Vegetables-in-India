@@ -1,7 +1,7 @@
 """
 train_xgb.py
 ============
-Trains an XGBoost model on TN Potato price data.
+Trains an XGBoost model on National Potato price data.
 
 What it does
 ------------
@@ -254,7 +254,7 @@ def build_fit_frame(
 
     fig.text(
         0.5, 0.01,
-        "TN Potato Price Forecasting  ·  XGBoost Fitting  ·  Data: AGMARKET 2024–2026",
+        "National Potato Price Forecasting  ·  XGBoost Fitting  ·  Data: AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
     plt.tight_layout(rect=[0, 0.03, 1, 1])
@@ -337,7 +337,7 @@ def main():
     ensure_dirs()
 
     print("=" * 60)
-    print("  XGBoost Training — TN Potato Price Forecasting")
+    print("  XGBoost Training — National Potato Price Forecasting")
     print("=" * 60)
 
     # ── Load data & build features ────────────────────────────────────────────
@@ -467,7 +467,7 @@ def main():
     # ── Save summary ───────────────────────────────────────────────────────────
     summary_path = OUTPUT_DIR / "xgb_fit_summary.txt"
     with open(summary_path, "w", encoding="utf-8") as f:
-        f.write("XGBoost Model Summary — TN Potato Price Forecasting\n")
+        f.write("XGBoost Model Summary — National Potato Price Forecasting\n")
         f.write("=" * 52 + "\n\n")
         f.write(f"Best hyperparameters:\n")
         for k, v in best_params.items():

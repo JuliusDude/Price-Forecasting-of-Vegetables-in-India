@@ -158,7 +158,7 @@ def build_wf_frame(
 
     fig.text(
         0.5, 0.005,
-        "TN Potato Price Forecasting  ·  GRNN Walk-Forward  ·  Data: AGMARKET 2024–2026",
+        "National Potato Price Forecasting  ·  GRNN Walk-Forward  ·  Data: AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -298,7 +298,7 @@ def final_forecast_plot(series: pd.Series, model: GRNN, horizon: int):
     )
 
     ax.set_title(
-        f"GRNN  ·  σ={sigma:.4f}  ·  {horizon}-Day Price Forecast  ·  TN Potato",
+        f"GRNN  ·  σ={sigma:.4f}  ·  {horizon}-Day Price Forecast  ·  National Potato",
         color=STYLE["best"], fontsize=13, fontweight="bold", pad=10,
     )
     ax.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
@@ -313,7 +313,7 @@ def final_forecast_plot(series: pd.Series, model: GRNN, horizon: int):
 
     fig.text(
         0.5, 0.01,
-        "TN Potato Price Forecasting  ·  GRNN  ·  AGMARKET 2024–2026",
+        "National Potato Price Forecasting  ·  GRNN  ·  AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -345,7 +345,7 @@ def main():
     args = parse_args()
 
     print("=" * 60)
-    print("  GRNN Walk-Forward Validation — TN Potato")
+    print("  GRNN Walk-Forward Validation — National Potato")
     print("=" * 60)
 
     # Load data using the same data file as training
