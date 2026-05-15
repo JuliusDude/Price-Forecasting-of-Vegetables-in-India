@@ -29,17 +29,17 @@ def ensure_dirs():
 # ── Dark-theme plot style (matches GRNN/ARIMA palette) ───────────────────────
 
 STYLE = {
-    "bg":       "#0f1117",
-    "panel":    "#1a1d27",
-    "text":     "#e8eaf0",
-    "subtext":  "#6b7280",
-    "grid":     "#2d3148",
-    "actual":   "#60a5fa",   # blue   — actual prices
-    "fitted":   "#f59e0b",   # amber  — XGBoost fitted
-    "forecast": "#a78bfa",   # violet — forecast line
-    "best":     "#34d399",   # green  — highlights / final frame
-    "imp":      "#fb923c",   # orange — feature importance bars
-    "shap":     "#f472b6",   # pink   — SHAP-style importance
+    "bg":       "#ffffff",
+    "panel":    "#ffffff",
+    "text":     "#000000",
+    "subtext":  "#666666",
+    "grid":     "#cccccc",
+    "actual":   "#0066cc",   # blue   — actual prices
+    "fitted":   "#ff6600",   # orange  — XGBoost fitted
+    "forecast": "#0099ff",   # bright blue — forecast line
+    "best":     "#009900",   # green  — highlights / final frame
+    "imp":      "#ff9900",   # orange — feature importance bars
+    "shap":     "#ff3366",   # red   — SHAP-style importance
 }
 
 def apply_style(fig, axes):
@@ -60,7 +60,7 @@ def apply_style(fig, axes):
 
 def load_potato(csv_path: Path | None = None) -> pd.DataFrame:
     """
-    Load TN Potato price data.
+    Load National Potato price data.
 
     Returns a DataFrame with columns:
         date (index, DatetimeIndex)
@@ -145,7 +145,7 @@ def build_features(df: pd.DataFrame, lags: list[int], roll_wins: list[int]) -> p
                 windows (3, 5) capture sharp reversals.
     Calendar  : XGBoost can learn seasonal patterns from month/quarter alone,
                 but adding a "harvest_season" binary flag (Apr-Jun, Oct-Dec)
-                often gives a meaningful lift for TN potato data.
+                often gives a meaningful lift for National potato data.
     ────────────────────────────────────────────────────────────────────────────
     """
     feat = df.copy()
@@ -171,7 +171,7 @@ def build_features(df: pd.DataFrame, lags: list[int], roll_wins: list[int]) -> p
     feat["dayofmonth"]  = feat.index.day
     feat["month"]       = feat.index.month
     feat["quarter"]     = feat.index.quarter
-    # TUNE: add a harvest-season flag for TN potatoes:
+    # TUNE: add a harvest-season flag for National potatoes:
     #   feat["harvest"] = feat.index.month.isin([4,5,6,10,11,12]).astype(int)
 
     # ── Arrivals features (if column present) ─────────────────────────────────

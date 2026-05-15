@@ -93,18 +93,18 @@ def metrics_dict(actual: np.ndarray, predicted: np.ndarray,
 # ── Plot Style ────────────────────────────────────────────────────────────────
 
 STYLE = {
-    "bg":       "#0f1117",
-    "panel":    "#1a1d27",
-    "grid":     "#2a2d3a",
-    "text":     "#e0e0e0",
-    "subtext":  "#888899",
-    "actual":   "#4fc3f7",
-    "fitted":   "#ff7043",
-    "forecast": "#66bb6a",
-    "conf":     "#66bb6a",
-    "imputed":  "#ffca28",
-    "outlier":  "#ef5350",
-    "best":     "#ab47bc",
+    "bg":       "#ffffff",
+    "panel":    "#ffffff",
+    "grid":     "#cccccc",
+    "text":     "#000000",
+    "subtext":  "#666666",
+    "actual":   "#0066cc",
+    "fitted":   "#ff6600",
+    "forecast": "#009900",
+    "conf":     "#009900",
+    "imputed":  "#ffcc00",
+    "outlier":  "#ff0000",
+    "best":     "#9900ff",
 }
 
 def apply_style(fig, ax_list):

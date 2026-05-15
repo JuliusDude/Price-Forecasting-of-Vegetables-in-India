@@ -38,16 +38,16 @@ class TrainingPlotCallback(tf.keras.callbacks.Callback):
         preds = self.model.predict(self.X_test, verbose=0)
         preds_inv = self.scaler.inverse_transform(preds.reshape(-1, 1))
 
-        plt.figure(figsize=(10, 5))
-        plt.plot(self.y_test_inv, label='Actual Price', color='blue', linewidth=1.5)
-        plt.plot(preds_inv, label=f'Predicted (Epoch {epoch+1})', color='orange', linestyle='--')
+        plt.figure(figsize=(10, 5), facecolor='white')
+        plt.plot(self.y_test_inv, label='Actual Price', color='#0066cc', linewidth=1.5)
+        plt.plot(preds_inv, label=f'Predicted (Epoch {epoch+1})', color='#ff6600', linestyle='--')
         plt.title(f'LSTM Training Progress - Epoch {epoch+1}')
         plt.xlabel('Days')
         plt.ylabel('Price (₹)')
         plt.legend(loc="upper left")
         
         frame_path = self.frames_dir / f"epoch_{epoch+1:03d}.png"
-        plt.savefig(frame_path)
+        plt.savefig(frame_path, facecolor='white', edgecolor='none')
         plt.close()
         self.frame_paths.append(frame_path)
 

@@ -5,17 +5,17 @@ import joblib
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_PATH = BASE_DIR / "data" / "raw" / "potato_prices.csv"
+DATA_PATH = BASE_DIR / "data" / "raw" / "N_potatoes21_26.csv"
 SCALER_PATH = BASE_DIR / "data" / "processed" / "scaler.pkl"
 
 
 def load_series():
     df = pd.read_csv(DATA_PATH)
 
-    df["date"] = pd.to_datetime(df["date"])
+    df["date"] = pd.to_datetime(df["date"], format="%d-%m-%Y")
     df = df.sort_values("date")
 
-    prices = df["price"].values.reshape(-1, 1)
+    prices = df["price_rs_per_quintal"].values.reshape(-1, 1)
 
     scaler = MinMaxScaler()
     scaled = scaler.fit_transform(prices)

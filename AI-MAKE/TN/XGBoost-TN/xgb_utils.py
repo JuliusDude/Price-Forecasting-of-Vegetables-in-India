@@ -29,17 +29,17 @@ def ensure_dirs():
 # ── Dark-theme plot style (matches GRNN/ARIMA palette) ───────────────────────
 
 STYLE = {
-    "bg":       "#0f1117",
-    "panel":    "#1a1d27",
-    "text":     "#e8eaf0",
-    "subtext":  "#6b7280",
-    "grid":     "#2d3148",
-    "actual":   "#60a5fa",   # blue   — actual prices
-    "fitted":   "#f59e0b",   # amber  — XGBoost fitted
-    "forecast": "#a78bfa",   # violet — forecast line
-    "best":     "#34d399",   # green  — highlights / final frame
-    "imp":      "#fb923c",   # orange — feature importance bars
-    "shap":     "#f472b6",   # pink   — SHAP-style importance
+    "bg":       "#ffffff",
+    "panel":    "#ffffff",
+    "text":     "#000000",
+    "subtext":  "#666666",
+    "grid":     "#cccccc",
+    "actual":   "#0066cc",   # blue   — actual prices
+    "fitted":   "#ff6600",   # orange  — XGBoost fitted
+    "forecast": "#0099ff",   # bright blue — forecast line
+    "best":     "#009900",   # green  — highlights / final frame
+    "imp":      "#ff9900",   # orange — feature importance bars
+    "shap":     "#ff3366",   # red   — SHAP-style importance
 }
 
 def apply_style(fig, axes):

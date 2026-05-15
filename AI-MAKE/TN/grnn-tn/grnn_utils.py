@@ -29,16 +29,16 @@ def ensure_dirs():
 # ── Style (matches ARIMA dark theme) ─────────────────────────────────────────
 
 STYLE = {
-    "bg":       "#0f1117",
-    "panel":    "#1a1d27",
-    "text":     "#e8eaf0",
-    "subtext":  "#6b7280",
-    "grid":     "#2d3148",
-    "actual":   "#60a5fa",   # blue  — actual prices
-    "fitted":   "#f59e0b",   # amber — GRNN fitted
-    "forecast": "#a78bfa",   # violet — forecast
-    "best":     "#34d399",   # green — highlights
-    "sigma":    "#fb7185",   # rose  — sigma band
+    "bg":       "#ffffff",
+    "panel":    "#ffffff",
+    "text":     "#000000",
+    "subtext":  "#666666",
+    "grid":     "#cccccc",
+    "actual":   "#0066cc",   # blue  — actual prices
+    "fitted":   "#ff6600",   # orange — GRNN fitted
+    "forecast": "#0099ff",   # bright blue — forecast
+    "best":     "#009900",   # green — highlights
+    "sigma":    "#ff0000",   # red  — sigma band
 }
 
 def apply_style(fig, axes):

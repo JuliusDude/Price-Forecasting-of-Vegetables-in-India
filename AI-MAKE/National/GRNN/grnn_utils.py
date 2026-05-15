@@ -29,16 +29,16 @@ def ensure_dirs():
 # ── Style (matches ARIMA dark theme) ─────────────────────────────────────────
 
 STYLE = {
-    "bg":       "#0f1117",
-    "panel":    "#1a1d27",
-    "text":     "#e8eaf0",
-    "subtext":  "#6b7280",
-    "grid":     "#2d3148",
-    "actual":   "#60a5fa",   # blue  — actual prices
-    "fitted":   "#f59e0b",   # amber — GRNN fitted
-    "forecast": "#a78bfa",   # violet — forecast
-    "best":     "#34d399",   # green — highlights
-    "sigma":    "#fb7185",   # rose  — sigma band
+    "bg":       "#ffffff",
+    "panel":    "#ffffff",
+    "text":     "#000000",
+    "subtext":  "#666666",
+    "grid":     "#cccccc",
+    "actual":   "#0066cc",   # blue  — actual prices
+    "fitted":   "#ff6600",   # orange — GRNN fitted
+    "forecast": "#0099ff",   # bright blue — forecast
+    "best":     "#009900",   # green — highlights
+    "sigma":    "#ff0000",   # red  — sigma band
 }
 
 def apply_style(fig, axes):
@@ -54,7 +54,7 @@ def apply_style(fig, axes):
         ax.grid(True, color=STYLE["grid"], linewidth=0.5, alpha=0.6)
 
 
-# ── Synthetic TN Potato data generator ───────────────────────────────────────
+# ── Synthetic National Potato data generator ───────────────────────────────────────
 
 def _generate_synthetic_potato_prices(
     start: str = "2024-01-01",
@@ -62,7 +62,7 @@ def _generate_synthetic_potato_prices(
     seed:  int = 42,
 ) -> pd.Series:
     """
-    Generate realistic synthetic TN potato prices (Rs/Quintal).
+    Generate realistic synthetic National potato prices (Rs/Quintal).
     Incorporates:
       - Seasonal cycle (harvest dips Apr–Jun, Oct–Dec; peak Jul–Sep, Jan–Mar)
       - Long-term upward trend (~8% per year)
@@ -79,7 +79,7 @@ def _generate_synthetic_potato_prices(
     # Trend (slow upward)
     trend = np.linspace(0, base * 0.18, n)
 
-    # Annual seasonality (two harvest seasons in TN)
+    # Annual seasonality (two harvest seasons in National)
     t = np.arange(n) / 365.25
     seasonal = (
         -300 * np.sin(2 * np.pi * t)               # main season
@@ -116,12 +116,12 @@ def _generate_synthetic_potato_prices(
 
 def load_potato(csv_path: Path | None = None) -> pd.Series:
     """
-    Load TN Potato price series. If a CSV exists at csv_path (or
-    data/tn_potato_prices.csv), load it. Otherwise generate synthetic data.
+    Load National Potato price series. If a CSV exists at csv_path (or
+    data/National_potato_prices.csv), load it. Otherwise generate synthetic data.
 
     Expected CSV columns: date (DD-MM-YYYY), price_rs_per_quintal
     """
-    default_csv = DATA_DIR / "tn_potato_prices.csv"
+    default_csv = DATA_DIR / "National_potato_prices.csv"
     target = csv_path or default_csv
 
     if target.exists():
@@ -140,14 +140,14 @@ def load_potato(csv_path: Path | None = None) -> pd.Series:
         # Handle any date parsing failures by filtering valid dates
         if df.index.isna().any():
             print(f"[data] Warning: {df.index.isna().sum()} rows with invalid dates removed")
-            df = df[df.index.notna()]
+            df = df[df.index.noNationala()]
         
         series = df["price_rs_per_quintal"].sort_index()
         # Only forward-fill within the existing data (no gap-filling)
         series = series.ffill()
         print(f"[data] Loaded from {target}  ({len(series)} days)")
     else:
-        print("[data] No CSV found — generating synthetic TN potato prices.")
+        print("[data] No CSV found — generating synthetic National potato prices.")
         series = _generate_synthetic_potato_prices()
         # Save for reproducibility
         ensure_dirs()

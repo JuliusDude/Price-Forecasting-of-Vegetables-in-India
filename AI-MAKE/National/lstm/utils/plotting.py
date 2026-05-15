@@ -5,7 +5,7 @@ OUTPUT_DIR = Path("../output")
 
 
 def plot_loss(history):
-    plt.figure(figsize=(10, 5))
+    plt.figure(figsize=(10, 5), facecolor='white')
 
     plt.plot(history.history["loss"], label="Train Loss")
     plt.plot(history.history["val_loss"], label="Validation Loss")
@@ -18,12 +18,12 @@ def plot_loss(history):
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    plt.savefig(OUTPUT_DIR / "training_loss.png")
+    plt.savefig(OUTPUT_DIR / "training_loss.png", facecolor='white', edgecolor='none')
     plt.close()
 
 
 def plot_predictions(actual, predicted):
-    plt.figure(figsize=(14, 6))
+    plt.figure(figsize=(14, 6), facecolor='white')
 
     plt.plot(actual, label="Actual")
     plt.plot(predicted, label="Predicted")
@@ -36,5 +36,5 @@ def plot_predictions(actual, predicted):
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    plt.savefig(OUTPUT_DIR / "predictions.png")
+    plt.savefig(OUTPUT_DIR / "predictions.png", facecolor='white', edgecolor='none')
     plt.close()
