@@ -1,0 +1,66 @@
+XGBoost Model Summary — National Tomato Price Forecasting
+====================================================
+
+Best hyperparameters:
+  n_estimators        : 500
+  max_depth           : 3
+  learning_rate       : 0.05
+
+Fixed params:
+  objective           : reg:squarederror
+  subsample           : 0.85
+  colsample_bytree    : 0.8
+  min_child_weight    : 3
+  gamma               : 0.1
+  reg_alpha           : 0.05
+  reg_lambda          : 1.0
+  random_state        : 42
+  n_jobs              : -1
+  verbosity           : 0
+
+Features (23):
+  lag_1
+  lag_2
+  lag_3
+  lag_5
+  lag_7
+  lag_14
+  lag_21
+  roll_mean_3
+  roll_std_3
+  roll_mean_7
+  roll_std_7
+  roll_mean_14
+  roll_std_14
+  roll_mean_21
+  roll_std_21
+  momentum_7
+  momentum_14
+  dayofweek
+  dayofmonth
+  month
+  quarter
+  arrivals_lag1
+  arrivals_lag7
+
+Training Metrics:
+  RMSE : 49.08
+  MAE  : 36.22
+  MAPE : 2.26%
+
+Test (held-out) Metrics:
+  RMSE : 180.15
+  MAE  : 116.40
+  MAPE : 5.47%
+
+Top Feature Importances (gain):
+  roll_mean_3             44960692.0
+  lag_1                   32608048.0
+  lag_2                   7632883.0
+  roll_mean_7             5429734.5
+  lag_3                   3695002.0
+  momentum_14             351535.9
+  momentum_7              349837.8
+  lag_7                   348317.8
+  lag_5                   327444.7
+  dayofweek               315192.8
