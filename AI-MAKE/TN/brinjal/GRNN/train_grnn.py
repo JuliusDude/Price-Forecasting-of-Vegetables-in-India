@@ -182,7 +182,7 @@ def main():
     print("=" * 60)
 
     # Load data
-    data_path = Path(__file__).resolve().parent / "data" / "N_brinjal21_26.csv"
+    data_path = Path(__file__).resolve().parent / "data" / "brinjal21_26.csv"
     series = load_brinjal(data_path)
     train, test = train_test_split(series, TRAIN_FRAC)
 

@@ -2,13 +2,13 @@ GRNN Model Summary — National Brinjal Price Forecasting
 ==================================================
 
 Lag (input window)  : 14 days
-Optimal σ (bandwidth): 0.163884
-Training samples    : 1542
+Optimal σ (bandwidth): 0.043997
+Training samples    : 500
 
 Training Metrics
-  RMSE : 302.67 Rs/Quintal
-  MAE  : 203.78 Rs/Quintal
-  MAPE : 9.29%
+  RMSE : 53.03 Rs/Quintal
+  MAE  : 31.67 Rs/Quintal
+  MAPE : 0.80%
 
-Data period: 2021-01-01 → 2026-04-30
-Total observations: 1946
+Data period: 2024-07-08 → 2026-04-30
+Total observations: 643

@@ -349,7 +349,7 @@ def main():
     print("=" * 60)
 
     # Load data using the same data file as training
-    data_path = Path(__file__).resolve().parent / "data" / "N_brinjal21_26.csv"
+    data_path = Path(__file__).resolve().parent / "data" / "brinjal21_26.csv"
     series = load_brinjal(data_path)
     print(f"\nLoaded: {len(series)} days  "
           f"({series.index[0].date()} → {series.index[-1].date()})")
