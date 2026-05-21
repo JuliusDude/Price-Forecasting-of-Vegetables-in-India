@@ -1,0 +1,21 @@
+TN Training Summary — 2026-05-20 12:37:26.267745
+============================================================
+
+potato       arima        SUCCESS    16.9s
+potato       xgboost      SUCCESS    65.2s
+potato       grnn         SUCCESS    22.6s
+potato       lstm         SUCCESS    37.9s
+onion        arima        SUCCESS    31.2s
+onion        xgboost      SUCCESS    56.4s
+onion        grnn         SUCCESS    58.3s
+onion        lstm         SUCCESS    24.5s
+tomato       arima        SUCCESS    31.2s
+tomato       xgboost      SUCCESS    54.9s
+tomato       grnn         SUCCESS    56.3s
+tomato       lstm         SUCCESS    70.0s
+brinjal      arima        SUCCESS    37.1s
+brinjal      xgboost      SUCCESS    62.8s
+brinjal      grnn         SUCCESS    20.9s
+brinjal      lstm         SUCCESS    41.4s
+
+Total: 16 succeeded, 0 failed, 0 skipped

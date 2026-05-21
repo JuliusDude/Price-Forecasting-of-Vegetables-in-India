@@ -1,0 +1,63 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : LSTM (Long Short-Term Memory)
+  Dataset     : TN Potato Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-05-20 12:28:20
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Sequence Length               : 30
+    Epochs (max)                  : 50
+    Epochs (actual)               : 50
+    Batch Size                    : 32
+    Test Fraction                 : 0.2
+    Validation Split              : 0.1
+    Early Stopping Patience       : 10
+    LSTM Layer 1 Units            : 64
+    LSTM Layer 2 Units            : 64
+    Dropout Rate                  : 0.2
+    Dense Hidden Units            : 32
+    Optimizer                     : Adam
+    Loss Function                 : MSE
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 206.3821
+    MAE                   : 150.9304
+    MAPE (%)              : 3.2419
+    R²                    : 0.926288
+    Median AE             : 120.9705
+    Max AE                : 1899.6202
+    RMSLE                 : 0.043669
+    Theil's U             : 1.303468
+    N_samples             : 521
+    Mean Actual           : 4517.1595
+    Mean Predicted        : 4427.1332
+    Std Actual            : 760.1548
+    Std Predicted         : 681.3988
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 206.3821 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 150.9304 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 3.2419%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.926288
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 1.303468
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Total Parameters              : 52033
+    Final Train Loss              : 0.002092
+    Final Val Loss                : 0.000442
+
+========================================================================
+  END OF REPORT
+========================================================================

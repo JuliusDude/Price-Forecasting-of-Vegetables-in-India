@@ -34,24 +34,38 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Add AI-MAKE root to path for evaluation_report module
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
+
 from grnn_utils import (
     load_potato, metrics_dict, rmse, mae, mape,
     STYLE, apply_style, ensure_dirs,
     OUTPUT_DIR, MODEL_DIR,
 )
+from evaluation_report import generate_testing_report
 from grnn_model import GRNN
 
 
-# ── Config ────────────────────────────────────────────────────────────────────
+# ══════════════════════════════════════════════════════════════════════════════
+#  ★  TUNING ZONE — Walk-Forward Test Parameters
+# ══════════════════════════════════════════════════════════════════════════════
 
+# TUNE: How many days ahead to forecast each fold (7–60)
 FORECAST_HORIZON = 30
+
+# TUNE: Minimum training window before first fold (must be > LAG + 5)
 INIT_TRAIN_DAYS  = 90
+
+# TUNE: Days added per fold (3 = smooth, 14 = fast)
 STEP_DAYS        = 7
+
+# TUNE: Input window size (should match train_grnn.py LAG)
 LAG              = 14
+
 FIG_W, FIG_H     = 14, 7
 DPI              = 120
-FRAME_DUR        = 0.22
-FINAL_PAUSE      = 3.5
+FRAME_DUR        = 0.22       # TUNE: seconds per GIF frame
+FINAL_PAUSE      = 3.5        # TUNE: seconds to hold final frame
 
 
 # ── Frame builder ─────────────────────────────────────────────────────────────
@@ -386,6 +400,32 @@ def main():
 
     df_metrics.to_csv(OUTPUT_DIR / "walk_forward_metrics.csv", index=False)
     print(f"Metrics → {OUTPUT_DIR / 'walk_forward_metrics.csv'}")
+
+    # ── Generate Testing Evaluation Report ──────────────────────────────────
+    print("\n[Report]  Generating Testing Evaluation Report…")
+    generate_testing_report(
+        output_dir=OUTPUT_DIR,
+        model_name="GRNN (General Regression Neural Network)",
+        dataset_name="TN Potato Price (AGMARKET)",
+        y_true_test=np.array([m["rmse"] for m in all_metrics]),
+        y_pred_test=np.zeros(len(all_metrics)),
+        hyperparams={
+            "Lag": lag,
+            "Sigma": f"{final_sigma:.6f}" if final_sigma else "auto (LOO-CV)",
+            "Forecast Horizon": f"{horizon} days",
+            "Init Train Days": INIT_TRAIN_DAYS,
+            "Step Days": STEP_DAYS,
+            "Total Folds": len(df_metrics),
+        },
+        extra_info={
+            "Mean RMSE": f"{df_metrics['rmse'].mean():.2f}",
+            "Mean MAE": f"{df_metrics['mae'].mean():.2f}",
+            "Mean MAPE": f"{df_metrics['mape'].mean():.2f}%",
+            "Best MAPE": f"{df_metrics['mape'].min():.2f}%",
+            "Worst MAPE": f"{df_metrics['mape'].max():.2f}%",
+        },
+        fold_metrics_df=df_metrics,
+    )
 
     # ── Final forecast ────────────────────────────────────────────────────────
     if model_path.exists():

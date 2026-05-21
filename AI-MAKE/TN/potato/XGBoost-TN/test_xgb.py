@@ -34,12 +34,16 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Add AI-MAKE root to path for evaluation_report module
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
+
 from xgb_utils import (
     load_potato, build_features, get_feature_cols, metrics_dict,
     rmse, mae, mape,
     STYLE, apply_style, ensure_dirs,
     OUTPUT_DIR, MODEL_DIR,
 )
+from evaluation_report import generate_testing_report
 import xgboost as xgb
 
 
@@ -416,6 +420,31 @@ def main():
     print(f"  Best MAPE : {df_m['mape'].min():.2f}%")
     print(f"  Worst MAPE: {df_m['mape'].max():.2f}%")
     df_m.to_csv(OUTPUT_DIR / "walk_forward_metrics.csv", index=False)
+
+    # ── Generate Testing Evaluation Report ──────────────────────────────────
+    print("\n[Report]  Generating Testing Evaluation Report…")
+    generate_testing_report(
+        output_dir=OUTPUT_DIR,
+        model_name="XGBoost Regressor",
+        dataset_name="TN Potato Price (AGMARKET)",
+        y_true_test=np.array([m["rmse"] for m in all_metrics]),
+        y_pred_test=np.zeros(len(all_metrics)),
+        hyperparams={
+            "Model Params": str(saved["params"]),
+            "Forecast Horizon": f"{args.horizon} days",
+            "Init Train Days": INIT_TRAIN_DAYS,
+            "Step Days": STEP_DAYS,
+            "Total Folds": len(df_m),
+        },
+        extra_info={
+            "Mean RMSE": f"{df_m['rmse'].mean():.2f}",
+            "Mean MAE": f"{df_m['mae'].mean():.2f}",
+            "Mean MAPE": f"{df_m['mape'].mean():.2f}%",
+            "Best MAPE": f"{df_m['mape'].min():.2f}%",
+            "Worst MAPE": f"{df_m['mape'].max():.2f}%",
+        },
+        fold_metrics_df=df_m,
+    )
 
     mean_rmse = df_m["rmse"].mean()
     fc_mean   = final_forecast_plot(df, saved, args.horizon, mean_rmse)

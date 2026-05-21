@@ -14,6 +14,8 @@ Output:
   AI-MAKE/arima/output/arima_search.gif
   AI-MAKE/arima/models/best_arima.pkl
   AI-MAKE/arima/output/best_model_summary.txt
+  AI-MAKE/arima/output/training_evaluation_report.txt
+  AI-MAKE/arima/output/training_evaluation_report.csv
 """
 
 import os
@@ -36,30 +38,61 @@ warnings.filterwarnings("ignore")
 
 # Add parent to path so arima_utils resolves
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Add AI-MAKE root to path for evaluation_report module
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
+
 from arima_utils import (
     load_potato, train_test_split, metrics_dict,
     STYLE, apply_style, ensure_dirs,
     OUTPUT_DIR, MODEL_DIR, FRAMES_DIR,
 )
+from evaluation_report import generate_training_report, generate_comparison_report
 
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.stattools import adfuller
 
 
-# ── Config ────────────────────────────────────────────────────────────────────
+# ══════════════════════════════════════════════════════════════════════════════
+#  ★  TUNING ZONE — ARIMA Hyperparameters
+# ══════════════════════════════════════════════════════════════════════════════
+#
+# ARIMA(p, d, q) has three key parameters:
+#
+# p (AR order): Number of autoregressive lag terms.
+#   TUNE: range(0, 5) → try range(0, 7) for longer memory.
+#   Higher p captures longer-term dependencies but risks overfitting.
+#   Start with 0-4, expand only if AIC keeps improving at the boundary.
+#
+# d (Differencing order): Number of times the series is differenced.
+#   TUNE: Determined automatically via ADF test. Usually 1 for price data.
+#   d=0 if already stationary, d=1 for trending data, d=2 for strong trends.
+#   DO NOT set d>2; over-differencing destroys signal.
+#
+# q (MA order): Number of moving average lag terms.
+#   TUNE: range(0, 5) → try range(0, 7) for longer error corrections.
+#   Higher q smooths out short-term noise. Similar risk to high p.
+#
+# TRAIN_FRAC: Fraction of data used for training (rest = validation).
+#   TUNE: 0.70–0.90. Higher = more training data but less validation.
+#
+# ══════════════════════════════════════════════════════════════════════════════
 
-# Search grid — we fix d=1 (confirmed non-stationary prices)
-# and sweep p, q each 0..4 → 25 combinations
+# TUNE: Expand p range for longer autoregressive memory (e.g. range(0, 7))
 P_RANGE = range(0, 5)
+
+# TUNE: Typically auto-determined by ADF test; override with [0], [1], or [2]
 D_RANGE = [1]
+
+# TUNE: Expand q range for longer error correction (e.g. range(0, 7))
 Q_RANGE = range(0, 5)
 
 FIG_W, FIG_H = 14, 7      # inches
 DPI           = 120
-FRAME_DUR     = 0.55       # seconds per frame in GIF
-FINAL_DUR     = 3.0        # hold on best-model frame
+FRAME_DUR     = 0.55       # TUNE: seconds per GIF frame (0.3 = fast, 0.8 = slow)
+FINAL_DUR     = 3.0        # TUNE: hold on best-model frame (seconds)
 
-TRAIN_FRAC    = 0.8        # portion used for AIC evaluation
+# TUNE: 0.70 = more test data (stricter), 0.90 = more training data
+TRAIN_FRAC    = 0.8
 
 
 # ── ADF stationarity check ────────────────────────────────────────────────────
@@ -359,6 +392,33 @@ def main():
         f.write(f"N observations    : {len(series)}\n\n")
         f.write(str(model_obj.summary()))
     print(f"Summary saved  -> {summary_path}")
+
+    # ── Generate Evaluation Reports ───────────────────────────────────────────
+    print("\n[Report]  Generating Training Evaluation Report…")
+    fitted_vals = model_obj.fittedvalues
+    y_actual = series.reindex(fitted_vals.index).values
+    y_fitted = fitted_vals.values
+    mask = ~np.isnan(y_actual) & ~np.isnan(y_fitted)
+
+    train_metrics = generate_training_report(
+        output_dir=OUTPUT_DIR,
+        model_name=f"ARIMA{full_result['order']}",
+        dataset_name="TN Potato Price (AGMARKET)",
+        y_true_train=y_actual[mask],
+        y_pred_train=y_fitted[mask],
+        hyperparams={
+            "Order (p,d,q)": str(full_result["order"]),
+            "AIC": full_result["aic"],
+            "BIC": full_result["bic"],
+            "Train Fraction": TRAIN_FRAC,
+            "P Range": str(list(P_RANGE)),
+            "Q Range": str(list(Q_RANGE)),
+        },
+        extra_info={
+            "Data Period": f"{series.index[0].date()} to {series.index[-1].date()}",
+            "Total Observations": len(series),
+        },
+    )
 
     # Print AIC leaderboard
     sorted_results = sorted(all_results, key=lambda x: x["aic"])

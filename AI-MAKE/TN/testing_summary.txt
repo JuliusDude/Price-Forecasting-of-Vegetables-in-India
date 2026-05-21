@@ -1,0 +1,21 @@
+TN Testing Summary — 2026-05-20 12:55:39.660745
+============================================================
+
+potato       arima        SUCCESS    60.3s
+potato       xgboost      SUCCESS    72.5s
+potato       grnn         SUCCESS    22.4s
+potato       lstm         SUCCESS    7.7s
+onion        arima        SUCCESS    51.2s
+onion        xgboost      SUCCESS    155.9s
+onion        grnn         SUCCESS    139.2s
+onion        lstm         SUCCESS    10.7s
+tomato       arima        SUCCESS    31.9s
+tomato       xgboost      SUCCESS    115.5s
+tomato       grnn         SUCCESS    134.7s
+tomato       lstm         SUCCESS    9.1s
+brinjal      arima        SUCCESS    16.7s
+brinjal      xgboost      SUCCESS    80.0s
+brinjal      grnn         SUCCESS    22.7s
+brinjal      lstm         SUCCESS    6.8s
+
+Total: 16 succeeded, 0 failed, 0 skipped

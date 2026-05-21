@@ -36,8 +36,13 @@ class GRNN:
     ----------
     sigma : float or None
         Bandwidth. If None, optimised automatically by LOO-CV.
+        TUNE: To fix manually, pass a specific value (e.g. sigma=0.1).
+        Small sigma → overfitting (memorises data).
+        Large sigma → underfitting (predicts global mean).
+
     lag : int
         Number of lagged values used as input features.
+        TUNE: 7–30. Default=7. Larger lag captures seasonal patterns.
     """
 
     def __init__(self, sigma: float | None = None, lag: int = 7):
@@ -91,12 +96,15 @@ class GRNN:
         Uses a fast vectorised implementation.
         """
         if sigmas is None:
-            # Heuristic range based on feature scale
+            # TUNE: Adjust search range for sigma.
+            # Narrower range → faster but may miss optimal sigma.
+            # Wider range → thorough but slower.
+            # Current: [data_std × 0.05, data_std × 5.0] over 30 points.
             scale = np.std(X) + 1e-8
             sigmas = np.logspace(
-                np.log10(scale * 0.05),
-                np.log10(scale * 5.0),
-                30,
+                np.log10(scale * 0.05),  # TUNE: lower bound multiplier (0.01–0.1)
+                np.log10(scale * 5.0),   # TUNE: upper bound multiplier (2.0–10.0)
+                30,                       # TUNE: number of sigma values to try (20–100)
             )
 
         best_sigma  = sigmas[0]

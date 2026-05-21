@@ -1,0 +1,2 @@
+RMSE,MAE,MAPE (%),R²,Median AE,Max AE,RMSLE,Theil's U,N_samples,Mean Actual,Mean Predicted,Std Actual,Std Predicted
+6.5134,5.0079,0.1143,0.999923,4.0308,22.7397,0.001491,0.041142,512,4485.1908,4485.2662,743.8114,743.6738

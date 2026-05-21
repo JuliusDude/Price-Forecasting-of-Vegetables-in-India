@@ -38,10 +38,16 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Add AI-MAKE root to path for evaluation_report module
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
+
 from xgb_utils import (
     load_potato, train_test_split, build_features, metrics_dict,
     STYLE, apply_style, ensure_dirs,
     OUTPUT_DIR, MODEL_DIR,
+)
+from evaluation_report import (
+    generate_training_report, generate_testing_report, generate_comparison_report
 )
 import xgboost as xgb
 
@@ -490,6 +496,50 @@ def main():
         for fname, score in feat_imp.head(10).items():
             f.write(f"  {fname:<22}  {score:.1f}\n")
     print(f"  Summary → {summary_path}")
+
+    # ── Generate Evaluation Reports ───────────────────────────────────────────
+    print("\n[Report]  Generating Evaluation Reports…")
+    all_hparams = {**best_params, **{k: v for k, v in XGB_FIXED_PARAMS.items() if k != 'verbosity'}}
+    all_hparams["Lag Features"] = str(LAG_FEATURES)
+    all_hparams["Roll Windows"] = str(ROLL_WINDOWS)
+    all_hparams["N Features"] = len(feat_cols)
+    all_hparams["Train Fraction"] = TRAIN_FRAC
+
+    train_report = generate_training_report(
+        output_dir=OUTPUT_DIR,
+        model_name="XGBoost Regressor",
+        dataset_name="TN Potato Price (AGMARKET)",
+        y_true_train=y_train.values,
+        y_pred_train=fitted,
+        hyperparams=all_hparams,
+        extra_info={
+            "Data Period": f"{df.index[0].date()} to {df.index[-1].date()}",
+            "Total Features": len(feat_cols),
+            "Top Feature": feat_imp.index[0] if len(feat_imp) > 0 else "N/A",
+        },
+    )
+
+    test_preds = model.predict(X_test)
+    test_report = generate_testing_report(
+        output_dir=OUTPUT_DIR,
+        model_name="XGBoost Regressor",
+        dataset_name="TN Potato Price (AGMARKET)",
+        y_true_test=y_test.values,
+        y_pred_test=test_preds,
+        hyperparams=all_hparams,
+        extra_info={
+            "CV RMSE (search)": f"{cv_rmse:.2f}",
+        },
+    )
+
+    generate_comparison_report(
+        output_dir=OUTPUT_DIR,
+        model_name="XGBoost Regressor",
+        dataset_name="TN Potato Price (AGMARKET)",
+        train_metrics=train_report,
+        test_metrics=test_report,
+        hyperparams=all_hparams,
+    )
 
     print("\n" + "=" * 60)
     print("  Done. Run test_xgb.py → walk-forward GIF")

@@ -1,0 +1,52 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : LSTM (Long Short-Term Memory)
+  Dataset     : TN Potato Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-05-20 12:42:44
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Sequence Length               : 30
+    Test Fraction                 : 0.2
+    Test Samples                  : 130
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 122.7201
+    MAE                   : 106.411
+    MAPE (%)              : 3.4406
+    R²                    : 0.867376
+    Median AE             : 108.3979
+    Max AE                : 286.8395
+    RMSLE                 : 0.039346
+    Theil's U             : 1.618835
+    N_samples             : 130
+    Mean Actual           : 3219.8735
+    Mean Predicted        : 3308.3059
+    Std Actual            : 336.9805
+    Std Predicted         : 283.6496
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 122.7201 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 106.411 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 3.4406%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.867376
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 1.618835
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Next Day Prediction           : ₹3052.28
+    Last Known Date               : 2026-04-30 00:00:00
+
+========================================================================
+  END OF REPORT
+========================================================================

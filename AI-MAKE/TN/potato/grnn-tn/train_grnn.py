@@ -31,24 +31,51 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Add AI-MAKE root to path for evaluation_report module
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
+
 from grnn_utils import (
     load_potato, train_test_split, metrics_dict,
     STYLE, apply_style, ensure_dirs,
     OUTPUT_DIR, MODEL_DIR,
 )
+from evaluation_report import generate_training_report
 from grnn_model import GRNN
 
-# ── Config ────────────────────────────────────────────────────────────────────
+# ══════════════════════════════════════════════════════════════════════════════
+#  ★  TUNING ZONE — GRNN Hyperparameters
+# ══════════════════════════════════════════════════════════════════════════════
+#
+# LAG (input window size):
+#   The number of past daily prices used as input features.
+#   TUNE: 7–30. Shorter lag (7) = faster, captures short-term patterns.
+#   Longer lag (21–30) = more context, may capture seasonal effects.
+#   Must be < total training samples.
+#
+# SIGMA (σ, bandwidth / smoothing parameter):
+#   Controls how much influence distant training patterns have.
+#   TUNE: Usually auto-optimised via LOO-CV. To fix manually, pass sigma=<value>.
+#   Small σ (≈ data_std × 0.05) = nearly memorises training data (overfitting).
+#   Large σ (≈ data_std × 5.0) = outputs near global mean (underfitting).
+#   The LOO-CV search range is set in grnn_model.py: _loo_cv_sigma().
+#
+# TRAIN_FRAC: Fraction of data for training.
+#   TUNE: 0.70–0.90. Less training = stricter test, more training = better fit.
+#
+# ══════════════════════════════════════════════════════════════════════════════
 
-LAG           = 14          # input window (days of history)
+# TUNE: Input window size (days of history). Try 7, 14, 21, 30.
+LAG           = 14
+
+# TUNE: 0.70 = more test data (stricter), 0.90 = more training data
 TRAIN_FRAC    = 0.80
 
-# GIF animation: fitting across N keyframes
-N_FRAMES      = 30          # number of progressive-fit frames to render
+# TUNE: Number of progressive-fit frames in the GIF animation
+N_FRAMES      = 30
 FIG_W, FIG_H  = 14, 7
 DPI           = 120
-FRAME_DUR     = 0.45        # seconds per frame
-FINAL_DUR     = 3.5         # hold last frame
+FRAME_DUR     = 0.45        # TUNE: seconds per GIF frame
+FINAL_DUR     = 3.5         # TUNE: hold time on final frame
 
 
 # ── Frame builder ─────────────────────────────────────────────────────────────
@@ -303,6 +330,26 @@ def main():
         f.write(f"Total observations: {len(series)}\n")
 
     print(f"  Summary saved  → {summary_path}")
+
+    # ── Generate Training Evaluation Report ─────────────────────────────────
+    print("\n[Report]  Generating Training Evaluation Report…")
+    generate_training_report(
+        output_dir=OUTPUT_DIR,
+        model_name="GRNN (General Regression Neural Network)",
+        dataset_name="TN Potato Price (AGMARKET)",
+        y_true_train=actual_aligned,
+        y_pred_train=fitted[:len(actual_aligned)],
+        hyperparams={
+            "Lag (input window)": LAG,
+            "Optimal σ (bandwidth)": f"{sigma:.6f}",
+            "Train Fraction": TRAIN_FRAC,
+            "Training Patterns": len(train) - LAG,
+        },
+        extra_info={
+            "Data Period": f"{series.index[0].date()} → {series.index[-1].date()}",
+            "Total Observations": len(series),
+        },
+    )
 
     print("\n" + "=" * 60)
     print("  Done. Run test_grnn.py for walk-forward validation.")

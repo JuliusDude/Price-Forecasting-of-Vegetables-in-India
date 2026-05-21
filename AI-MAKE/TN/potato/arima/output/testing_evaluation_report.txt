@@ -1,0 +1,69 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : ARIMA(4, 1, 4)
+  Dataset     : TN Potato Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-05-20 12:40:59
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Order (p,d,q)                 : (4, 1, 4)
+    Forecast Horizon              : 30 days
+    Init Train Days               : 90
+    Step Days                     : 7
+    Total Folds                   : 78
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 313.2619
+    MAE                   : 270.3219
+    MAPE (%)              : 100.0
+    R²                    : -2.91607
+    Median AE             : 217.0
+    Max AE                : 653.03
+    RMSLE                 : nan
+    Theil's U             : 2.425074
+    N_samples             : 78
+    Mean Actual           : 270.3219
+    Mean Predicted        : 0.0
+    Std Actual            : 158.3005
+    Std Predicted         : 0.0
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 313.2619 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 270.3219 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 100.0%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : -2.91607
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 2.425074
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+         fold     rmse      mae    mape
+count 78.0000  78.0000  78.0000 78.0000
+mean  39.5000 270.3219 227.4347  5.6278
+std   22.6605 159.3251 142.2951  3.3747
+min    1.0000  64.4200  54.1000  1.3200
+25%   20.2500 142.7550 121.9100  3.2225
+50%   39.5000 217.0000 183.9550  4.4700
+75%   58.7500 358.0675 297.1575  7.8900
+max   78.0000 653.0300 598.1500 14.0400
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean RMSE                     : 270.32
+    Mean MAE                      : 227.43
+    Mean MAPE                     : 5.63%
+    Best MAPE                     : 1.32%
+    Worst MAPE                    : 14.04%
+
+========================================================================
+  END OF REPORT
+========================================================================
