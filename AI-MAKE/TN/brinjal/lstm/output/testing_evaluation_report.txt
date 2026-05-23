@@ -4,49 +4,64 @@
   Model       : LSTM (Long Short-Term Memory)
   Dataset     : TN Brinjal Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 18:45:00
+  Generated   : 2026-05-23 00:15:48
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
     Sequence Length               : 30
-    Batch Size                    : 32
-    Test Fraction                 : 0.3
-    LSTM Layer 1 Units            : 64
-    LSTM Layer 2 Units            : 64
-    Dropout Rate                  : 0.2
-    Dense Hidden Units            : 32
-    Optimizer                     : Adam
-    Loss Function                 : MSE
+    Forecast Horizon              : 30 days
+    Init Train Days               : 90
+    Step Days                     : 7
+    Total Folds                   : 75
+    OOS Folds                     : 14
 
   TESTING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 250.5282
-    MAE                   : 197.558
-    MAPE (%)              : 5.0255
-    R²                    : 0.937218
-    Median AE             : 168.4082
-    Max AE                : 900.1892
-    RMSLE                 : 0.060111
-    Theil's U             : 1.361788
-    N_samples             : 184
-    Mean Actual           : 3930.1891
-    Mean Predicted        : 4018.577
-    Std Actual            : 999.8625
-    Std Predicted         : 941.7665
+    RMSE                  : 994.1777
+    MAE                   : 805.9058
+    MAPE (%)              : 22.2132
+    R²                    : -0.140814
+    Median AE             : 700.1723
+    Max AE                : 2613.853
+    RMSLE                 : 0.242473
+    Theil's U             : 4.304325
+    N_samples             : 2250
+    Mean Actual           : 4089.4648
+    Mean Predicted        : 4701.2907
+    Std Actual            : 930.8006
+    Std Predicted         : 588.8379
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 250.5282 Rs/Quintal
+    RMSE         : 994.1777 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 197.558 Rs/Quintal
+    MAE          : 805.9058 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 5.0255%
+    MAPE         : 22.2132%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : 0.937218
+    R²           : -0.140814
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 1.361788
+    Theil's U    : 4.304325
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+         fold      rmse       mae    mape
+count 14.0000   14.0000   14.0000 14.0000
+mean  68.5000 1176.5814 1059.4364 32.8936
+std    4.1833  327.0052  320.1331 12.0779
+min   62.0000  735.6800  614.3200 16.5600
+25%   65.2500  900.0250  784.5325 23.0800
+50%   68.5000 1204.3650 1095.3750 31.7200
+75%   71.7500 1318.0575 1221.5825 39.4000
+max   75.0000 1807.7500 1698.0600 58.9100
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean OOS RMSE                 : 1176.58
+    Mean OOS MAE                  : 1059.44
+    Mean OOS MAPE                 : 32.89%
 
 ========================================================================
   END OF REPORT

@@ -4,49 +4,64 @@
   Model       : LSTM (Long Short-Term Memory)
   Dataset     : TN Onion Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 18:44:59
+  Generated   : 2026-05-23 00:05:26
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
     Sequence Length               : 30
-    Batch Size                    : 32
-    Test Fraction                 : 0.3
-    LSTM Layer 1 Units            : 64
-    LSTM Layer 2 Units            : 64
-    Dropout Rate                  : 0.2
-    Dense Hidden Units            : 32
-    Optimizer                     : Adam
-    Loss Function                 : MSE
+    Forecast Horizon              : 30 days
+    Init Train Days               : 90
+    Step Days                     : 7
+    Total Folds                   : 79
+    OOS Folds                     : 15
 
   TESTING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 149.7137
-    MAE                   : 111.6641
-    MAPE (%)              : 3.7494
-    R²                    : 0.833965
-    Median AE             : 87.0543
-    Max AE                : 580.6901
-    RMSLE                 : 0.048037
-    Theil's U             : 4.025562
-    N_samples             : 193
-    Mean Actual           : 2909.3302
-    Mean Predicted        : 2929.9455
-    Std Actual            : 367.4194
-    Std Predicted         : 303.6994
+    RMSE                  : 472.4225
+    MAE                   : 324.9796
+    MAPE (%)              : 7.9217
+    R²                    : 0.8752
+    Median AE             : 199.2466
+    Max AE                : 1870.6344
+    RMSLE                 : 0.102117
+    Theil's U             : 4.133327
+    N_samples             : 2370
+    Mean Actual           : 3784.7033
+    Mean Predicted        : 3753.6316
+    Std Actual            : 1337.2834
+    Std Predicted         : 1146.0233
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 149.7137 Rs/Quintal
+    RMSE         : 472.4225 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 111.6641 Rs/Quintal
+    MAE          : 324.9796 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 3.7494%
+    MAPE         : 7.9217%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : 0.833965
+    R²           : 0.8752
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 4.025562
+    Theil's U    : 4.133327
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+         fold     rmse      mae    mape
+count 15.0000  15.0000  15.0000 15.0000
+mean  72.0000 244.2507 226.8313  8.0780
+std    4.4721  72.4587  69.8037  2.1711
+min   65.0000 120.2700 102.5900  3.0400
+25%   68.5000 195.5900 180.7050  7.0800
+50%   72.0000 222.0900 214.7700  8.3300
+75%   75.5000 293.6650 263.5450  9.3400
+max   79.0000 405.7900 379.4500 11.1500
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean OOS RMSE                 : 244.25
+    Mean OOS MAE                  : 226.83
+    Mean OOS MAPE                 : 8.08%
 
 ========================================================================
   END OF REPORT

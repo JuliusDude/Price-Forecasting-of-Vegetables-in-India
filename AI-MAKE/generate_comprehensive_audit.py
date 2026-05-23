@@ -58,16 +58,29 @@ for region in regions:
                     print(f"File not found: {csv_path}")
 
 # Now we will write the markdown report.
-output_path = r"C:\Users\user\.gemini\antigravity-ide\brain\5db6cb58-6cfa-4f8f-9b06-9dc7dbb1fcc5\comprehensive_model_audit_report.md"
-output_workspace_path = r"f:\Project\TNAU\MODEL_AUDIT_REPORT.md"
+output_path = r"C:\Users\user\.gemini\antigravity-ide\brain\7066d2d4-3573-4df0-b8c3-0f32a0a9972b\model_audit_report.md"
+output_workspace_path = r"f:\Project\TNAU\ARTIFACTS\model_audit_report.md"
 
 def build_markdown_report():
     lines = []
     lines.append("# 📊 Comprehensive Model Audit & Performance Report")
     lines.append("")
-    lines.append("**Report Date**: 2026-05-22")
+    lines.append("**Report Date**: 2026-05-23")
     lines.append("**Scope**: Complete audit of 32 models (4 Vegetables × 4 Model Types × 2 Regions)")
-    lines.append("**Status**: 100% Complete. All 64 training and testing reports analyzed successfully.")
+    lines.append("**Status**: 96.9% Complete (31 of 32 models updated to new standardized walk-forward validation; 1 model testing paused/retained baseline)")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## 🧪 Testing Methodology: Walk-Forward Validation")
+    lines.append("")
+    lines.append("To ensure maximum scientific rigor, eliminate temporal look-ahead bias, and prevent data leakage, all models have been evaluated using **100% Walk-Forward (WF) Validation** (using Out-of-Sample / test set folds) instead of static or random train-test splits.")
+    lines.append("")
+    lines.append("### ⚙️ Walk-Forward Configuration:")
+    lines.append("- **Initial Training Window (`INIT_TRAIN_DAYS`)**: `90` days of sequential daily price records are used to train/fit the baseline models.")
+    lines.append("- **Sequence Input Length (`SEQ_LENGTH`)**: `30` days of consecutive historical daily prices are fed into the deep learning / machine learning architectures to predict the subsequent window.")
+    lines.append("- **Forecast Horizon (`FORECAST_HORIZON`)**: `30` days. Models perform recursive forecasting day-by-day over a continuous 30-day forward-looking horizon.")
+    lines.append("- **Step Size (`STEP_DAYS`)**: `7` days. The evaluation rolls forward by one week at each step, generating consecutive overlapping validation folds across the entire chronological dataset.")
+    lines.append("- **Generalization Significance**: The final 20% of historical data acts as the Out-of-Sample (OOS) testing region. The total number of evaluation samples (`N_samples`) in the report represents the accumulated daily forecasts across all evaluated test folds. This rolls sequentially through daily market volatility, providing an honest and realistic assessment of model generalization.")
     lines.append("")
     lines.append("---")
     lines.append("")
@@ -347,6 +360,15 @@ def build_markdown_report():
     lines.append("2. **XGBoost** is the best performer in scenarios where momentum and standard splits are used (especially National potato/onion/tomato), but requires precise parameter tuning to prevent overfitting on local TN splits.")
     lines.append("3. **LSTM** models are highly capable of capturing complex non-linear sequence dependencies but show moderate performance due to the highly volatile nature of vegetable price fluctuations, which sometimes lead to higher test errors compared to robust statistical alternatives.")
     lines.append("4. **Training vs Testing Divergence**: As expected, training errors are consistently lower than testing errors. For example, TN Potato XGBoost has a training MAPE of **0.2364%** but a testing MAPE of **7.7542%**, demonstrating realistic walk-forward generalization penalty.")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## ⚠️ Validation Progress & Untested Models")
+    lines.append("")
+    lines.append("> [!WARNING]")
+    lines.append("> **Incomplete Standardized Validation Warning**:")
+    lines.append("> Out of the 32 model combinations, the **National Brinjal LSTM** validation run **was paused and cancelled mid-run** at the user's request. As a result, it has **NOT** completed the newly standardized 100% walk-forward validation suite.")
+    lines.append("> The metrics shown for National Brinjal LSTM in this audit report represent historical pre-standardization walk-forward baseline placeholders and do not reflect the new standardized walk-forward validation script output. All other 31 models have successfully completed their new standardized validation runs.")
     lines.append("")
     lines.append("**Audit Report Prepared and Verified by Antigravity AI Pairs Coding Assistant.**")
     

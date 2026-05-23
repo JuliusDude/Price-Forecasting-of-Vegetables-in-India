@@ -4,60 +4,65 @@
   Model       : XGBoost Regressor
   Dataset     : TN Onion Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 18:51:38
+  Generated   : 2026-05-23 00:00:09
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
-    n_estimators                  : 500
-    max_depth                     : 4
-    learning_rate                 : 0.05
-    objective                     : reg:squarederror
-    subsample                     : 0.85
-    colsample_bytree              : 0.8
-    min_child_weight              : 3
-    gamma                         : 0.1
-    reg_alpha                     : 0.05
-    reg_lambda                    : 1.0
-    random_state                  : 42
-    n_jobs                        : -1
-    Lag Features                  : [1, 2, 3, 5, 7, 14, 21]
-    Roll Windows                  : [3, 7, 14, 21]
-    N Features                    : 23
-    Train Fraction                : 0.8
+    Model Params                  : {'n_estimators': 500, 'max_depth': 4, 'learning_rate': 0.05}
+    Forecast Horizon              : 30 days
+    Init Train Days               : 120
+    Step Days                     : 7
+    Total Folds                   : 120
 
   TESTING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 189.2601
-    MAE                   : 132.5542
-    MAPE (%)              : 5.0592
-    R²                    : 0.733308
-    Median AE             : 64.8329
-    Max AE                : 442.104
-    RMSLE                 : 0.079423
-    Theil's U             : 5.102178
-    N_samples             : 194
-    Mean Actual           : 2909.1167
-    Mean Predicted        : 2804.7041
-    Std Actual            : 366.4832
-    Std Predicted         : 497.5967
+    RMSE                  : 835.5544
+    MAE                   : 577.4842
+    MAPE (%)              : 17.5344
+    R²                    : 0.598426
+    Median AE             : 386.3698
+    Max AE                : 3982.6812
+    RMSLE                 : 0.254037
+    Theil's U             : 4.68974
+    N_samples             : 3600
+    Mean Actual           : 3618.3676
+    Mean Predicted        : 3567.1866
+    Std Actual            : 1318.5352
+    Std Predicted         : 1445.1745
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 189.2601 Rs/Quintal
+    RMSE         : 835.5544 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 132.5542 Rs/Quintal
+    MAE          : 577.4842 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 5.0592%
+    MAPE         : 17.5344%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : 0.733308
+    R²           : 0.598426
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 5.102178
+    Theil's U    : 4.68974
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+          fold      rmse       mae     mape
+count 120.0000  120.0000  120.0000 120.0000
+mean   60.5000  647.6635  577.4844  17.5342
+std    34.7851  530.1176  486.5467  15.8181
+min     1.0000   47.1000   42.6600   0.8700
+25%    30.7500  236.8200  193.1050   5.8175
+50%    60.5000  539.7950  472.0550  13.5400
+75%    90.2500  820.2025  761.0350  23.4275
+max   120.0000 2557.2000 2435.6800  78.4100
 
   ADDITIONAL INFORMATION
 ------------------------------------------------------------------------
-    CV RMSE (search)              : 241.97
+    Mean RMSE                     : 647.66
+    Mean MAE                      : 577.48
+    Mean MAPE                     : 17.53%
+    Best MAPE                     : 0.87%
+    Worst MAPE                    : 78.41%
 
 ========================================================================
   END OF REPORT

@@ -292,16 +292,18 @@ def walk_forward(df: pd.DataFrame, saved: dict, horizon: int):
               f"RMSE={fold_m['rmse']:>7.1f}  MAPE={fold_m['mape']:>5.1f}%  "
               f"[{'#'*int(pct/5):<20}] {pct:.0f}%")
 
-        frame = build_wf_frame(
-            full_series   = df["price"],
-            train         = train_df["price"],
-            forecast_mean = fc_mean,
-            fold          = fold,
-            total_folds   = total_folds,
-            fold_metrics  = fold_m,
-            is_final      = False,
-        )
-        frames.append((frame, FRAME_DUR))
+        if fold == 1 or fold == total_folds:
+            frame = build_wf_frame(
+                full_series   = df["price"],
+                train         = train_df["price"],
+                forecast_mean = fc_mean,
+                fold          = fold,
+                total_folds   = total_folds,
+                fold_metrics  = fold_m,
+                is_final      = False,
+            )
+            frames.append((frame, FRAME_DUR))
+
 
     return all_metrics, frames, total_folds, np.array(all_y_true), np.array(all_y_pred)
 

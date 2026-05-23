@@ -4,60 +4,65 @@
   Model       : XGBoost Regressor
   Dataset     : National Potato Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 13:52:18
+  Generated   : 2026-05-22 22:30:52
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
-    n_estimators                  : 100
-    max_depth                     : 3
-    learning_rate                 : 0.05
-    objective                     : reg:squarederror
-    subsample                     : 0.85
-    colsample_bytree              : 0.8
-    min_child_weight              : 3
-    gamma                         : 0.1
-    reg_alpha                     : 0.05
-    reg_lambda                    : 1.0
-    random_state                  : 42
-    n_jobs                        : -1
-    Lag Features                  : [1, 2, 3, 5, 7, 14, 21]
-    Roll Windows                  : [3, 7, 14, 21]
-    N Features                    : 23
-    Train Fraction                : 0.8
+    Model Params                  : {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.05}
+    Forecast Horizon              : 30 days
+    Init Train Days               : 120
+    Step Days                     : 7
+    Total Folds                   : 257
 
   TESTING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 67.3099
-    MAE                   : 41.6595
-    MAPE (%)              : 4.8563
-    R²                    : 0.912399
-    Median AE             : 21.661
-    Max AE                : 382.5391
-    RMSLE                 : 0.078452
-    Theil's U             : 0.907121
-    N_samples             : 385
-    Mean Actual           : 1022.706
-    Mean Predicted        : 1035.4057
-    Std Actual            : 227.4178
-    Std Predicted         : 199.1099
+    RMSE                  : 139.9641
+    MAE                   : 94.1743
+    MAPE (%)              : 8.0934
+    R²                    : 0.885049
+    Median AE             : 56.3901
+    Max AE                : 641.7177
+    RMSLE                 : 0.11737
+    Theil's U             : 2.123164
+    N_samples             : 7710
+    Mean Actual           : 1243.6614
+    Mean Predicted        : 1231.4871
+    Std Actual            : 412.819
+    Std Predicted         : 399.1203
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 67.3099 Rs/Quintal
+    RMSE         : 139.9641 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 41.6595 Rs/Quintal
+    MAE          : 94.1743 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 4.8563%
+    MAPE         : 8.0934%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : 0.912399
+    R²           : 0.885049
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 0.907121
+    Theil's U    : 2.123164
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+          fold     rmse      mae     mape
+count 257.0000 257.0000 257.0000 257.0000
+mean  129.0000 110.0909  94.1743   8.0935
+std    74.3337  86.5976  77.9664   6.5490
+min     1.0000  14.6100  12.1200   0.9000
+25%    65.0000  40.0100  31.8800   2.8300
+50%   129.0000  85.2900  71.1100   5.8800
+75%   193.0000 148.3000 125.3600  11.6000
+max   257.0000 400.3800 367.9600  35.7100
 
   ADDITIONAL INFORMATION
 ------------------------------------------------------------------------
-    CV RMSE (search)              : 97.65
+    Mean RMSE                     : 110.09
+    Mean MAE                      : 94.17
+    Mean MAPE                     : 8.09%
+    Best MAPE                     : 0.90%
+    Worst MAPE                    : 35.71%
 
 ========================================================================
   END OF REPORT

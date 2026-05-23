@@ -4,49 +4,64 @@
   Model       : LSTM (Long Short-Term Memory)
   Dataset     : TN Tomato Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 18:45:00
+  Generated   : 2026-05-23 00:10:45
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
     Sequence Length               : 30
-    Batch Size                    : 32
-    Test Fraction                 : 0.3
-    LSTM Layer 1 Units            : 64
-    LSTM Layer 2 Units            : 64
-    Dropout Rate                  : 0.2
-    Dense Hidden Units            : 32
-    Optimizer                     : Adam
-    Loss Function                 : MSE
+    Forecast Horizon              : 30 days
+    Init Train Days               : 90
+    Step Days                     : 7
+    Total Folds                   : 76
+    OOS Folds                     : 14
 
   TESTING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 242.0454
-    MAE                   : 174.9535
-    MAPE (%)              : 5.9424
-    R²                    : 0.96785
-    Median AE             : 103.8658
-    Max AE                : 853.0712
-    RMSLE                 : 0.076431
-    Theil's U             : 1.361468
-    N_samples             : 186
-    Mean Actual           : 2930.1123
-    Mean Predicted        : 2933.0984
-    Std Actual            : 1349.9096
-    Std Predicted         : 1301.2482
+    RMSE                  : 964.7556
+    MAE                   : 710.2159
+    MAPE (%)              : 31.0663
+    R²                    : 0.35151
+    Median AE             : 503.6054
+    Max AE                : 3154.4141
+    RMSLE                 : 0.336141
+    Theil's U             : 3.650806
+    N_samples             : 2280
+    Mean Actual           : 2668.0193
+    Mean Predicted        : 3120.5953
+    Std Actual            : 1198.0244
+    Std Predicted         : 1080.5985
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 242.0454 Rs/Quintal
+    RMSE         : 964.7556 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 174.9535 Rs/Quintal
+    MAE          : 710.2159 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 5.9424%
+    MAPE         : 31.0663%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : 0.96785
+    R²           : 0.35151
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 1.361468
+    Theil's U    : 3.650806
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+         fold      rmse       mae    mape
+count 14.0000   14.0000   14.0000 14.0000
+mean  69.5000  861.6514  728.8393 39.2571
+std    4.1833  566.0691  498.4100 27.6103
+min   63.0000   61.3800   49.6200  3.2400
+25%   66.2500  319.0425  245.8275 13.9575
+50%   69.5000  867.9350  722.3700 43.5300
+75%   72.7500 1320.6325 1118.1250 62.5575
+max   76.0000 1815.6500 1605.3500 83.1400
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean OOS RMSE                 : 861.65
+    Mean OOS MAE                  : 728.84
+    Mean OOS MAPE                 : 39.26%
 
 ========================================================================
   END OF REPORT
