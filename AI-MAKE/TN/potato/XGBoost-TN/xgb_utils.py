@@ -163,8 +163,8 @@ def build_features(df: pd.DataFrame, lags: list[int], roll_wins: list[int]) -> p
 
     # ── Price momentum ────────────────────────────────────────────────────────
     # TUNE: change the shift windows (7, 14) to capture different rhythms
-    feat["momentum_7"]  = feat["price"].pct_change(7)   * 100
-    feat["momentum_14"] = feat["price"].pct_change(14)  * 100
+    feat["momentum_7"]  = feat["price"].shift(1).pct_change(7)   * 100
+    feat["momentum_14"] = feat["price"].shift(1).pct_change(14)  * 100
 
     # ── Calendar features ─────────────────────────────────────────────────────
     feat["dayofweek"]   = feat.index.dayofweek        # 0=Mon … 6=Sun

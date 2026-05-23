@@ -4,14 +4,14 @@
   Model       : XGBoost Regressor
   Dataset     : TN Potato Price (AGMARKET)
   Report Type : Training
-  Generated   : 2026-05-20 12:27:20
+  Generated   : 2026-05-22 13:51:49
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
-    n_estimators                  : 500
-    max_depth                     : 3
-    learning_rate                 : 0.1
+    n_estimators                  : 100
+    max_depth                     : 5
+    learning_rate                 : 0.15
     objective                     : reg:squarederror
     subsample                     : 0.85
     colsample_bytree              : 0.8
@@ -28,31 +28,31 @@
 
   TRAINING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 6.5134
-    MAE                   : 5.0079
-    MAPE (%)              : 0.1143
-    R²                    : 0.999923
-    Median AE             : 4.0308
-    Max AE                : 22.7397
-    RMSLE                 : 0.001491
-    Theil's U             : 0.041142
+    RMSE                  : 14.2019
+    MAE                   : 10.3109
+    MAPE (%)              : 0.2364
+    R²                    : 0.999635
+    Median AE             : 7.6602
+    Max AE                : 90.3971
+    RMSLE                 : 0.003268
+    Theil's U             : 0.089704
     N_samples             : 512
     Mean Actual           : 4485.1908
-    Mean Predicted        : 4485.2662
+    Mean Predicted        : 4485.3383
     Std Actual            : 743.8114
-    Std Predicted         : 743.6738
+    Std Predicted         : 742.4972
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 6.5134 Rs/Quintal
+    RMSE         : 14.2019 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 5.0079 Rs/Quintal
+    MAE          : 10.3109 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 0.1143%
+    MAPE         : 0.2364%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : 0.999923
+    R²           : 0.999635
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 0.041142
+    Theil's U    : 0.089704
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
 
   ADDITIONAL INFORMATION

@@ -1,0 +1,53 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : LSTM (Long Short-Term Memory)
+  Dataset     : TN Tomato Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-05-22 18:45:00
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Sequence Length               : 30
+    Batch Size                    : 32
+    Test Fraction                 : 0.3
+    LSTM Layer 1 Units            : 64
+    LSTM Layer 2 Units            : 64
+    Dropout Rate                  : 0.2
+    Dense Hidden Units            : 32
+    Optimizer                     : Adam
+    Loss Function                 : MSE
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 242.0454
+    MAE                   : 174.9535
+    MAPE (%)              : 5.9424
+    R²                    : 0.96785
+    Median AE             : 103.8658
+    Max AE                : 853.0712
+    RMSLE                 : 0.076431
+    Theil's U             : 1.361468
+    N_samples             : 186
+    Mean Actual           : 2930.1123
+    Mean Predicted        : 2933.0984
+    Std Actual            : 1349.9096
+    Std Predicted         : 1301.2482
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 242.0454 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 174.9535 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 5.9424%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.96785
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 1.361468
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+========================================================================
+  END OF REPORT
+========================================================================

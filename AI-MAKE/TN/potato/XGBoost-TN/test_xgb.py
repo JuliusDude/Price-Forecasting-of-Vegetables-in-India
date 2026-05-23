@@ -229,6 +229,8 @@ def walk_forward(df: pd.DataFrame, saved: dict, horizon: int):
     total_folds = len(fold_starts)
     frames      = []
     all_metrics = []
+    all_y_true  = []
+    all_y_pred  = []
     fold        = 0
 
     print(f"\nWalk-forward validation:")
@@ -284,6 +286,8 @@ def walk_forward(df: pd.DataFrame, saved: dict, horizon: int):
             "mape":      round(mape(actual.values, fc_vals[:len(actual)]), 2),
         }
         all_metrics.append(fold_m)
+        all_y_true.extend(actual.values[:len(fc_vals)])
+        all_y_pred.extend(fc_vals[:len(actual)])
 
         pct = fold / total_folds * 100
         print(f"  Fold {fold:>3}/{total_folds}  train={len(train_df)}d  "
@@ -301,7 +305,7 @@ def walk_forward(df: pd.DataFrame, saved: dict, horizon: int):
         )
         frames.append((frame, FRAME_DUR))
 
-    return all_metrics, frames, total_folds
+    return all_metrics, frames, total_folds, np.array(all_y_true), np.array(all_y_pred)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -406,7 +410,7 @@ def main():
         saved = pickle.load(f)
     print(f"Loaded model  params={saved['params']}")
 
-    all_metrics, frames, total_folds = walk_forward(df, saved, args.horizon)
+    all_metrics, frames, total_folds, wf_y_true, wf_y_pred = walk_forward(df, saved, args.horizon)
 
     if not frames:
         print("ERROR: No frames produced.")
@@ -427,8 +431,8 @@ def main():
         output_dir=OUTPUT_DIR,
         model_name="XGBoost Regressor",
         dataset_name="TN Potato Price (AGMARKET)",
-        y_true_test=np.array([m["rmse"] for m in all_metrics]),
-        y_pred_test=np.zeros(len(all_metrics)),
+        y_true_test=wf_y_true,
+        y_pred_test=wf_y_pred,
         hyperparams={
             "Model Params": str(saved["params"]),
             "Forecast Horizon": f"{args.horizon} days",

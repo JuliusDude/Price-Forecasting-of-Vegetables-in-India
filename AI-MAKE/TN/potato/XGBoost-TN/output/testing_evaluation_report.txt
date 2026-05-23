@@ -4,12 +4,12 @@
   Model       : XGBoost Regressor
   Dataset     : TN Potato Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-20 12:42:11
+  Generated   : 2026-05-22 18:23:17
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
-    Model Params                  : {'n_estimators': 500, 'max_depth': 3, 'learning_rate': 0.1}
+    Model Params                  : {'n_estimators': 100, 'max_depth': 5, 'learning_rate': 0.15}
     Forecast Horizon              : 30 days
     Init Train Days               : 120
     Step Days                     : 7
@@ -17,52 +17,52 @@
 
   TESTING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 529.6362
-    MAE                   : 432.703
-    MAPE (%)              : 100.0
-    R²                    : -2.007145
-    Median AE             : 343.07
-    Max AE                : 1605.95
-    RMSLE                 : nan
-    Theil's U             : 1.737959
-    N_samples             : 74
-    Mean Actual           : 432.703
-    Mean Predicted        : 0.0
-    Std Actual            : 305.4221
-    Std Predicted         : 0.0
+    RMSE                  : 398.7616
+    MAE                   : 306.2499
+    MAPE (%)              : 7.7542
+    R²                    : 0.648803
+    Median AE             : 238.3457
+    Max AE                : 1936.5529
+    RMSLE                 : 0.094246
+    Theil's U             : 2.266778
+    N_samples             : 2220
+    Mean Actual           : 3993.6478
+    Mean Predicted        : 4163.2161
+    Std Actual            : 672.8806
+    Std Predicted         : 702.4502
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 529.6362 Rs/Quintal
+    RMSE         : 398.7616 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 432.703 Rs/Quintal
+    MAE          : 306.2499 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 100.0%
+    MAPE         : 7.7542%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : -2.007145
+    R²           : 0.648803
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 1.737959
+    Theil's U    : 2.266778
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
 
   FOLD-LEVEL SUMMARY (Walk-Forward Validation)
 ------------------------------------------------------------------------
-         fold      rmse       mae    mape
-count 74.0000   74.0000   74.0000 74.0000
-mean  37.5000  432.7030  373.1522  9.5026
-std   21.5058  307.5070  286.2406  7.1507
-min    1.0000   92.8100   73.8000  1.5500
-25%   19.2500  237.3475  189.0425  5.2000
-50%   37.5000  343.0700  254.5950  7.1600
-75%   55.7500  546.3775  456.1700 12.4475
-max   74.0000 1605.9500 1502.5600 37.1500
+         fold     rmse      mae    mape
+count 74.0000  74.0000  74.0000 74.0000
+mean  37.5000 358.2061 306.2505  7.7541
+std   21.5058 176.4069 165.6817  3.9561
+min    1.0000 108.4700  89.2300  1.6600
+25%   19.2500 216.7600 187.3225  4.5150
+50%   37.5000 321.2900 257.8200  7.0950
+75%   55.7500 453.1600 393.4375 10.4725
+max   74.0000 862.7800 789.5200 18.9000
 
   ADDITIONAL INFORMATION
 ------------------------------------------------------------------------
-    Mean RMSE                     : 432.70
-    Mean MAE                      : 373.15
-    Mean MAPE                     : 9.50%
-    Best MAPE                     : 1.55%
-    Worst MAPE                    : 37.15%
+    Mean RMSE                     : 358.21
+    Mean MAE                      : 306.25
+    Mean MAPE                     : 7.75%
+    Best MAPE                     : 1.66%
+    Worst MAPE                    : 18.90%
 
 ========================================================================
   END OF REPORT

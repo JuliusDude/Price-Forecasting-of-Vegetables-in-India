@@ -38,6 +38,10 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
+from evaluation_report import (
+    generate_training_report, generate_testing_report, generate_comparison_report
+)
 from xgb_utils import (
     load_tomato, train_test_split, build_features, metrics_dict,
     STYLE, apply_style, ensure_dirs,
@@ -254,7 +258,7 @@ def build_fit_frame(
 
     fig.text(
         0.5, 0.01,
-        "National Tomato Price Forecasting  ·  XGBoost Fitting  ·  Data: AGMARKET 2024–2026",
+        "TN Tomato Price Forecasting  ·  XGBoost Fitting  ·  Data: AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
     plt.tight_layout(rect=[0, 0.03, 1, 1])
@@ -337,7 +341,7 @@ def main():
     ensure_dirs()
 
     print("=" * 60)
-    print("  XGBoost Training — National Tomato Price Forecasting")
+    print("  XGBoost Training — TN Tomato Price Forecasting")
     print("=" * 60)
 
     # ── Load data & build features ────────────────────────────────────────────
@@ -467,7 +471,7 @@ def main():
     # ── Save summary ───────────────────────────────────────────────────────────
     summary_path = OUTPUT_DIR / "xgb_fit_summary.txt"
     with open(summary_path, "w", encoding="utf-8") as f:
-        f.write("XGBoost Model Summary — National Tomato Price Forecasting\n")
+        f.write("XGBoost Model Summary — TN Tomato Price Forecasting\n")
         f.write("=" * 52 + "\n\n")
         f.write(f"Best hyperparameters:\n")
         for k, v in best_params.items():
@@ -490,6 +494,50 @@ def main():
         for fname, score in feat_imp.head(10).items():
             f.write(f"  {fname:<22}  {score:.1f}\n")
     print(f"  Summary → {summary_path}")
+
+    # ── Generate Evaluation Reports ───────────────────────────────────────────
+    print("\n[Report]  Generating Evaluation Reports…")
+    all_hparams = {**best_params, **{k: v for k, v in XGB_FIXED_PARAMS.items() if k != 'verbosity'}}
+    all_hparams["Lag Features"] = str(LAG_FEATURES)
+    all_hparams["Roll Windows"] = str(ROLL_WINDOWS)
+    all_hparams["N Features"] = len(feat_cols)
+    all_hparams["Train Fraction"] = TRAIN_FRAC
+
+    train_report = generate_training_report(
+        output_dir=OUTPUT_DIR,
+        model_name="XGBoost Regressor",
+        dataset_name="TN Tomato Price (AGMARKET)",
+        y_true_train=y_train.values,
+        y_pred_train=fitted,
+        hyperparams=all_hparams,
+        extra_info={
+            "Data Period": f"{df.index[0].date()} to {df.index[-1].date()}",
+            "Total Features": len(feat_cols),
+            "Top Feature": feat_imp.index[0] if len(feat_imp) > 0 else "N/A",
+        },
+    )
+
+    test_preds = model.predict(X_test)
+    test_report = generate_testing_report(
+        output_dir=OUTPUT_DIR,
+        model_name="XGBoost Regressor",
+        dataset_name="TN Tomato Price (AGMARKET)",
+        y_true_test=y_test.values,
+        y_pred_test=test_preds,
+        hyperparams=all_hparams,
+        extra_info={
+            "CV RMSE (search)": f"{cv_rmse:.2f}",
+        },
+    )
+
+    generate_comparison_report(
+        output_dir=OUTPUT_DIR,
+        model_name="XGBoost Regressor",
+        dataset_name="TN Tomato Price (AGMARKET)",
+        train_metrics=train_report,
+        test_metrics=test_report,
+        hyperparams=all_hparams,
+    )
 
     print("\n" + "=" * 60)
     print("  Done. Run test_xgb.py → walk-forward GIF")

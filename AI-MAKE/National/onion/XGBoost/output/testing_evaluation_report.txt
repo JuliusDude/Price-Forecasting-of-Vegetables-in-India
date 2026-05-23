@@ -1,0 +1,64 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : XGBoost Regressor
+  Dataset     : National Onion Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-05-22 13:55:00
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    n_estimators                  : 300
+    max_depth                     : 3
+    learning_rate                 : 0.05
+    objective                     : reg:squarederror
+    subsample                     : 0.85
+    colsample_bytree              : 0.8
+    min_child_weight              : 3
+    gamma                         : 0.1
+    reg_alpha                     : 0.05
+    reg_lambda                    : 1.0
+    random_state                  : 42
+    n_jobs                        : -1
+    Lag Features                  : [1, 2, 3, 5, 7, 14, 21]
+    Roll Windows                  : [3, 7, 14, 21]
+    N Features                    : 23
+    Train Fraction                : 0.8
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 96.5872
+    MAE                   : 68.5149
+    MAPE (%)              : 5.5436
+    R²                    : 0.73728
+    Median AE             : 51.1055
+    Max AE                : 603.3908
+    RMSLE                 : 0.074914
+    Theil's U             : 0.659331
+    N_samples             : 385
+    Mean Actual           : 1201.9985
+    Mean Predicted        : 1206.5122
+    Std Actual            : 188.44
+    Std Predicted         : 165.704
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 96.5872 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 68.5149 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 5.5436%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.73728
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 0.659331
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    CV RMSE (search)              : 151.14
+
+========================================================================
+  END OF REPORT
+========================================================================

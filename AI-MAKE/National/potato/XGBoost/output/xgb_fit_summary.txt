@@ -1,0 +1,66 @@
+XGBoost Model Summary — National Potato Price Forecasting
+====================================================
+
+Best hyperparameters:
+  n_estimators        : 100
+  max_depth           : 3
+  learning_rate       : 0.05
+
+Fixed params:
+  objective           : reg:squarederror
+  subsample           : 0.85
+  colsample_bytree    : 0.8
+  min_child_weight    : 3
+  gamma               : 0.1
+  reg_alpha           : 0.05
+  reg_lambda          : 1.0
+  random_state        : 42
+  n_jobs              : -1
+  verbosity           : 0
+
+Features (23):
+  lag_1
+  lag_2
+  lag_3
+  lag_5
+  lag_7
+  lag_14
+  lag_21
+  roll_mean_3
+  roll_std_3
+  roll_mean_7
+  roll_std_7
+  roll_mean_14
+  roll_std_14
+  roll_mean_21
+  roll_std_21
+  momentum_7
+  momentum_14
+  dayofweek
+  dayofmonth
+  month
+  quarter
+  arrivals_lag1
+  arrivals_lag7
+
+Training Metrics:
+  RMSE : 35.58
+  MAE  : 25.28
+  MAPE : 2.24%
+
+Test (held-out) Metrics:
+  RMSE : 67.31
+  MAE  : 41.66
+  MAPE : 4.86%
+
+Top Feature Importances (gain):
+  lag_2                   12303977.0
+  roll_mean_3             8738743.0
+  lag_3                   4897097.0
+  lag_5                   4520860.5
+  roll_mean_7             3743572.2
+  lag_1                   1646808.8
+  lag_7                   161740.0
+  momentum_14             42008.3
+  lag_14                  31950.3
+  momentum_7              31162.1

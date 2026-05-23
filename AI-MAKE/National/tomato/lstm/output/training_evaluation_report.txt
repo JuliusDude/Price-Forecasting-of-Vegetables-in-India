@@ -1,0 +1,57 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : LSTM (Long Short-Term Memory)
+  Dataset     : National Tomato Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-05-22 18:44:58
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Sequence Length               : 30
+    Batch Size                    : 32
+    Test Fraction                 : 0.3
+    LSTM Layer 1 Units            : 64
+    LSTM Layer 2 Units            : 64
+    Dropout Rate                  : 0.2
+    Dense Hidden Units            : 32
+    Optimizer                     : Adam
+    Loss Function                 : MSE
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 230.4091
+    MAE                   : 153.0128
+    MAPE (%)              : 9.6887
+    R²                    : 0.968922
+    Median AE             : 107.6294
+    Max AE                : 1873.0803
+    RMSLE                 : 0.120992
+    Theil's U             : 1.165367
+    N_samples             : 1341
+    Mean Actual           : 1835.9124
+    Mean Predicted        : 1887.8706
+    Std Actual            : 1306.9913
+    Std Predicted         : 1229.9048
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 230.4091 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 153.0128 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 9.6887%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.968922
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 1.165367
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Total Parameters              : 52033
+
+========================================================================
+  END OF REPORT
+========================================================================

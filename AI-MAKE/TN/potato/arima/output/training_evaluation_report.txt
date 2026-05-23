@@ -4,7 +4,7 @@
   Model       : ARIMA(4, 1, 4)
   Dataset     : TN Potato Price (AGMARKET)
   Report Type : Training
-  Generated   : 2026-05-20 12:26:15
+  Generated   : 2026-05-22 14:53:30
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION

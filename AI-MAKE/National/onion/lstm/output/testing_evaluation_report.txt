@@ -1,0 +1,53 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : LSTM (Long Short-Term Memory)
+  Dataset     : National Onion Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-05-22 18:44:57
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Sequence Length               : 30
+    Batch Size                    : 32
+    Test Fraction                 : 0.3
+    LSTM Layer 1 Units            : 64
+    LSTM Layer 2 Units            : 64
+    Dropout Rate                  : 0.2
+    Dense Hidden Units            : 32
+    Optimizer                     : Adam
+    Loss Function                 : MSE
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 149.6327
+    MAE                   : 114.0178
+    MAPE (%)              : 7.288
+    R²                    : 0.967446
+    Median AE             : 91.6746
+    Max AE                : 740.2485
+    RMSLE                 : 0.092814
+    Theil's U             : 0.91103
+    N_samples             : 575
+    Mean Actual           : 1657.0762
+    Mean Predicted        : 1681.275
+    Std Actual            : 829.3289
+    Std Predicted         : 819.3771
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 149.6327 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 114.0178 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 7.288%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.967446
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 0.91103
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+========================================================================
+  END OF REPORT
+========================================================================

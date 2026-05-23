@@ -50,10 +50,10 @@ MODEL_CONFIGS = {
         "brinjal":{"dir": "GRNN",        "script": "test_grnn.py"},
     },
     "lstm": {
-        "potato": {"dir": "lstm",        "script": "test_lstm.py"},
-        "onion":  {"dir": "lstm",        "script": "test_lstm.py"},
-        "tomato": {"dir": "lstm",        "script": "test_lstm.py"},
-        "brinjal":{"dir": "lstm",        "script": "test_lstm.py"},
+        "potato": {"dir": "lstm",        "script": "test_lstm_wf.py"},
+        "onion":  {"dir": "lstm",        "script": "test_lstm_wf.py"},
+        "tomato": {"dir": "lstm",        "script": "test_lstm_wf.py"},
+        "brinjal":{"dir": "lstm",        "script": "test_lstm_wf.py"},
     },
 }
 

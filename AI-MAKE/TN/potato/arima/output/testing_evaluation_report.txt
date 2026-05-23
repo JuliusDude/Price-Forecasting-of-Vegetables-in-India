@@ -4,7 +4,7 @@
   Model       : ARIMA(4, 1, 4)
   Dataset     : TN Potato Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-20 12:40:59
+  Generated   : 2026-05-22 19:09:18
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
@@ -17,31 +17,31 @@
 
   TESTING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 313.2619
-    MAE                   : 270.3219
-    MAPE (%)              : 100.0
-    R²                    : -2.91607
-    Median AE             : 217.0
-    Max AE                : 653.03
-    RMSLE                 : nan
-    Theil's U             : 2.425074
-    N_samples             : 78
-    Mean Actual           : 270.3219
-    Mean Predicted        : 0.0
-    Std Actual            : 158.3005
-    Std Predicted         : 0.0
+    RMSE                  : 313.2617
+    MAE                   : 227.4347
+    MAPE (%)              : 5.6281
+    R²                    : 0.818422
+    Median AE             : 162.938
+    Max AE                : 1953.6603
+    RMSLE                 : 0.074422
+    Theil's U             : 1.944821
+    N_samples             : 2340
+    Mean Actual           : 4082.2126
+    Mean Predicted        : 4160.8291
+    Std Actual            : 735.1487
+    Std Predicted         : 734.3019
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 313.2619 Rs/Quintal
+    RMSE         : 313.2617 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 270.3219 Rs/Quintal
+    MAE          : 227.4347 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 100.0%
+    MAPE         : 5.6281%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : -2.91607
+    R²           : 0.818422
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 2.425074
+    Theil's U    : 1.944821
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
 
   FOLD-LEVEL SUMMARY (Walk-Forward Validation)

@@ -27,6 +27,8 @@ from national_utils import (
     OUTPUT_DIR, MODEL_DIR,
 )
 from arima_utils import STYLE, apply_style, rmse as _rmse, mape as _mape
+sys.path.insert(0, str(THIS_DIR.parent.parent.parent))
+from evaluation_report import generate_training_report, generate_comparison_report
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.stattools import adfuller
 
@@ -231,6 +233,33 @@ def main():
         f.write(f"N observations    : {len(series)}\n\n")
         f.write(str(final_fit["model"].summary()))
     print(f"Summary saved -> {OUTPUT_DIR / 'best_model_summary.txt'}")
+
+    # ── Generate Evaluation Reports ───────────────────────────────────────────
+    print("\n[Report]  Generating Training Evaluation Report…")
+    fitted_vals = final_fit["model"].fittedvalues
+    y_actual = series.reindex(fitted_vals.index).values
+    y_fitted = fitted_vals.values
+    mask = ~np.isnan(y_actual) & ~np.isnan(y_fitted)
+
+    train_metrics = generate_training_report(
+        output_dir=OUTPUT_DIR,
+        model_name=f"ARIMA{final_fit['order']}",
+        dataset_name="TN Tomato Price (AGMARKET)",
+        y_true_train=y_actual[mask],
+        y_pred_train=y_fitted[mask],
+        hyperparams={
+            "Order (p,d,q)": str(final_fit["order"]),
+            "AIC": final_fit["aic"],
+            "BIC": final_fit["bic"],
+            "Train Fraction": 0.8,
+            "P Range": str(list(P_RANGE)),
+            "Q Range": str(list(Q_RANGE)),
+        },
+        extra_info={
+            "Data Period": f"{series.index[0].date()} to {series.index[-1].date()}",
+            "Total Observations": len(series),
+        },
+    )
 
     print(f"\nTop 5 models by AIC:")
     for r in sorted_r[:5]:

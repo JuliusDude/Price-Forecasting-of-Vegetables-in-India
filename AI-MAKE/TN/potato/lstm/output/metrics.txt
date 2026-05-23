@@ -1,7 +1,7 @@
-Train RMSE : 206.38
-Train MAE  : 150.93
-Train MAPE : 3.24%
+Train RMSE : 221.16
+Train MAE  : 162.13
+Train MAPE : 3.46%
 
-Test RMSE  : 122.25
-Test MAE   : 105.62
-Test MAPE  : 3.41%
+Test RMSE  : 146.91
+Test MAE   : 129.25
+Test MAPE  : 4.20%

@@ -1,0 +1,53 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : GRNN (General Regression Neural Network)
+  Dataset     : TN Onion Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-05-22 18:41:22
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Lag (input window)            : 14
+    Optimal σ (bandwidth)         : 0.025414
+    Train Fraction                : 0.8
+    Training Patterns             : 523
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 44.248
+    MAE                   : 28.3362
+    MAPE (%)              : 0.7998
+    R²                    : 0.998972
+    Median AE             : 19.4747
+    Max AE                : 292.8061
+    RMSLE                 : 0.012757
+    Theil's U             : 0.225059
+    N_samples             : 523
+    Mean Actual           : 4114.3503
+    Mean Predicted        : 4112.4386
+    Std Actual            : 1380.2137
+    Std Predicted         : 1378.3819
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 44.248 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 28.3362 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 0.7998%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.998972
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 0.225059
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Data Period                   : 2023-08-17 → 2026-04-30
+    Total Observations            : 672
+
+========================================================================
+  END OF REPORT
+========================================================================

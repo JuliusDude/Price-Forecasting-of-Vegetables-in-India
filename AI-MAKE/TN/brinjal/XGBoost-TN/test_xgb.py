@@ -34,6 +34,8 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
+from evaluation_report import generate_testing_report
 from xgb_utils import (
     load_brinjal, build_features, get_feature_cols, metrics_dict,
     rmse, mae, mape,
@@ -198,7 +200,7 @@ def build_wf_frame(
                 fontsize=8, transform=bar_ax.transAxes)
 
     fig.text(0.5, 0.005,
-             "National Brinjal Price Forecasting  ·  XGBoost Walk-Forward  ·  AGMARKET 2024–2026",
+             "TN Brinjal Price Forecasting  ·  XGBoost Walk-Forward  ·  AGMARKET 2024–2026",
              ha="center", color=STYLE["subtext"], fontsize=8)
 
     plt.tight_layout(rect=[0, 0.06, 1, 1])
@@ -225,6 +227,8 @@ def walk_forward(df: pd.DataFrame, saved: dict, horizon: int):
     total_folds = len(fold_starts)
     frames      = []
     all_metrics = []
+    all_y_true  = []
+    all_y_pred  = []
     fold        = 0
 
     print(f"\nWalk-forward validation:")
@@ -280,6 +284,8 @@ def walk_forward(df: pd.DataFrame, saved: dict, horizon: int):
             "mape":      round(mape(actual.values, fc_vals[:len(actual)]), 2),
         }
         all_metrics.append(fold_m)
+        all_y_true.extend(actual.values[:len(fc_vals)])
+        all_y_pred.extend(fc_vals[:len(actual)])
 
         pct = fold / total_folds * 100
         print(f"  Fold {fold:>3}/{total_folds}  train={len(train_df)}d  "
@@ -297,7 +303,7 @@ def walk_forward(df: pd.DataFrame, saved: dict, horizon: int):
         )
         frames.append((frame, FRAME_DUR))
 
-    return all_metrics, frames, total_folds
+    return all_metrics, frames, total_folds, np.array(all_y_true), np.array(all_y_pred)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -346,7 +352,7 @@ def final_forecast_plot(df: pd.DataFrame, saved: dict, horizon: int,
                 color=STYLE["best"], fontsize=9,
                 arrowprops=dict(arrowstyle="->", color=STYLE["best"], lw=1.2))
 
-    ax.set_title(f"XGBoost  ·  {horizon}-Day Price Forecast  ·  National Brinjal",
+    ax.set_title(f"XGBoost  ·  {horizon}-Day Price Forecast  ·  TN Brinjal",
                  color=STYLE["best"], fontsize=13, fontweight="bold", pad=10)
     ax.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}"))
@@ -357,7 +363,7 @@ def final_forecast_plot(df: pd.DataFrame, saved: dict, horizon: int,
               edgecolor=STYLE["grid"], fontsize=10)
 
     fig.text(0.5, 0.01,
-             "National Brinjal Price Forecasting  ·  XGBoost  ·  AGMARKET 2024–2026",
+             "TN Brinjal Price Forecasting  ·  XGBoost  ·  AGMARKET 2024–2026",
              ha="center", color=STYLE["subtext"], fontsize=8)
 
     plt.tight_layout(rect=[0, 0.03, 1, 1])
@@ -389,7 +395,7 @@ def main():
     args = parse_args()
 
     print("=" * 60)
-    print("  XGBoost Walk-Forward Validation — National Brinjal")
+    print("  XGBoost Walk-Forward Validation — TN Brinjal")
     print("=" * 60)
 
     df = load_brinjal()
@@ -402,7 +408,7 @@ def main():
         saved = pickle.load(f)
     print(f"Loaded model  params={saved['params']}")
 
-    all_metrics, frames, total_folds = walk_forward(df, saved, args.horizon)
+    all_metrics, frames, total_folds, wf_y_true, wf_y_pred = walk_forward(df, saved, args.horizon)
 
     if not frames:
         print("ERROR: No frames produced.")
@@ -416,6 +422,31 @@ def main():
     print(f"  Best MAPE : {df_m['mape'].min():.2f}%")
     print(f"  Worst MAPE: {df_m['mape'].max():.2f}%")
     df_m.to_csv(OUTPUT_DIR / "walk_forward_metrics.csv", index=False)
+
+    # ── Generate Testing Evaluation Report ──────────────────────────────────
+    print("\n[Report]  Generating Testing Evaluation Report…")
+    generate_testing_report(
+        output_dir=OUTPUT_DIR,
+        model_name="XGBoost Regressor",
+        dataset_name="TN Brinjal Price (AGMARKET)",
+        y_true_test=wf_y_true,
+        y_pred_test=wf_y_pred,
+        hyperparams={
+            "Model Params": str(saved["params"]),
+            "Forecast Horizon": f"{args.horizon} days",
+            "Init Train Days": INIT_TRAIN_DAYS,
+            "Step Days": STEP_DAYS,
+            "Total Folds": len(df_m),
+        },
+        extra_info={
+            "Mean RMSE": f"{df_m['rmse'].mean():.2f}",
+            "Mean MAE": f"{df_m['mae'].mean():.2f}",
+            "Mean MAPE": f"{df_m['mape'].mean():.2f}%",
+            "Best MAPE": f"{df_m['mape'].min():.2f}%",
+            "Worst MAPE": f"{df_m['mape'].max():.2f}%",
+        },
+        fold_metrics_df=df_m,
+    )
 
     mean_rmse = df_m["rmse"].mean()
     fc_mean   = final_forecast_plot(df, saved, args.horizon, mean_rmse)

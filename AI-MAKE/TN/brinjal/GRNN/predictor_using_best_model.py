@@ -76,7 +76,7 @@ def save_plot(series, df, days):
                     label=f"+/-{int(BAND_FACTOR*100)}% Band")
     lp=series.iloc[-1]
     ax.scatter([series.index[-1]],[lp],color=STYLE["actual"],s=60,zorder=5,label=f"Last Rs.{lp:,.0f}")
-    ax.set_title(f"National Brinjal - GRNN - {days}-Day Forecast",color=STYLE["best"],fontsize=13,fontweight="bold",pad=10)
+    ax.set_title(f"TN Brinjal - GRNN - {days}-Day Forecast",color=STYLE["best"],fontsize=13,fontweight="bold",pad=10)
     ax.set_ylabel("Price (Rs/Quintal)",color=STYLE["text"],fontsize=10)
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f"Rs.{x:,.0f}"))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
@@ -99,7 +99,7 @@ def main():
     print("\n" + "="*54)
     print("   GRNN Brinjal Price Predictor - National Average")
     print("="*54 + "\n")
-    data_path = Path(__file__).resolve().parent / "data" / "N_brinjal21_26.csv"
+    data_path = Path(__file__).resolve().parent / "data" / "brinjal21_26.csv"
     series=load_brinjal(data_path)
     lp=float(series.iloc[-1])
     print(f"  Last data point: {series.index[-1].date()} -> Rs.{lp:,.0f}/Quintal")

@@ -196,6 +196,8 @@ def walk_forward_validation(
 ):
     frames      = []
     all_metrics = []
+    all_y_true  = []
+    all_y_pred  = []
     fold        = 0
     n           = len(series)
     fold_starts = list(range(INIT_TRAIN_DAYS, n - horizon, STEP_DAYS))
@@ -217,11 +219,11 @@ def walk_forward_validation(
             continue
 
         try:
-            g = GRNN(sigma=used_sigma, lag=lag)
+            # Re-optimize sigma every 10 folds to resolve pessimistic bias while maintaining speed
+            current_sigma = None if (fold == 1 or fold % 10 == 0) else used_sigma
+            g = GRNN(sigma=current_sigma, lag=lag)
             g.fit(train.values, verbose=False)
-            # Lock sigma after first fold (speeds up subsequent folds)
-            if used_sigma is None:
-                used_sigma = g._sigma_
+            used_sigma = g._sigma_
 
             fc_vals = g.forecast(train.values, steps=len(actual))
             fc_idx  = actual.index
@@ -242,6 +244,8 @@ def walk_forward_validation(
             "mape":      round(mape(y_act, y_pred), 2),
         }
         all_metrics.append(fold_m)
+        all_y_true.extend(y_act[:len(y_pred)])
+        all_y_pred.extend(y_pred[:len(y_act)])
 
         pct = fold / total_folds * 100
         print(f"  Fold {fold:>3}/{total_folds}  train={len(train)}d  "
@@ -260,7 +264,7 @@ def walk_forward_validation(
         )
         frames.append((frame, FRAME_DUR))
 
-    return all_metrics, frames, total_folds, used_sigma
+    return all_metrics, frames, total_folds, used_sigma, np.array(all_y_true), np.array(all_y_pred)
 
 
 # ── Final forecast static plot ────────────────────────────────────────────────
@@ -382,7 +386,7 @@ def main():
     lag     = args.lag
 
     # ── Walk-forward ──────────────────────────────────────────────────────────
-    all_metrics, frames, total_folds, final_sigma = walk_forward_validation(
+    all_metrics, frames, total_folds, final_sigma, wf_y_true, wf_y_pred = walk_forward_validation(
         series, lag, horizon, sigma=saved_sigma
     )
 
@@ -407,8 +411,8 @@ def main():
         output_dir=OUTPUT_DIR,
         model_name="GRNN (General Regression Neural Network)",
         dataset_name="TN Potato Price (AGMARKET)",
-        y_true_test=np.array([m["rmse"] for m in all_metrics]),
-        y_pred_test=np.zeros(len(all_metrics)),
+        y_true_test=wf_y_true,
+        y_pred_test=wf_y_pred,
         hyperparams={
             "Lag": lag,
             "Sigma": f"{final_sigma:.6f}" if final_sigma else "auto (LOO-CV)",

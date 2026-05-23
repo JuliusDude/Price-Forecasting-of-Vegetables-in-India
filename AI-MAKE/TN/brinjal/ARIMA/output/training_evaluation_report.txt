@@ -1,0 +1,55 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : ARIMA(1, 0, 5)
+  Dataset     : TN Brinjal Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-05-22 14:55:26
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Order (p,d,q)                 : (1, 0, 5)
+    AIC                           : 8481.52
+    BIC                           : 8517.4
+    Train Fraction                : 0.8
+    P Range                       : [0, 1, 2, 3, 4, 5]
+    Q Range                       : [0, 1, 2, 3, 4, 5]
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 166.2782
+    MAE                   : 108.611
+    MAPE (%)              : 2.593
+    R²                    : 0.968135
+    Median AE             : 69.5993
+    Max AE                : 1673.4056
+    RMSLE                 : 0.037691
+    Theil's U             : 0.946134
+    N_samples             : 662
+    Mean Actual           : 4157.3544
+    Mean Predicted        : 4156.7117
+    Std Actual            : 931.4915
+    Std Predicted         : 915.7938
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 166.2782 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 108.611 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 2.593%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.968135
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 0.946134
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Data Period                   : 2024-07-08 to 2026-04-30
+    Total Observations            : 662
+
+========================================================================
+  END OF REPORT
+========================================================================

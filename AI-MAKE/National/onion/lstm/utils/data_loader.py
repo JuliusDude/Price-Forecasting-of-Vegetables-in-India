@@ -17,8 +17,12 @@ def load_series():
 
     prices = df["price"].values.reshape(-1, 1)
 
+    # Fit scaler only on training portion to prevent data leakage
+    # (train_lstm.py uses test_size=0.3, so training = first 70%)
+    n_train = int(len(prices) * 0.7)
     scaler = MinMaxScaler()
-    scaled = scaler.fit_transform(prices)
+    scaler.fit(prices[:n_train])
+    scaled = scaler.transform(prices)
 
     SCALER_PATH.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(scaler, SCALER_PATH)

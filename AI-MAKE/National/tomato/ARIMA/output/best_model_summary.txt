@@ -9,8 +9,8 @@ N observations    : 1946
 ==============================================================================
 Dep. Variable:                  price   No. Observations:                 1946
 Model:                 ARIMA(2, 0, 5)   Log Likelihood              -13056.985
-Date:                Wed, 20 May 2026   AIC                          26131.969
-Time:                        12:33:57   BIC                          26182.103
+Date:                Fri, 22 May 2026   AIC                          26131.969
+Time:                        14:56:41   BIC                          26182.103
 Sample:                    01-01-2021   HQIC                         26150.406
                          - 04-30-2026                                         
 Covariance Type:                  opg                                         

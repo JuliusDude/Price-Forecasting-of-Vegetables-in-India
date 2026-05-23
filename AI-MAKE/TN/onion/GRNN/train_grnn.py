@@ -31,6 +31,8 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
+from evaluation_report import generate_training_report
 from grnn_utils import (
     load_onion, train_test_split, metrics_dict,
     STYLE, apply_style, ensure_dirs,
@@ -158,7 +160,7 @@ def build_fit_frame(
     # Footer
     fig.text(
         0.5, 0.01,
-        "National Onion Price Forecasting  ·  GRNN Fitting  ·  Data: AGMARKET 2024–2026",
+        "TN Onion Price Forecasting  ·  GRNN Fitting  ·  Data: AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -178,11 +180,11 @@ def main():
     ensure_dirs()
 
     print("=" * 60)
-    print("  GRNN Training — National Onion Price Forecasting")
+    print("  GRNN Training — TN Onion Price Forecasting")
     print("=" * 60)
 
     # Load data
-    data_path = Path(__file__).resolve().parent / "data" / "N_onion21_26.csv"
+    data_path = Path(__file__).resolve().parent / "data" / "onion21_26.csv"
     series = load_onion(data_path)
     train, test = train_test_split(series, TRAIN_FRAC)
 
@@ -290,7 +292,7 @@ def main():
     # Save summary
     summary_path = OUTPUT_DIR / "grnn_fit_summary.txt"
     with open(summary_path, "w", encoding="utf-8") as f:
-        f.write("GRNN Model Summary — National Onion Price Forecasting\n")
+        f.write("GRNN Model Summary — TN Onion Price Forecasting\n")
         f.write("=" * 50 + "\n\n")
         f.write(f"Lag (input window)  : {LAG} days\n")
         f.write(f"Optimal σ (bandwidth): {sigma:.6f}\n")
@@ -303,6 +305,26 @@ def main():
         f.write(f"Total observations: {len(series)}\n")
 
     print(f"  Summary saved  → {summary_path}")
+
+    # ── Generate Training Evaluation Report ─────────────────────────────────
+    print("\n[Report]  Generating Training Evaluation Report…")
+    generate_training_report(
+        output_dir=OUTPUT_DIR,
+        model_name="GRNN (General Regression Neural Network)",
+        dataset_name="TN Onion Price (AGMARKET)",
+        y_true_train=actual_aligned,
+        y_pred_train=fitted[:len(actual_aligned)],
+        hyperparams={
+            "Lag (input window)": LAG,
+            "Optimal σ (bandwidth)": f"{sigma:.6f}",
+            "Train Fraction": TRAIN_FRAC,
+            "Training Patterns": len(train) - LAG,
+        },
+        extra_info={
+            "Data Period": f"{series.index[0].date()} → {series.index[-1].date()}",
+            "Total Observations": len(series),
+        },
+    )
 
     print("\n" + "=" * 60)
     print("  Done. Run test_grnn.py for walk-forward validation.")

@@ -4,13 +4,13 @@
   Model       : GRNN (General Regression Neural Network)
   Dataset     : TN Potato Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-20 12:42:34
+  Generated   : 2026-05-22 18:41:37
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
     Lag                           : 14
-    Sigma                         : 0.014335
+    Sigma                         : 0.014167
     Forecast Horizon              : 30 days
     Init Train Days               : 90
     Step Days                     : 7
@@ -18,52 +18,52 @@
 
   TESTING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 489.7768
-    MAE                   : 421.2801
-    MAPE (%)              : 100.0
-    R²                    : -2.843984
-    Median AE             : 362.66
-    Max AE                : 1455.52
-    RMSLE                 : nan
-    Theil's U             : 1.789014
-    N_samples             : 75
-    Mean Actual           : 421.2801
-    Mean Predicted        : 0.0
-    Std Actual            : 249.8086
-    Std Predicted         : 0.0
+    RMSE                  : 423.6189
+    MAE                   : 320.0305
+    MAPE (%)              : 7.9885
+    R²                    : 0.670842
+    Median AE             : 251.9474
+    Max AE                : 2590.6535
+    RMSLE                 : 0.102816
+    Theil's U             : 2.408008
+    N_samples             : 2250
+    Mean Actual           : 4079.7878
+    Mean Predicted        : 4144.1101
+    Std Actual            : 738.3688
+    Std Predicted         : 735.5805
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 489.7768 Rs/Quintal
+    RMSE         : 423.6189 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 421.2801 Rs/Quintal
+    MAE          : 320.0305 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 100.0%
+    MAPE         : 7.9885%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : -2.843984
+    R²           : 0.670842
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 1.789014
+    Theil's U    : 2.408008
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
 
   FOLD-LEVEL SUMMARY (Walk-Forward Validation)
 ------------------------------------------------------------------------
-         fold     lag   sigma      rmse       mae    mape
-count 75.0000 75.0000 75.0000   75.0000   75.0000 75.0000
-mean  38.0000 14.0000  0.0143  421.2801  356.1861  8.8744
-std   21.7945  0.0000  0.0000  251.4908  219.6465  5.7888
-min    1.0000 14.0000  0.0143   63.8800   55.0300  1.9300
-25%   19.5000 14.0000  0.0143  242.6600  195.4650  4.4550
-50%   38.0000 14.0000  0.0143  362.6600  311.5200  7.6100
-75%   56.5000 14.0000  0.0143  572.7300  504.8300 11.6900
-max   75.0000 14.0000  0.0143 1455.5200 1231.9600 34.2100
+         fold     lag   sigma     rmse      mae    mape
+count 75.0000 75.0000 75.0000  75.0000  75.0000 75.0000
+mean  38.0000 14.0000  0.0713 375.0904 320.0304  7.9879
+std   21.7945  0.0000  0.0644 198.2024 178.5002  4.6939
+min    1.0000 14.0000  0.0142  63.9100  55.0500  1.9300
+25%   19.5000 14.0000  0.0147 233.5900 189.0100  4.3400
+50%   38.0000 14.0000  0.0513 337.5200 262.0800  6.7200
+75%   56.5000 14.0000  0.1109 542.5850 453.8200 11.0000
+max   75.0000 14.0000  0.2006 823.0800 748.3500 24.4200
 
   ADDITIONAL INFORMATION
 ------------------------------------------------------------------------
-    Mean RMSE                     : 421.28
-    Mean MAE                      : 356.19
-    Mean MAPE                     : 8.87%
+    Mean RMSE                     : 375.09
+    Mean MAE                      : 320.03
+    Mean MAPE                     : 7.99%
     Best MAPE                     : 1.93%
-    Worst MAPE                    : 34.21%
+    Worst MAPE                    : 24.42%
 
 ========================================================================
   END OF REPORT

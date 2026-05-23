@@ -14,10 +14,11 @@ warnings.filterwarnings("ignore")
 # Add AI-MAKE root and potato/lstm to path
 THIS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(THIS_DIR))
-sys.path.insert(0, str(THIS_DIR.parent.parent.parent.parent))
+sys.path.insert(0, str(THIS_DIR.parent.parent.parent))
 
 from utils.data_loader import load_series
 from utils.metrics import rmse, mae, mape
+from evaluation_report import generate_testing_report
 
 # Config
 FORECAST_HORIZON = 30
@@ -54,6 +55,8 @@ def main():
     print(f"Split logic: Out-Of-Sample (OOS) starts after first 80% of data.")
     
     all_metrics = []
+    all_y_true  = []
+    all_y_pred  = []
     train_cutoff_idx = int(n * 0.8) # 80% mark where LSTM training stopped
     
     for fold, train_end_idx in enumerate(fold_starts, 1):
@@ -94,6 +97,8 @@ def main():
             "type": "OOS" if is_oos else "IS"
         }
         all_metrics.append(m)
+        all_y_true.extend(y_act[:len(y_pred)])
+        all_y_pred.extend(y_pred[:len(y_act)])
         
         print(f"  Fold {fold:>3}/{total_folds}  OOS={is_oos:<5}  RMSE={m['rmse']:>7.1f}  MAPE={m['mape']:>5.1f}%")
               
@@ -124,6 +129,35 @@ def main():
     output_dir.mkdir(parents=True, exist_ok=True)
     df_metrics.to_csv(output_dir / "walk_forward_metrics_wf.csv", index=False)
     print(f"\nSaved metrics to {output_dir / 'walk_forward_metrics_wf.csv'}")
+
+
+    # Generate standardized report
+    print("\n[Report] Generating Standardized Testing Evaluation Report...")
+    df_oos = df_metrics[df_metrics["type"] == "OOS"]
+    if df_oos.empty:
+        df_oos = df_metrics  # fallback if no OOS folds exist
+    
+    generate_testing_report(
+        output_dir=output_dir,
+        model_name="LSTM (Long Short-Term Memory)",
+        dataset_name="TN Potato Price (AGMARKET)",
+        y_true_test=np.array(all_y_true),
+        y_pred_test=np.array(all_y_pred),
+        hyperparams={
+            "Sequence Length": SEQ_LENGTH,
+            "Forecast Horizon": f"{FORECAST_HORIZON} days",
+            "Init Train Days": INIT_TRAIN_DAYS,
+            "Step Days": STEP_DAYS,
+            "Total Folds": total_folds,
+            "OOS Folds": len(df_oos),
+        },
+        extra_info={
+            "Mean OOS RMSE": f"{df_oos['rmse'].mean():.2f}",
+            "Mean OOS MAE": f"{df_oos['mae'].mean():.2f}",
+            "Mean OOS MAPE": f"{df_oos['mape'].mean():.2f}%",
+        },
+        fold_metrics_df=df_oos,
+    )
 
 if __name__ == "__main__":
     main()

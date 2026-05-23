@@ -1,5 +1,5 @@
 """
-predictor_using_best_model.py  (National XGBoost)
+predictor_using_best_model.py  (TN XGBoost)
 ==================================================
 Usage:
   python predictor_using_best_model.py              # interactive
@@ -58,7 +58,7 @@ def run_forecast(df, model, feat_cols, lag_features, roll_windows, days):
 def print_table(df, last_price, days, params):
     lr,dep,est = params.get("learning_rate","?"),params.get("max_depth","?"),params.get("n_estimators","?")
     print("\n+" + "-"*66 + "+")
-    print(f"|{'NATIONAL BRINJAL PRICE FORECAST - XGBoost':^66}|")
+    print(f"|{'TN Brinjal PRICE FORECAST - XGBoost':^66}|")
     print(f"|{f'lr={lr} depth={dep} trees={est} | Next {days} Days':^66}|")
     print("+" + "-"*14 + "+" + "-"*16 + "+" + "-"*16 + "+" + "-"*17 + "+")
     print(f"|{'Date':^14}|{'Forecast (Rs/Q)':^16}|{'Low (Rs/Q)':^16}|{'High (Rs/Q)':^17}|")
@@ -84,7 +84,7 @@ def save_plot(df_prices, df_fc, days, params):
     lp=df_prices["price"].iloc[-1]
     ax.scatter([df_prices.index[-1]],[lp],color=STYLE["actual"],s=60,zorder=5,label=f"Last Rs.{lp:,.0f}")
     lr,dep,est=params.get("learning_rate","?"),params.get("max_depth","?"),params.get("n_estimators","?")
-    ax.set_title(f"National Brinjal - XGBoost (lr={lr},d={dep},t={est}) - {days}-Day Forecast",
+    ax.set_title(f"TN Brinjal - XGBoost (lr={lr},d={dep},t={est}) - {days}-Day Forecast",
                  color=STYLE["best"],fontsize=12,fontweight="bold",pad=10)
     ax.set_ylabel("Price (Rs/Quintal)",color=STYLE["text"],fontsize=10)
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f"Rs.{x:,.0f}"))
@@ -97,7 +97,7 @@ def save_plot(df_prices, df_fc, days, params):
     print(f"  Plot saved -> {out}")
 
 def parse_args():
-    p=argparse.ArgumentParser(description="National XGBoost Predictor - Brinjal Prices")
+    p=argparse.ArgumentParser(description="TN XGBoost Predictor - Brinjal Prices")
     p.add_argument("--days",type=int,default=None,help="Forecast horizon in days")
     p.add_argument("--plot",action="store_true",help="Save forecast chart PNG")
     p.add_argument("days_pos",type=int,nargs="?",default=None,help=argparse.SUPPRESS)
@@ -106,7 +106,7 @@ def parse_args():
 def main():
     ensure_dirs(); args=parse_args(); days_input=args.days or args.days_pos
     print("\n" + "="*54)
-    print("   XGBoost Brinjal Price Predictor - National Average")
+    print("   XGBoost Brinjal Price Predictor - TN Average")
     print("="*54 + "\n")
     df=load_brinjal(); lp=float(df["price"].iloc[-1])
     print(f"  Last data point: {df.index[-1].date()} -> Rs.{lp:,.0f}/Quintal")

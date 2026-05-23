@@ -251,8 +251,8 @@ def generate_training_report(
     csv_path = output_dir / "training_evaluation_report.csv"
     pd.DataFrame([metrics]).to_csv(csv_path, index=False)
 
-    print(f"  Training Report (txt) → {txt_path}")
-    print(f"  Training Report (csv) → {csv_path}")
+    print(f"  Training Report (txt) -> {txt_path}")
+    print(f"  Training Report (csv) -> {csv_path}")
 
     return metrics
 
@@ -312,10 +312,10 @@ def generate_testing_report(
     if fold_metrics_df is not None and len(fold_metrics_df) > 0:
         folds_csv = output_dir / "testing_fold_metrics.csv"
         fold_metrics_df.to_csv(folds_csv, index=False)
-        print(f"  Fold Metrics   (csv) → {folds_csv}")
+        print(f"  Fold Metrics   (csv) -> {folds_csv}")
 
-    print(f"  Testing Report (txt) → {txt_path}")
-    print(f"  Testing Report (csv) → {csv_path}")
+    print(f"  Testing Report (txt) -> {txt_path}")
+    print(f"  Testing Report (csv) -> {csv_path}")
 
     return metrics
 
@@ -397,5 +397,5 @@ def generate_comparison_report(
         })
     pd.DataFrame(comparison).to_csv(csv_path, index=False)
 
-    print(f"  Comparison (txt) → {path}")
-    print(f"  Comparison (csv) → {csv_path}")
+    print(f"  Comparison (txt) -> {path}")
+    print(f"  Comparison (csv) -> {csv_path}")

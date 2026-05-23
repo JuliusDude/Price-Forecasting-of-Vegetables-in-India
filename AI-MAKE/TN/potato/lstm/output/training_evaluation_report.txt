@@ -4,14 +4,14 @@
   Model       : LSTM (Long Short-Term Memory)
   Dataset     : TN Potato Price (AGMARKET)
   Report Type : Training
-  Generated   : 2026-05-20 12:28:20
+  Generated   : 2026-05-22 13:52:36
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
     Sequence Length               : 30
     Epochs (max)                  : 50
-    Epochs (actual)               : 50
+    Epochs (actual)               : 32
     Batch Size                    : 32
     Test Fraction                 : 0.2
     Validation Split              : 0.1
@@ -25,38 +25,38 @@
 
   TRAINING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 206.3821
-    MAE                   : 150.9304
-    MAPE (%)              : 3.2419
-    R²                    : 0.926288
-    Median AE             : 120.9705
-    Max AE                : 1899.6202
-    RMSLE                 : 0.043669
-    Theil's U             : 1.303468
+    RMSE                  : 221.1594
+    MAE                   : 162.1253
+    MAPE (%)              : 3.463
+    R²                    : 0.915354
+    Median AE             : 131.0801
+    Max AE                : 1910.2999
+    RMSLE                 : 0.046479
+    Theil's U             : 1.385847
     N_samples             : 521
     Mean Actual           : 4517.1595
-    Mean Predicted        : 4427.1332
+    Mean Predicted        : 4423.1626
     Std Actual            : 760.1548
-    Std Predicted         : 681.3988
+    Std Predicted         : 665.0004
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 206.3821 Rs/Quintal
+    RMSE         : 221.1594 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 150.9304 Rs/Quintal
+    MAE          : 162.1253 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 3.2419%
+    MAPE         : 3.463%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : 0.926288
+    R²           : 0.915354
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 1.303468
+    Theil's U    : 1.385847
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
 
   ADDITIONAL INFORMATION
 ------------------------------------------------------------------------
     Total Parameters              : 52033
-    Final Train Loss              : 0.002092
-    Final Val Loss                : 0.000442
+    Final Train Loss              : 0.002494
+    Final Val Loss                : 0.000774
 
 ========================================================================
   END OF REPORT

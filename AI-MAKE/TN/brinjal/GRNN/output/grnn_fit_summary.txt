@@ -1,4 +1,4 @@
-GRNN Model Summary — National Brinjal Price Forecasting
+GRNN Model Summary — TN Brinjal Price Forecasting
 ==================================================
 
 Lag (input window)  : 14 days

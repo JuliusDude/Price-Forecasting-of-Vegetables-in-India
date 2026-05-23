@@ -197,6 +197,8 @@ def walk_forward_validation(series: pd.Series, order: tuple,
     """
     frames        = []
     all_metrics   = []
+    all_y_true    = []
+    all_y_pred    = []
     fold          = 0
 
     # Calculate total folds
@@ -252,6 +254,8 @@ def walk_forward_validation(series: pd.Series, order: tuple,
             "mape":   round(mape(y_act, y_pred), 2),
         }
         all_metrics.append(fold_m)
+        all_y_true.extend(y_act[:len(y_pred)])
+        all_y_pred.extend(y_pred[:len(y_act)])
 
         pct = fold / total_folds * 100
         print(f"  Fold {fold:>3}/{total_folds}  train={len(train)}d  "
@@ -270,7 +274,7 @@ def walk_forward_validation(series: pd.Series, order: tuple,
         )
         frames.append((frame, FRAME_DUR))
 
-    return all_metrics, frames, total_folds
+    return all_metrics, frames, total_folds, np.array(all_y_true), np.array(all_y_pred)
 
 
 # ── Final forecast ────────────────────────────────────────────────────────────
@@ -411,7 +415,7 @@ def main():
     horizon = args.horizon
 
     # ── Walk-forward validation ───────────────────────────────────────────────
-    all_metrics, frames, total_folds = walk_forward_validation(series, order, horizon)
+    all_metrics, frames, total_folds, wf_y_true, wf_y_pred = walk_forward_validation(series, order, horizon)
 
     if not frames:
         print("ERROR: Walk-forward produced no frames.")
@@ -443,8 +447,8 @@ def main():
         output_dir=OUTPUT_DIR,
         model_name=f"ARIMA{order}",
         dataset_name="TN Potato Price (AGMARKET)",
-        y_true_test=np.array([m["rmse"] for m in all_metrics]),
-        y_pred_test=np.zeros(len(all_metrics)),  # placeholder
+        y_true_test=wf_y_true,
+        y_pred_test=wf_y_pred,  # placeholder
         hyperparams={
             "Order (p,d,q)": str(order),
             "Forecast Horizon": f"{horizon} days",

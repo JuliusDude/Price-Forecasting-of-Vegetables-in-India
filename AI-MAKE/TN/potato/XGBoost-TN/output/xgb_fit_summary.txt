@@ -2,9 +2,9 @@ XGBoost Model Summary — TN Potato Price Forecasting
 ====================================================
 
 Best hyperparameters:
-  n_estimators        : 500
-  max_depth           : 3
-  learning_rate       : 0.1
+  n_estimators        : 100
+  max_depth           : 5
+  learning_rate       : 0.15
 
 Fixed params:
   objective           : reg:squarederror
@@ -44,23 +44,23 @@ Features (23):
   arrivals_lag7
 
 Training Metrics:
-  RMSE : 6.51
-  MAE  : 5.01
-  MAPE : 0.11%
+  RMSE : 14.20
+  MAE  : 10.31
+  MAPE : 0.24%
 
 Test (held-out) Metrics:
-  RMSE : 325.05
-  MAE  : 250.40
-  MAPE : 8.47%
+  RMSE : 375.45
+  MAE  : 298.62
+  MAPE : 10.06%
 
 Top Feature Importances (gain):
-  lag_1                   2884040.0
-  roll_mean_3             2261451.0
-  roll_mean_7             412069.9
-  lag_7                   355401.9
-  lag_2                   272918.8
-  lag_3                   102641.8
-  lag_5                   70398.5
-  roll_mean_21            54349.5
-  momentum_7              50605.8
-  roll_mean_14            30569.1
+  lag_1                   4142745.5
+  roll_mean_3             2619633.2
+  lag_3                   700841.9
+  lag_7                   523302.5
+  lag_2                   161733.2
+  roll_mean_21            55266.5
+  quarter                 36031.8
+  roll_mean_7             33735.6
+  roll_mean_14            31239.3
+  arrivals_lag7           23340.1

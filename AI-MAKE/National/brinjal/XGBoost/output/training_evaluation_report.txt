@@ -1,0 +1,66 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : XGBoost Regressor
+  Dataset     : National Brinjal Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-05-22 14:00:33
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    n_estimators                  : 100
+    max_depth                     : 3
+    learning_rate                 : 0.05
+    objective                     : reg:squarederror
+    subsample                     : 0.85
+    colsample_bytree              : 0.8
+    min_child_weight              : 3
+    gamma                         : 0.1
+    reg_alpha                     : 0.05
+    reg_lambda                    : 1.0
+    random_state                  : 42
+    n_jobs                        : -1
+    Lag Features                  : [1, 2, 3, 5, 7, 14, 21]
+    Roll Windows                  : [3, 7, 14, 21]
+    N Features                    : 23
+    Train Fraction                : 0.8
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 328.7106
+    MAE                   : 215.1817
+    MAPE (%)              : 9.4141
+    R²                    : 0.78508
+    Median AE             : 133.6228
+    Max AE                : 2217.2219
+    RMSLE                 : 0.133178
+    Theil's U             : 0.672962
+    N_samples             : 1540
+    Mean Actual           : 2286.3978
+    Mean Predicted        : 2285.8148
+    Std Actual            : 709.0469
+    Std Predicted         : 588.0183
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 328.7106 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 215.1817 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 9.4141%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.78508
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 0.672962
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Data Period                   : 2021-01-01 to 2026-04-30
+    Total Features                : 23
+    Top Feature                   : roll_mean_7
+
+========================================================================
+  END OF REPORT
+========================================================================

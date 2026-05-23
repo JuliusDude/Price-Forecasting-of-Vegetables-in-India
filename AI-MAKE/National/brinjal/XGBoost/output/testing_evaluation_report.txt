@@ -1,0 +1,64 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : XGBoost Regressor
+  Dataset     : National Brinjal Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-05-22 14:00:33
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    n_estimators                  : 100
+    max_depth                     : 3
+    learning_rate                 : 0.05
+    objective                     : reg:squarederror
+    subsample                     : 0.85
+    colsample_bytree              : 0.8
+    min_child_weight              : 3
+    gamma                         : 0.1
+    reg_alpha                     : 0.05
+    reg_lambda                    : 1.0
+    random_state                  : 42
+    n_jobs                        : -1
+    Lag Features                  : [1, 2, 3, 5, 7, 14, 21]
+    Roll Windows                  : [3, 7, 14, 21]
+    N Features                    : 23
+    Train Fraction                : 0.8
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 346.3726
+    MAE                   : 261.3935
+    MAPE (%)              : 9.6276
+    R²                    : 0.725579
+    Median AE             : 189.6939
+    Max AE                : 1132.9369
+    RMSLE                 : 0.125562
+    Theil's U             : 0.89057
+    N_samples             : 385
+    Mean Actual           : 2658.5388
+    Mean Predicted        : 2583.6506
+    Std Actual            : 661.2029
+    Std Predicted         : 509.3811
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 346.3726 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 261.3935 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 9.6276%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.725579
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 0.89057
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    CV RMSE (search)              : 378.25
+
+========================================================================
+  END OF REPORT
+========================================================================

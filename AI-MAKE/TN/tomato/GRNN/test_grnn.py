@@ -34,6 +34,8 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
+from evaluation_report import generate_testing_report
 from grnn_utils import (
     load_tomato, metrics_dict, rmse, mae, mape,
     STYLE, apply_style, ensure_dirs,
@@ -158,7 +160,7 @@ def build_wf_frame(
 
     fig.text(
         0.5, 0.005,
-        "National Tomato Price Forecasting  ·  GRNN Walk-Forward  ·  Data: AGMARKET 2024–2026",
+        "TN Tomato Price Forecasting  ·  GRNN Walk-Forward  ·  Data: AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -182,6 +184,8 @@ def walk_forward_validation(
 ):
     frames      = []
     all_metrics = []
+    all_y_true  = []
+    all_y_pred  = []
     fold        = 0
     n           = len(series)
     fold_starts = list(range(INIT_TRAIN_DAYS, n - horizon, STEP_DAYS))
@@ -203,11 +207,11 @@ def walk_forward_validation(
             continue
 
         try:
-            g = GRNN(sigma=used_sigma, lag=lag)
+            # Re-optimize sigma every 10 folds to resolve pessimistic bias while maintaining speed
+            current_sigma = None if (fold == 1 or fold % 10 == 0) else used_sigma
+            g = GRNN(sigma=current_sigma, lag=lag)
             g.fit(train.values, verbose=False)
-            # Lock sigma after first fold (speeds up subsequent folds)
-            if used_sigma is None:
-                used_sigma = g._sigma_
+            used_sigma = g._sigma_
 
             fc_vals = g.forecast(train.values, steps=len(actual))
             fc_idx  = actual.index
@@ -228,6 +232,8 @@ def walk_forward_validation(
             "mape":      round(mape(y_act, y_pred), 2),
         }
         all_metrics.append(fold_m)
+        all_y_true.extend(y_act[:len(y_pred)])
+        all_y_pred.extend(y_pred[:len(y_act)])
 
         pct = fold / total_folds * 100
         print(f"  Fold {fold:>3}/{total_folds}  train={len(train)}d  "
@@ -246,7 +252,7 @@ def walk_forward_validation(
         )
         frames.append((frame, FRAME_DUR))
 
-    return all_metrics, frames, total_folds, used_sigma
+    return all_metrics, frames, total_folds, used_sigma, np.array(all_y_true), np.array(all_y_pred)
 
 
 # ── Final forecast static plot ────────────────────────────────────────────────
@@ -298,7 +304,7 @@ def final_forecast_plot(series: pd.Series, model: GRNN, horizon: int):
     )
 
     ax.set_title(
-        f"GRNN  ·  σ={sigma:.4f}  ·  {horizon}-Day Price Forecast  ·  National Tomato",
+        f"GRNN  ·  σ={sigma:.4f}  ·  {horizon}-Day Price Forecast  ·  TN Tomato",
         color=STYLE["best"], fontsize=13, fontweight="bold", pad=10,
     )
     ax.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
@@ -313,7 +319,7 @@ def final_forecast_plot(series: pd.Series, model: GRNN, horizon: int):
 
     fig.text(
         0.5, 0.01,
-        "National Tomato Price Forecasting  ·  GRNN  ·  AGMARKET 2024–2026",
+        "TN Tomato Price Forecasting  ·  GRNN  ·  AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -345,11 +351,11 @@ def main():
     args = parse_args()
 
     print("=" * 60)
-    print("  GRNN Walk-Forward Validation — National Tomato")
+    print("  GRNN Walk-Forward Validation — TN Tomato")
     print("=" * 60)
 
     # Load data using the same data file as training
-    data_path = Path(__file__).resolve().parent / "data" / "N_tomato21_26.csv"
+    data_path = Path(__file__).resolve().parent / "data" / "tomato21_26.csv"
     series = load_tomato(data_path)
     print(f"\nLoaded: {len(series)} days  "
           f"({series.index[0].date()} → {series.index[-1].date()})")
@@ -368,7 +374,7 @@ def main():
     lag     = args.lag
 
     # ── Walk-forward ──────────────────────────────────────────────────────────
-    all_metrics, frames, total_folds, final_sigma = walk_forward_validation(
+    all_metrics, frames, total_folds, final_sigma, wf_y_true, wf_y_pred = walk_forward_validation(
         series, lag, horizon, sigma=saved_sigma
     )
 
@@ -385,6 +391,33 @@ def main():
     print(f"  Worst MAPE : {df_metrics['mape'].max():.2f}%")
 
     df_metrics.to_csv(OUTPUT_DIR / "walk_forward_metrics.csv", index=False)
+    print(f"Metrics → {OUTPUT_DIR / 'walk_forward_metrics.csv'}")
+
+    # ── Generate Testing Evaluation Report ──────────────────────────────────
+    print("\n[Report]  Generating Testing Evaluation Report…")
+    generate_testing_report(
+        output_dir=OUTPUT_DIR,
+        model_name="GRNN (General Regression Neural Network)",
+        dataset_name="TN Tomato Price (AGMARKET)",
+        y_true_test=wf_y_true,
+        y_pred_test=wf_y_pred,
+        hyperparams={
+            "Lag": lag,
+            "Sigma": f"{final_sigma:.6f}" if final_sigma else "auto (LOO-CV)",
+            "Forecast Horizon": f"{horizon} days",
+            "Init Train Days": INIT_TRAIN_DAYS,
+            "Step Days": STEP_DAYS,
+            "Total Folds": len(df_metrics),
+        },
+        extra_info={
+            "Mean RMSE": f"{df_metrics['rmse'].mean():.2f}",
+            "Mean MAE": f"{df_metrics['mae'].mean():.2f}",
+            "Mean MAPE": f"{df_metrics['mape'].mean():.2f}%",
+            "Best MAPE": f"{df_metrics['mape'].min():.2f}%",
+            "Worst MAPE": f"{df_metrics['mape'].max():.2f}%",
+        },
+        fold_metrics_df=df_metrics,
+    )
     print(f"Metrics → {OUTPUT_DIR / 'walk_forward_metrics.csv'}")
 
     # ── Final forecast ────────────────────────────────────────────────────────

@@ -36,6 +36,8 @@ from national_utils import (
 )
 from arima_utils import STYLE, apply_style, rmse, mae, mape
 
+sys.path.insert(0, str(THIS_DIR.parent.parent.parent))
+from evaluation_report import generate_testing_report
 from statsmodels.tsa.arima.model import ARIMA
 
 
@@ -139,6 +141,7 @@ def build_wf_frame(full_series, train, fc_mean, fc_ci,
 
 def walk_forward(series, order, horizon):
     frames, metrics_list = [], []
+    all_y_true, all_y_pred = [], []
     fold_starts = range(INIT_TRAIN_DAYS, len(series) - horizon, STEP_DAYS)
     total = len(list(fold_starts))
     print(f"\nWalk-forward: {total} folds  "
@@ -175,6 +178,8 @@ def walk_forward(series, order, horizon):
             "mape":      round(mape(actual.values, fc_mean.values), 2),
         }
         metrics_list.append(m)
+        all_y_true.extend(actual.values[:len(fc_mean)])
+        all_y_pred.extend(fc_mean.values[:len(actual)])
         pct = fold / total * 100
         print(f"  Fold {fold:>3}/{total}  n_train={len(train):>4}  "
               f"RMSE={m['rmse']:>7.1f}  MAPE={m['mape']:>5.1f}%  "
@@ -186,7 +191,7 @@ def walk_forward(series, order, horizon):
             FRAME_DUR,
         ))
 
-    return metrics_list, frames, total
+    return metrics_list, frames, total, np.array(all_y_true), np.array(all_y_pred)
 
 
 # ── Final forecast plot (static PNG) ─────────────────────────────────────────
@@ -297,7 +302,7 @@ def main():
     horizon = args.horizon
 
     # Walk-forward
-    all_metrics, frames, total_folds = walk_forward(series, order, horizon)
+    all_metrics, frames, total_folds, wf_y_true, wf_y_pred = walk_forward(series, order, horizon)
 
     if not frames:
         print("ERROR: No frames generated.")
@@ -312,6 +317,30 @@ def main():
     print(f"  Worst MAPE : {df_m['mape'].max():.2f}%")
 
     df_m.to_csv(OUTPUT_DIR / "walk_forward_metrics_tn.csv", index=False)
+    # ── Generate Testing Evaluation Report ──────────────────────────────────
+    print("\n[Report]  Generating Testing Evaluation Report…")
+    generate_testing_report(
+        output_dir=OUTPUT_DIR,
+        model_name=f"ARIMA{order}",
+        dataset_name="TN Onion Price (AGMARKET)",
+        y_true_test=wf_y_true,
+        y_pred_test=wf_y_pred,
+        hyperparams={
+            "Order (p,d,q)": str(order),
+            "Forecast Horizon": f"{horizon} days",
+            "Init Train Days": INIT_TRAIN_DAYS,
+            "Step Days": STEP_DAYS,
+            "Total Folds": len(df_m),
+        },
+        extra_info={
+            "Mean RMSE": f"{df_m['rmse'].mean():.2f}",
+            "Mean MAE": f"{df_m['mae'].mean():.2f}",
+            "Mean MAPE": f"{df_m['mape'].mean():.2f}%",
+            "Best MAPE": f"{df_m['mape'].min():.2f}%",
+            "Worst MAPE": f"{df_m['mape'].max():.2f}%",
+        },
+        fold_metrics_df=df_m,
+    )
     print(f"Metrics -> {OUTPUT_DIR / 'walk_forward_metrics_tn.csv'}")
 
     # Final forecast

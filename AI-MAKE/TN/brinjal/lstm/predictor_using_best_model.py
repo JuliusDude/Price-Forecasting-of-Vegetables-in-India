@@ -52,7 +52,7 @@ def ensure_dirs():
     for d in [OUTPUT_DIR, MODEL_DIR]: d.mkdir(parents=True, exist_ok=True)
 
 def load_data():
-    csv_path = DATA_DIR / "raw" / "N_brinjal21_26.csv"
+    csv_path = DATA_DIR / "raw" / "brinjal21_26.csv"
     if not csv_path.exists():
         print(f"  [ERROR] Data file not found: {csv_path}"); sys.exit(1)
     df = pd.read_csv(csv_path)
@@ -116,7 +116,7 @@ def save_plot(dates, prices, df_fc, days):
                     label=f"+/-{int(BAND_FACTOR*100)}% Band")
     lp=prices[-1]
     ax.scatter([dates[-1]],[lp],color=STYLE["actual"],s=60,zorder=5,label=f"Last Rs.{lp:,.0f}")
-    ax.set_title(f"National Brinjal - LSTM - {days}-Day Forecast",color=STYLE["best"],fontsize=13,fontweight="bold",pad=10)
+    ax.set_title(f"TN Brinjal - LSTM - {days}-Day Forecast",color=STYLE["best"],fontsize=13,fontweight="bold",pad=10)
     ax.set_ylabel("Price (Rs/Quintal)",color=STYLE["text"],fontsize=10)
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f"Rs.{x:,.0f}"))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
