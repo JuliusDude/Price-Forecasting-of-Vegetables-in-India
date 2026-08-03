@@ -1,118 +1,132 @@
 ---
 name: editorial-react-design
-description: Complete engineering skill for designing and building editorial-grade React applications using Framer Motion, Lenis smooth scrolling, custom SVG data visualizations, Tailwind design tokens, and dark mode state management. Activate this skill when tasked with creating modern, high-aesthetic web pages or applications requiring line-mask text reveals, scroll parallax, Lenis momentum scrolling, or custom charts.
+description: Complete engineering skill for designing and building bespoke, editorial-grade React web applications and market intelligence platforms. Implements Fraunces serif headlines, IBM Plex Sans body, IBM Plex Mono tabular data, Framer Motion line masks, Lenis momentum scrolling, custom SVG confidence fan charts, Tailwind CSS design tokens, and dark mode state management. Enforces strict anti-slop filters, plain active copy rules, and direct APK sideload patterns. Activate this skill when asked for editorial web designs, price forecasting dashboards, high-aesthetic landing pages, or bespoke React applications avoiding generic AI templates.
 ---
 
 # Editorial React Web Application Skill
 
-This skill provides a comprehensive, step-by-step engineering framework for constructing high-aesthetic, editorial-grade React applications. It codifies the design principles, tool selections, animation strategies, and architectural patterns extracted from production models.
+This skill provides an authoritative, step-by-step framework for designing and building bespoke, editorial-grade React web applications. It codifies the anti-slop filters, design tokens, typography rules, signature SVG visualizations, and component patterns extracted from the production CroFu prompt.
 
 ---
 
-## 1. Tool Selection & Tech Stack Strategy
+## 1. Core Intent & Single Job Rule
 
-When building or revamping an application with an editorial/financial identity, standard default UI components (like generic Bootstrap or basic Tailwind buttons) must be avoided. Select the following specialized stack:
-
-| Category | Primary Library / Tool | Selection Rationale & Role |
-| :--- | :--- | :--- |
-| **Framework** | React + Vite | Fast HMR, ESM build performance, and modular component architecture. |
-| **Animation Engine** | `framer-motion` | Precision motion for line-mask text reveals, scroll parallax, viewport reveals, and SVG clipPath animation. |
-| **Momentum Scroll** | `lenis` | Smooth inertia momentum scrolling to create a luxury editorial feel. |
-| **Styling & Tokens** | Tailwind CSS + CSS Variables | HSL/Hex CSS variables for theme switching (`--brand`, `--gold`, `--sage`, `--ink`), styled utility classes, and grain texture overlay. |
-| **Icons** | `lucide-react` | Clean, stroke-based minimal vector icons. |
-| **Typography** | Google Fonts (*Fraunces*, *IBM Plex Sans*, *IBM Plex Mono*) | Serif for editorial headlines, sans for UI body, tabular mono for technical metrics & dates. |
+Every editorial web application must be designed around **what the product actually does**, not a vague "AI-powered app" premise.
+- **Single Job**: Make someone trust a specific primary output (e.g., a forecasted price point with confidence bounds) enough to act on it.
+- **Audience Focus**: Tailor primary CTAs and typography to domain actors (e.g., farmers, agricultural traders, supply chain managers, or developers).
 
 ---
 
-## 2. Design System & Token Architecture
+## 2. Anti-Slop Filter & Design Principles
+
+Before writing any layout or component code, enforce these strict anti-patterns:
+
+### ❌ Anti-Slop Defaults to Avoid
+1. **Generic AI-Slop Clusters**:
+   - *Cluster 1*: Warm cream + high-contrast serif + terracotta/clay accent (`#D97757`).
+   - *Cluster 2*: Near-black + single bright acid-green or vermilion.
+   - *Cluster 3*: Broadsheet hairline rules + zero border-radius + dense newspaper columns.
+2. **Generic Components**: Inter or Poppins as the only typeface, purple-to-blue gradients, glassmorphism/frosted-glass cards, pill-buttons on everything.
+3. **Fake Decorators**: Decorative `01 / 02 / 03` numbering where content isn't a sequence, generic stock photos of "farmers with tablets", fake Google Play / App Store badges for direct APK sideloads.
+4. **Fluff Marketing Verbiage**: Never use "revolutionize," "empower," "cutting-edge," "seamless," or "AI-driven insights." Use plain verbs in sentence case (e.g., "Check tomorrow's tomato price").
+
+---
+
+## 3. Design System Specification
+
+### Typography Triad (Google Fonts)
+- **Headline / Brand**: *Fraunces* (500/600) — Organic ink-trap serif. Numbers feel earned, not generated.
+- **Body / Labels**: *IBM Plex Sans* (400/500) — Clean, legible UI typography.
+- **Data / Metrics**: *IBM Plex Mono* (400/500) — Tabular figures (`tabular-nums`) for prices, dates, ranges, and metrics.
 
 ### Color Palette Tokens (`src/index.css`)
-Define CSS variables in `:root` and `[data-theme="dark"]` / `.dark` to support fluid mode switching:
-
 ```css
 :root {
-  --bg: #f6f2e7;          /* Warm Editorial Cream */
-  --surface: #ffffff;     /* Clean Surface White */
-  --ink: #1c231e;         /* Deep Charcoal Ink */
-  --ink-2: #5c6659;       /* Muted Sage-Ink */
-  --border: #e3ddcb;      /* Subtle Warm Border */
-  --brand: #204a38;       /* Forest Green Brand */
-  --sage: #7c9c7f;        /* Soft Sage Green */
-  --gold: #b8872e;        /* Warm Gold Accent */
-  --positive: #4c7a52;    /* Muted Positive Green */
-  --negative: #b85c42;    /* Terracotta Negative */
-  
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "IBM Plex Sans", sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --bg: #F6F2E7;          /* Warm Editorial Cream */
+  --surface: #FFFFFF;     /* Clean Surface White */
+  --ink: #1C231E;         /* Deep Charcoal Ink */
+  --ink-2: #5C6659;       /* Muted Sage-Ink */
+  --border: #E3DDCB;      /* Subtle Warm Border */
+  --brand: #204A38;       /* Deep Forest Green */
+  --sage: #7C9C7F;        /* Soft Sage Green */
+  --gold: #B8872E;        /* Warm Gold (Loudest Color) */
+  --positive: #4C7A52;    /* Muted Positive Green */
+  --negative: #B85C42;    /* Terracotta Negative */
 }
 
 .dark {
-  --bg: #0f1613;          /* Dark Emerald Black */
-  --surface: #171f1a;     /* Dark Surface Green-Black */
-  --ink: #ece7d9;         /* Soft Cream Ink */
-  --ink-2: #93a090;       /* Muted Olive Ink */
-  --border: #2a342d;      /* Dark Border */
-  --brand: #3e8b63;       /* Vibrant Emerald Brand */
-  --sage: #8fb08f;        /* Pale Sage */
-  --gold: #e0ac4c;        /* Bright Gold Accent */
+  --bg: #0F1613;          /* Dark Emerald Black */
+  --surface: #171F1A;     /* Dark Surface Green-Black */
+  --ink: #ECE7D9;         /* Soft Cream Ink */
+  --ink-2: #93A090;       /* Muted Olive Ink */
+  --border: #2A342D;      /* Dark Border */
+  --brand: #3E8B63;       /* Vibrant Emerald Brand */
+  --sage: #8FB08F;        /* Pale Sage */
+  --gold: #E0AC4C;        /* Bright Gold Accent */
 }
 ```
 
-### Grain Texture Overlay
-Inject subtle SVG fractal noise over the background to give a tactile, printed paper feel:
-
-```css
-.grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.85'/></svg>");
-}
-```
+> **The Gold Budget Rule**: Gold is the loudest color in the system. Spend it on **one thing per screen** (the core forecast number). Do not let it leak into decorative borders or background pills.
 
 ---
 
-## 3. Step-by-Step Implementation Workflow
+## 4. The Signature Risk: Animated Confidence Fan Chart
 
-### Step 1: Initialize Project & Install Dependencies
-```bash
-npm install framer-motion lenis lucide-react tailwindcss postcss autoprefixer
-```
+The hero element is not a text tagline over a gradient — it is a **live-feeling forecast chart**.
 
-### Step 2: Implement Hooks (`src/lib/crofuHooks.js`)
-Create hooks for Lenis smooth scroll inertia and dark mode persistence.
-- Refer to [references/animation_patterns.md](references/animation_patterns.md) for full hook definitions (`useLenis`, `scrollToSection`, `useTheme`, `toggleTheme`).
+### Key Signature Requirements
+1. **Observed vs. Forecast Split**: Draw a solid line for historical data ($t-30$ to $t$) and a dashed trajectory line into the future ($t+1$ to $t+14$).
+2. **Visible Confidence Band**: Render a shaded region between lower and upper bounds fanning out as it moves into the future to communicate uncertainty honestly.
+3. **Transition Marker**: Label the exact vertical line where observed data transitions into forecast.
+4. **Framer Motion Reveal**: Animate the clip-path width from left to right for the line draw and confidence fan expansion.
 
-### Step 3: Construct High-Precision SVG Visualization
-Instead of generic charting defaults, construct custom SVG components using Framer Motion `clipPath` reveals.
-- Refer to [references/svg_chart_architecture.md](references/svg_chart_architecture.md) for coordinate mapping formulas and confidence band polygon generation.
-
-### Step 4: Build Animated UI Components
-1. **Line-Mask Headline Reveals**: Wrap editorial headline strings in `LineMask` components (`y: "110%"` to `y: "0%"`).
-2. **Editorial Marquee Banner**: Infinite horizontal scrolling ticker with crop names, units, and model tags.
-3. **Commodity & Market Selection Cards**: Interactive grid displaying crop indices (`01`–`04`), model badges (`ARIMA`/`XGBoost`), live price, and gold active borders.
-4. **Walk-Forward Accuracy Audit Table**: Data table displaying evaluation metrics (MAPE, RMSE, MAE) formatted with tabular mono numbers (`font-mono tabular`).
-5. **REST API & APK Download Sections**: Code block previews and direct APK download cards.
+- Refer to [references/svg_chart_architecture.md](references/svg_chart_architecture.md) for full coordinate formulas and polygon path algorithms.
 
 ---
 
-## 4. Progressive Disclosure References
+## 5. Content Architecture & Section Blueprints
 
-For detailed code blueprints and mathematical formulas, inspect:
-- [references/animation_patterns.md](references/animation_patterns.md) — Code templates for `LineMask`, `useLenis`, `scrollToSection`, and viewport `Reveal`.
+| Section | Component Pattern | Specific Design Rules |
+| :--- | :--- | :--- |
+| **Hero** | `Hero` + `ForecastChart` | One real number in Fraunces (e.g. `₹2,475.50`), a real sentence headline, primary CTA ("Check tomorrow's prices"), quiet secondary APK button. |
+| **Coverage** | `Coverage` | Interactive 4-crop × 2-market selector grid with active gold/brand borders. |
+| **Method** | `Pipeline` | Genuine 4-step sequence (Ingest → Engineer → Route → Bound). Horizontal process line; numbering earned here. |
+| **Accuracy** | `Accuracy` | Out-of-sample validation table (MAPE, RMSE, MAE) styled like an engineering changelog. |
+| **Developers** | `DevAPI` | REST API endpoints (`/predict/{region}/{vegetable}`) shown as monospaced request/response JSON pairs. |
+| **Android App** | `GetApp` | Direct APK sideload CTA. Displays version/file size specs (`v0.1.0 · ~12 MB`). Includes plain notice for unknown sources. |
+| **Final CTA** | `FinalCTA` | Single clear next step matched to target users. |
+
+---
+
+## 6. Sideload APK & Copy Voice Rules
+
+### Direct APK Sideload CTA Guidelines
+- **No Fake Store Badges**: Never use fake Google Play or App Store graphics for direct APK downloads.
+- **Specifics on Button**: Include version, size, and platform (`Download APK · v0.1.0 · ~12 MB · Android 8+`).
+- **Plain Notice**: State plainly near the button: *"You'll need to allow installs from unknown sources in your device settings."*
+- **Secondary Styling**: Keep APK button as an outline or ink-colored secondary action.
+
+### Active Verb Copy Rules
+- Use plain verbs, sentence case, active voice.
+- Name things by what the user controls: *"Check tomorrow's tomato price"* rather than *"Leverage AI-driven insights."*
+- Always use exact units ($₹/\text{Quintal}$, day counts, $\%$, MAPE).
+
+---
+
+## 7. Progressive Disclosure References
+
+For code blueprints and mathematical formulas, inspect:
+- [references/animation_patterns.md](references/animation_patterns.md) — Blueprints for `LineMask`, `useLenis`, `scrollToSection`, and viewport `Reveal`.
 - [references/svg_chart_architecture.md](references/svg_chart_architecture.md) — Mathematical formulas for SVG coordinate transformation and confidence polygon paths.
 
 ---
 
-## 5. Quality Verification Checklist
+## 8. Quality & Execution Bar Checklist
 
-Before declaring completion of any web revamp or creation task, verify:
+Before delivering an editorial React web application, verify:
 - [ ] **Compilation**: `npm run build` exits with code 0 without PostCSS or ES module errors.
-- [ ] **Typography**: Serif (*Fraunces*) is used for headlines, Mono for data numbers (`tabular-nums`), and Sans for UI text.
-- [ ] **Animations**: Line masks slide up cleanly, Lenis smooth scrolling works on nav links (`scrollToSection`), and confidence fan bands animate left-to-right.
-- [ ] **Accessibility & Fallbacks**: Reduced-motion media query (`prefers-reduced-motion: reduce`) disables continuous marquee animations and smooth scroll locks.
+- [ ] **Anti-Slop Audit**: Zero generic purple/blue gradients, zero glassmorphism, zero fake store badges, no fluff words.
+- [ ] **Gold Budget**: Gold accent (`--gold`) is spent only on the primary forecast number per view.
+- [ ] **Typography**: Headlines in *Fraunces*, body in *IBM Plex Sans*, prices/dates in *IBM Plex Mono* (`tabular-nums`).
+- [ ] **Focus & Accessibility**: Visible keyboard focus states (`:focus-visible`) and `prefers-reduced-motion` support.
 - [ ] **Dark Mode**: Theme toggles seamlessly and persists across reloads (`localStorage`).
