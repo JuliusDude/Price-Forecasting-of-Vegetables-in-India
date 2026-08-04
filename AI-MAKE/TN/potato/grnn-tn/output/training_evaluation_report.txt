@@ -4,13 +4,13 @@
   Model       : GRNN (General Regression Neural Network)
   Dataset     : TN Potato Price (AGMARKET)
   Report Type : Training
-  Generated   : 2026-05-22 18:41:34
+  Generated   : 2026-05-25 09:21:11
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
     Lag (input window)            : 14
-    Optimal σ (bandwidth)         : 0.014335
+    Optimal sigma (bandwidth)     : 0.014335
     Train Fraction                : 0.8
     Training Patterns             : 500
 
@@ -45,7 +45,7 @@
 
   ADDITIONAL INFORMATION
 ------------------------------------------------------------------------
-    Data Period                   : 2024-07-08 → 2026-04-30
+    Data Period                   : 2024-07-08 -> 2026-04-30
     Total Observations            : 643
 
 ========================================================================

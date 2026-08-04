@@ -152,7 +152,7 @@ def main():
     for vi, veg in enumerate(vegetables, 1):
         for mi, mod in enumerate(models, 1):
             job_num = (vi - 1) * len(models) + mi
-            print(f"\n[{job_num}/{total}]  Starting {veg}/{mod}…")
+            print(f"\n[{job_num}/{total}]  Starting {veg}/{mod}...")
             result = run_training(veg, mod)
             results.append(result)
 
@@ -188,7 +188,7 @@ def main():
                     f"{r['duration']:.1f}s\n")
         f.write(f"\nTotal: {n_success} succeeded, {n_failed} failed, "
                 f"{n_skipped} skipped\n")
-    print(f"\n  Summary saved → {summary_path}")
+    print(f"\n  Summary saved -> {summary_path}")
 
 
 if __name__ == "__main__":

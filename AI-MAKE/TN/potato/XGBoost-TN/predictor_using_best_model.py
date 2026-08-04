@@ -60,7 +60,7 @@ def print_table(df, last_price, days, params):
     print(f"│{'TN POTATO PRICE FORECAST — XGBoost':^66}│")
     print(f"│{f'lr={lr} depth={dep} trees={est} | Next {days} Days':^66}│")
     print("├"+"─"*14+"┬"+"─"*16+"┬"+"─"*16+"┬"+"─"*17+"┤")
-    print(f"│{'Date':^14}│{'Forecast (₹/Q)':^16}│{'Low (₹/Q)':^16}│{'High (₹/Q)':^17}│")
+    print(f"│{'Date':^14}│{'Forecast (Rs./Q)':^16}│{'Low (Rs./Q)':^16}│{'High (Rs./Q)':^17}│")
     print("├"+"─"*14+"┼"+"─"*16+"┼"+"─"*16+"┼"+"─"*17+"┤")
     for dt,row in df.iterrows():
         d=dt.strftime("%d %b %Y")
@@ -68,8 +68,8 @@ def print_table(df, last_price, days, params):
     print("└"+"─"*14+"┴"+"─"*16+"┴"+"─"*16+"┴"+"─"*17+"┘")
     lf=df["forecast"].iloc[-1]; ch=lf-last_price; cp=ch/last_price*100 if last_price else 0
     d="▲" if ch>=0 else "▼"
-    print(f"\n  Last observed: ₹{last_price:,.0f}/Q")
-    print(f"  Day +{days} forecast: ₹{lf:,.0f}/Q  {d} {abs(cp):.1f}% (₹{abs(ch):,.0f} {'gain' if ch>=0 else 'drop'})\n")
+    print(f"\n  Last observed: Rs.{last_price:,.0f}/Q")
+    print(f"  Day +{days} forecast: Rs.{lf:,.0f}/Q  {d} {abs(cp):.1f}% (Rs.{abs(ch):,.0f} {'gain' if ch>=0 else 'drop'})\n")
 
 def save_plot(df_prices, df_fc, days, params):
     fig,ax=plt.subplots(figsize=(FIG_W,FIG_H),dpi=DPI); apply_style(fig,ax)
@@ -81,19 +81,19 @@ def save_plot(df_prices, df_fc, days, params):
     ax.fill_between(df_fc.index,df_fc["low"],df_fc["high"],alpha=0.20,color=STYLE["best"],zorder=2,
                     label=f"±{int(BAND_FACTOR*100)}% Band")
     lp=df_prices["price"].iloc[-1]
-    ax.scatter([df_prices.index[-1]],[lp],color=STYLE["actual"],s=60,zorder=5,label=f"Last ₹{lp:,.0f}")
+    ax.scatter([df_prices.index[-1]],[lp],color=STYLE["actual"],s=60,zorder=5,label=f"Last Rs.{lp:,.0f}")
     lr,dep,est=params.get("learning_rate","?"),params.get("max_depth","?"),params.get("n_estimators","?")
-    ax.set_title(f"TN Potato · XGBoost (lr={lr},d={dep},t={est}) · {days}-Day Forecast",
+    ax.set_title(f"TN Potato - XGBoost (lr={lr},d={dep},t={est}) - {days}-Day Forecast",
                  color=STYLE["best"],fontsize=12,fontweight="bold",pad=10)
     ax.set_ylabel("Price (Rs/Quintal)",color=STYLE["text"],fontsize=10)
-    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f"₹{x:,.0f}"))
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f"Rs.{x:,.0f}"))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
     plt.xticks(rotation=35,ha="right")
     ax.legend(facecolor=STYLE["panel"],labelcolor=STYLE["text"],edgecolor=STYLE["grid"],fontsize=9)
     plt.tight_layout(rect=[0,0.04,1,1])
     out=OUTPUT_DIR/f"prediction_{days}d.png"
     fig.savefig(out,dpi=DPI,bbox_inches="tight",facecolor=STYLE["bg"]); plt.close(fig)
-    print(f"  Plot saved → {out}")
+    print(f"  Plot saved -> {out}")
 
 def parse_args():
     p=argparse.ArgumentParser(description="XGBoost Predictor — TN Potato Prices")
@@ -108,7 +108,7 @@ def main():
     print("║   XGBoost Potato Price Predictor — Tamil Nadu    ║")
     print("╚══════════════════════════════════════════════════╝\n")
     df=load_potato(); lp=float(df["price"].iloc[-1])
-    print(f"  Last data point: {df.index[-1].date()} → ₹{lp:,.0f}/Quintal")
+    print(f"  Last data point: {df.index[-1].date()} -> Rs.{lp:,.0f}/Quintal")
     model,feat_cols,lag_features,roll_windows,params=get_model()
     if days_input is not None: days=days_input
     else:
@@ -119,7 +119,7 @@ def main():
             print("  Please enter a positive integer.")
     if days<1: print("  Error: days must be ≥ 1"); sys.exit(1)
     if days>90: print("  Warning: horizons > 90 days may be unreliable.")
-    print(f"\n  Forecasting +{days} days ahead…")
+    print(f"\n  Forecasting +{days} days ahead...")
     df_fc=run_forecast(df,model,feat_cols,lag_features,roll_windows,days)
     print_table(df_fc,lp,days,params)
     if args.plot or (days_input is None and input("  Save plot? [y/N]: ").strip().lower()=="y"):

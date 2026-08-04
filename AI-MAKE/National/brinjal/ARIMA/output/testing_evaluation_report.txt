@@ -4,7 +4,7 @@
   Model       : ARIMA(5, 0, 4)
   Dataset     : National Brinjal Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 19:06:05
+  Generated   : 2026-05-23 13:59:22
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION

@@ -40,6 +40,14 @@ def main():
         sys.exit(1)
         
     model = tf.keras.models.load_model(model_path)
+    
+    @tf.function(input_signature=[tf.TensorSpec(shape=[1, SEQ_LENGTH, 1], dtype=tf.float32)])
+    def predict_step(x_in):
+        return model(x_in, training=False)
+        
+    # Warm up compiled TF graph for prediction to prevent slow first call inside the loop
+    predict_step(tf.zeros([1, SEQ_LENGTH, 1]))
+    
     scaler = joblib.load(scaler_path)
     
     # Load series
@@ -74,8 +82,7 @@ def main():
         # Recursive forecasting loop
         for _ in range(FORECAST_HORIZON):
             x = np.array(window_scaled[-SEQ_LENGTH:]).reshape(1, SEQ_LENGTH, 1)
-            # Use direct tensor call model(x, training=False) to avoid predict() overhead
-            p_tensor = model(x, training=False)
+            p_tensor = predict_step(x)
             p = float(p_tensor[0][0].numpy())
             preds_scaled.append(p)
             window_scaled.append(p)

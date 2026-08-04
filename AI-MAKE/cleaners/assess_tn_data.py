@@ -196,7 +196,7 @@ def print_report(results):
         for state in ["AP", "Karnataka"]:
             sdata = data.get(state)
             if sdata:
-                print(f"\n  [{state}]  {sdata['date_start']} → {sdata['date_end']}")
+                print(f"\n  [{state}]  {sdata['date_start']} -> {sdata['date_end']}")
                 print(f"    Records       : {sdata['total_records']} of {sdata['n_full_days']} expected ({sdata['pct_missing']}% missing)")
             else:
                 print(f"  [{state}] No data / not loaded.")
@@ -213,7 +213,7 @@ def print_report(results):
     print("\n\n  EXTRAPOLATION FEASIBILITY RANKING (best to worst):")
     ranked = sorted(results.items(), key=lambda x: x[1].get("score", 0), reverse=True)
     for rank, (veg, data) in enumerate(ranked, 1):
-        print(f"    {rank}. {veg.upper():10s}  Score: {data.get('score',0)}/100  →  {data.get('extrapolation_method','?')}")
+        print(f"    {rank}. {veg.upper():10s}  Score: {data.get('score',0)}/100  ->  {data.get('extrapolation_method','?')}")
     print()
 
 
@@ -232,20 +232,20 @@ def score_vegetable(tn, nat, ap, kar, corr):
     # Bonus for short longest gap (easier to interpolate)
     if tn["max_gap_days"] <= 7:
         score += 15
-        method_notes.append("short gaps → linear/spline interpolation")
+        method_notes.append("short gaps -> linear/spline interpolation")
     elif tn["max_gap_days"] <= 30:
         score += 8
-        method_notes.append("moderate gaps → seasonal interpolation")
+        method_notes.append("moderate gaps -> seasonal interpolation")
     else:
         score += 2
-        method_notes.append("long gaps → national/state imputation needed")
+        method_notes.append("long gaps -> national/state imputation needed")
 
     # Bonus if national data exists and is correlated
     if nat and nat["pct_missing"] < 5:
         score += 10
         if corr and abs(corr) > 0.8:
             score += 15
-            method_notes.append("strong national correlation → use national as reference")
+            method_notes.append("strong national correlation -> use national as reference")
         elif corr and abs(corr) > 0.5:
             score += 7
             method_notes.append("moderate national correlation")
@@ -325,7 +325,7 @@ def main():
     summary_df = pd.DataFrame(rows)
     out_path = r"f:\Project\TNAU\AI-MAKE\tn_data_assessment.csv"
     summary_df.to_csv(out_path, index=False)
-    print(f"\n[Saved] Assessment CSV → {out_path}")
+    print(f"\n[Saved] Assessment CSV -> {out_path}")
 
 
 if __name__ == "__main__":

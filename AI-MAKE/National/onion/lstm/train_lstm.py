@@ -43,7 +43,7 @@ class TrainingPlotCallback(tf.keras.callbacks.Callback):
         plt.plot(preds_inv, label=f'Predicted (Epoch {epoch+1})', color='#ff6600', linestyle='--')
         plt.title(f'LSTM Training Progress - Epoch {epoch+1}')
         plt.xlabel('Days')
-        plt.ylabel('Price (₹)')
+        plt.ylabel('Price (Rs.)')
         plt.legend(loc="upper left")
         
         frame_path = self.frames_dir / f"epoch_{epoch+1:03d}.png"

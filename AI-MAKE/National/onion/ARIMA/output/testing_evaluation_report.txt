@@ -4,7 +4,7 @@
   Model       : ARIMA(3, 0, 5)
   Dataset     : National Onion Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 18:54:47
+  Generated   : 2026-05-23 13:33:49
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION

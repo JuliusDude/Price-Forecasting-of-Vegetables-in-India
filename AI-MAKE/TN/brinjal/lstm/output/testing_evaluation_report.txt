@@ -4,7 +4,7 @@
   Model       : LSTM (Long Short-Term Memory)
   Dataset     : TN Brinjal Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-23 00:15:48
+  Generated   : 2026-05-23 12:53:40
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION

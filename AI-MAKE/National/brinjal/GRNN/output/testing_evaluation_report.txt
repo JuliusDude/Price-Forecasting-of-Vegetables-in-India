@@ -4,7 +4,7 @@
   Model       : GRNN (General Regression Neural Network)
   Dataset     : National Brinjal Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 19:05:43
+  Generated   : 2026-05-23 14:02:15
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION

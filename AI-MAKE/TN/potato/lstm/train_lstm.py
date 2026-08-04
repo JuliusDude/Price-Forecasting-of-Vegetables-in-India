@@ -124,7 +124,7 @@ class TrainingPlotCallback(tf.keras.callbacks.Callback):
         plt.plot(preds_inv, label=f'Predicted (Epoch {epoch+1})', color='#ff6600', linestyle='--')
         plt.title(f'LSTM Training Progress - Epoch {epoch+1}')
         plt.xlabel('Days')
-        plt.ylabel('Price (₹)')
+        plt.ylabel('Price (Rs.)')
         plt.legend(loc="upper left")
         
         frame_path = self.frames_dir / f"epoch_{epoch+1:03d}.png"
@@ -152,47 +152,47 @@ def build_model(input_shape):
 
     ── TUNING NOTES ──────────────────────────────────────────────────────────
     Layer 1 (LSTM):
-      TUNE: units=64 → try 32, 128, or 256.
+      TUNE: units=64 -> try 32, 128, or 256.
       return_sequences=True is needed when stacking LSTM layers.
 
     Layer 2 (Dropout):
-      TUNE: rate=0.2 → try 0.1 (less regularisation) or 0.3–0.4 (more).
+      TUNE: rate=0.2 -> try 0.1 (less regularisation) or 0.3–0.4 (more).
 
     Layer 3 (LSTM):
-      TUNE: units=64 → should be ≤ Layer 1 units.
+      TUNE: units=64 -> should be ≤ Layer 1 units.
       This is the last LSTM layer, so return_sequences=False (default).
 
     Layer 4 (Dropout):
       TUNE: Same rate as Layer 2 usually works well.
 
     Layer 5 (Dense):
-      TUNE: units=32 → intermediate dense layer. Try 16 or 64.
-      activation="relu" → try "elu" for smoother gradients.
+      TUNE: units=32 -> intermediate dense layer. Try 16 or 64.
+      activation="relu" -> try "elu" for smoother gradients.
 
     Layer 6 (Dense):
-      units=1, no activation → outputs the price prediction (regression).
+      units=1, no activation -> outputs the price prediction (regression).
 
     Optimizer:
-      TUNE: "adam" → try Adam with custom lr: tf.keras.optimizers.Adam(learning_rate=0.0001)
+      TUNE: "adam" -> try Adam with custom lr: tf.keras.optimizers.Adam(learning_rate=0.0001)
       Try "rmsprop" for comparison.
 
     Loss:
-      TUNE: "mse" → try "mae" (mean absolute error) or "huber" for robustness.
+      TUNE: "mse" -> try "mae" (mean absolute error) or "huber" for robustness.
     ──────────────────────────────────────────────────────────────────────────
     """
     model = Sequential([
-        # TUNE: units=64 → try 32, 128, 256 for different capacity levels
+        # TUNE: units=64 -> try 32, 128, 256 for different capacity levels
         LSTM(64, return_sequences=True, input_shape=input_shape),
-        # TUNE: rate=0.2 → try 0.1 (less regularisation) or 0.3 (more)
+        # TUNE: rate=0.2 -> try 0.1 (less regularisation) or 0.3 (more)
         Dropout(0.2),
 
-        # TUNE: units=64 → try 32 or 128
+        # TUNE: units=64 -> try 32 or 128
         LSTM(64),
-        # TUNE: rate=0.2 → try 0.1 (less regularisation) or 0.3 (more)
+        # TUNE: rate=0.2 -> try 0.1 (less regularisation) or 0.3 (more)
         Dropout(0.2),
 
-        # TUNE: units=32 → intermediate dense layer (try 16 or 64)
-        Dense(32, activation="relu"),  # TUNE: activation → try "elu" or "tanh"
+        # TUNE: units=32 -> intermediate dense layer (try 16 or 64)
+        Dense(32, activation="relu"),  # TUNE: activation -> try "elu" or "tanh"
         Dense(1)  # Output layer (regression, no activation)
     ])
 
@@ -298,7 +298,7 @@ def main():
     plot_predictions(y_test_inv, pred_inv)
 
     # ── Generate Evaluation Reports ──────────────────────────────────────────
-    print("\n[Report]  Generating Evaluation Reports…")
+    print("\n[Report]  Generating Evaluation Reports...")
 
     hyperparams = {
         "Sequence Length": SEQ_LENGTH,

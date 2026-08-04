@@ -52,11 +52,11 @@ from grnn_model import GRNN
 #   Longer lag (21–30) = more context, may capture seasonal effects.
 #   Must be < total training samples.
 #
-# SIGMA (σ, bandwidth / smoothing parameter):
+# SIGMA (sigma, bandwidth / smoothing parameter):
 #   Controls how much influence distant training patterns have.
 #   TUNE: Usually auto-optimised via LOO-CV. To fix manually, pass sigma=<value>.
-#   Small σ (≈ data_std × 0.05) = nearly memorises training data (overfitting).
-#   Large σ (≈ data_std × 5.0) = outputs near global mean (underfitting).
+#   Small sigma (≈ data_std × 0.05) = nearly memorises training data (overfitting).
+#   Large sigma (≈ data_std × 5.0) = outputs near global mean (underfitting).
 #   The LOO-CV search range is set in grnn_model.py: _loo_cv_sigma().
 #
 # TRAIN_FRAC: Fraction of data for training.
@@ -119,7 +119,7 @@ def build_fit_frame(
     line_color = STYLE["best"] if is_final else STYLE["fitted"]
     ax_main.plot(fit_idx[:fit_len], fitted_values[:fit_len],
                  color=line_color, linewidth=1.8, alpha=0.92,
-                 label=f"GRNN Fitted (σ={sigma:.4f})", zorder=4)
+                 label=f"GRNN Fitted (sigma={sigma:.4f})", zorder=4)
 
     # Residual shading
     ax_main.fill_between(
@@ -135,14 +135,14 @@ def build_fit_frame(
     )
     title_color = STYLE["best"] if is_final else STYLE["text"]
     ax_main.set_title(
-        f"GRNN  ·  σ={sigma:.4f}  ·  Lag={LAG}  ·  "
+        f"GRNN  -  sigma={sigma:.4f}  -  Lag={LAG}  -  "
         f"RMSE: {metrics.get('rmse', '—')}  "
-        f"MAPE: {metrics.get('mape', '—')}%  ·  {status}",
+        f"MAPE: {metrics.get('mape', '—')}%  -  {status}",
         color=title_color, fontsize=12, fontweight="bold", pad=10,
     )
     ax_main.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
     ax_main.yaxis.set_major_formatter(
-        mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}")
+        mticker.FuncFormatter(lambda x, _: f"Rs.{x:,.0f}")
     )
     ax_main.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     ax_main.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
@@ -176,7 +176,7 @@ def build_fit_frame(
     ax_resid.set_title("Residuals (Actual − Fitted)",
                        color=STYLE["subtext"], fontsize=9, pad=4)
     ax_resid.yaxis.set_major_formatter(
-        mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}")
+        mticker.FuncFormatter(lambda x, _: f"Rs.{x:,.0f}")
     )
     ax_resid.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     ax_resid.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
@@ -185,7 +185,7 @@ def build_fit_frame(
     # Footer
     fig.text(
         0.5, 0.01,
-        "TN Potato Price Forecasting  ·  GRNN Fitting  ·  Data: AGMARKET 2024–2026",
+        "TN Potato Price Forecasting  -  GRNN Fitting  -  Data: AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -214,13 +214,13 @@ def main():
     train, test = train_test_split(series, TRAIN_FRAC)
 
     print(f"\nData   : {len(series)} days  "
-          f"({series.index[0].date()} → {series.index[-1].date()})")
+          f"({series.index[0].date()} -> {series.index[-1].date()})")
     print(f"Train  : {len(train)} days")
     print(f"Test   : {len(test)} days")
     print(f"Lag    : {LAG}")
 
     # ── Fit GRNN on full training set (finds optimal sigma) ──────────────────
-    print("\n[1/3]  Fitting GRNN on training set (LOO-CV for σ)…")
+    print("\n[1/3]  Fitting GRNN on training set (LOO-CV for sigma)...")
     grnn = GRNN(sigma=None, lag=LAG)
     grnn.fit(train.values, verbose=True)
 
@@ -235,7 +235,7 @@ def main():
     print(f"  Train MAPE : {m['mape']:.2f}%")
 
     # ── Build progressive-fit GIF frames ──────────────────────────────────────
-    print(f"\n[2/3]  Building {N_FRAMES}-frame fitting GIF…")
+    print(f"\n[2/3]  Building {N_FRAMES}-frame fitting GIF...")
 
     n_train = len(train)
     # Frame breakpoints: expand from (lag+1) to full training set
@@ -287,7 +287,7 @@ def main():
 
     # ── Save GIF ──────────────────────────────────────────────────────────────
     gif_path = OUTPUT_DIR / "grnn_fit.gif"
-    print(f"\n  Saving GIF ({len(frames)} frames) → {gif_path}")
+    print(f"\n  Saving GIF ({len(frames)} frames) -> {gif_path}")
 
     images    = [f[0] for f in frames]
     durations = [int(f[1] * 1000) for f in frames]
@@ -307,7 +307,7 @@ def main():
     print(f"  GIF saved  ({gif_path.stat().st_size // 1024} KB)")
 
     # ── Save model ────────────────────────────────────────────────────────────
-    print("\n[3/3]  Saving model…")
+    print("\n[3/3]  Saving model...")
     # Refit on full series for best forecasting from the latest data point
     grnn_full = GRNN(sigma=sigma, lag=LAG)
     grnn_full.fit(series.values, verbose=False)
@@ -320,19 +320,19 @@ def main():
         f.write("GRNN Model Summary — TN Potato Price Forecasting\n")
         f.write("=" * 50 + "\n\n")
         f.write(f"Lag (input window)  : {LAG} days\n")
-        f.write(f"Optimal σ (bandwidth): {sigma:.6f}\n")
+        f.write(f"Optimal sigma (bandwidth): {sigma:.6f}\n")
         f.write(f"Training samples    : {len(train) - LAG}\n\n")
         f.write("Training Metrics\n")
         f.write(f"  RMSE : {m['rmse']:,.2f} Rs/Quintal\n")
         f.write(f"  MAE  : {m['mae']:,.2f} Rs/Quintal\n")
         f.write(f"  MAPE : {m['mape']:.2f}%\n\n")
-        f.write(f"Data period: {series.index[0].date()} → {series.index[-1].date()}\n")
+        f.write(f"Data period: {series.index[0].date()} -> {series.index[-1].date()}\n")
         f.write(f"Total observations: {len(series)}\n")
 
-    print(f"  Summary saved  → {summary_path}")
+    print(f"  Summary saved  -> {summary_path}")
 
     # ── Generate Training Evaluation Report ─────────────────────────────────
-    print("\n[Report]  Generating Training Evaluation Report…")
+    print("\n[Report]  Generating Training Evaluation Report...")
     generate_training_report(
         output_dir=OUTPUT_DIR,
         model_name="GRNN (General Regression Neural Network)",
@@ -341,12 +341,12 @@ def main():
         y_pred_train=fitted[:len(actual_aligned)],
         hyperparams={
             "Lag (input window)": LAG,
-            "Optimal σ (bandwidth)": f"{sigma:.6f}",
+            "Optimal sigma (bandwidth)": f"{sigma:.6f}",
             "Train Fraction": TRAIN_FRAC,
             "Training Patterns": len(train) - LAG,
         },
         extra_info={
-            "Data Period": f"{series.index[0].date()} → {series.index[-1].date()}",
+            "Data Period": f"{series.index[0].date()} -> {series.index[-1].date()}",
             "Total Observations": len(series),
         },
     )

@@ -4,7 +4,7 @@
   Model       : ARIMA(2, 0, 5)
   Dataset     : National Tomato Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 19:01:39
+  Generated   : 2026-05-23 13:45:21
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION

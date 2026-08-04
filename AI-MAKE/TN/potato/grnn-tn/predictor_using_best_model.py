@@ -33,9 +33,9 @@ def get_model(series):
     model_path = MODEL_DIR / "best_grnn.pkl"
     if model_path.exists():
         model = GRNN.load(model_path)
-        print(f"  [model] Loaded from {model_path}  (σ={model._sigma_:.5f})")
+        print(f"  [model] Loaded from {model_path}  (sigma={model._sigma_:.5f})")
     else:
-        print("  [model] No saved model found. Training now…")
+        print("  [model] No saved model found. Training now...")
         model = GRNN(sigma=None, lag=LAG)
         model.fit(series.values, verbose=True)
         ensure_dirs(); model.save(model_path)
@@ -53,7 +53,7 @@ def print_table(df, last_price, days):
     print(f"│{'TN POTATO PRICE FORECAST — GRNN':^66}│")
     print(f"│{'Next '+str(days)+' Days':^66}│")
     print("├"+"─"*14+"┬"+"─"*16+"┬"+"─"*16+"┬"+"─"*17+"┤")
-    print(f"│{'Date':^14}│{'Forecast (₹/Q)':^16}│{'Low (₹/Q)':^16}│{'High (₹/Q)':^17}│")
+    print(f"│{'Date':^14}│{'Forecast (Rs./Q)':^16}│{'Low (Rs./Q)':^16}│{'High (Rs./Q)':^17}│")
     print("├"+"─"*14+"┼"+"─"*16+"┼"+"─"*16+"┼"+"─"*17+"┤")
     for dt,row in df.iterrows():
         d=dt.strftime("%d %b %Y")
@@ -61,8 +61,8 @@ def print_table(df, last_price, days):
     print("└"+"─"*14+"┴"+"─"*16+"┴"+"─"*16+"┴"+"─"*17+"┘")
     lf=df["forecast"].iloc[-1]; ch=lf-last_price; cp=ch/last_price*100 if last_price else 0
     d="▲" if ch>=0 else "▼"
-    print(f"\n  Last observed: ₹{last_price:,.0f}/Q")
-    print(f"  Day +{days} forecast: ₹{lf:,.0f}/Q  {d} {abs(cp):.1f}% (₹{abs(ch):,.0f} {'gain' if ch>=0 else 'drop'})\n")
+    print(f"\n  Last observed: Rs.{last_price:,.0f}/Q")
+    print(f"  Day +{days} forecast: Rs.{lf:,.0f}/Q  {d} {abs(cp):.1f}% (Rs.{abs(ch):,.0f} {'gain' if ch>=0 else 'drop'})\n")
 
 def save_plot(series, df, days):
     fig,ax=plt.subplots(figsize=(FIG_W,FIG_H),dpi=DPI); apply_style(fig,ax)
@@ -74,17 +74,17 @@ def save_plot(series, df, days):
     ax.fill_between(df.index,df["low"],df["high"],alpha=0.20,color=STYLE["best"],zorder=2,
                     label=f"±{int(BAND_FACTOR*100)}% Band")
     lp=series.iloc[-1]
-    ax.scatter([series.index[-1]],[lp],color=STYLE["actual"],s=60,zorder=5,label=f"Last ₹{lp:,.0f}")
-    ax.set_title(f"TN Potato · GRNN · {days}-Day Forecast",color=STYLE["best"],fontsize=13,fontweight="bold",pad=10)
+    ax.scatter([series.index[-1]],[lp],color=STYLE["actual"],s=60,zorder=5,label=f"Last Rs.{lp:,.0f}")
+    ax.set_title(f"TN Potato - GRNN - {days}-Day Forecast",color=STYLE["best"],fontsize=13,fontweight="bold",pad=10)
     ax.set_ylabel("Price (Rs/Quintal)",color=STYLE["text"],fontsize=10)
-    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f"₹{x:,.0f}"))
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f"Rs.{x:,.0f}"))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
     plt.xticks(rotation=35,ha="right")
     ax.legend(facecolor=STYLE["panel"],labelcolor=STYLE["text"],edgecolor=STYLE["grid"],fontsize=9)
     plt.tight_layout(rect=[0,0.04,1,1])
     out=OUTPUT_DIR/f"prediction_{days}d.png"
     fig.savefig(out,dpi=DPI,bbox_inches="tight",facecolor=STYLE["bg"]); plt.close(fig)
-    print(f"  Plot saved → {out}")
+    print(f"  Plot saved -> {out}")
 
 def parse_args():
     p=argparse.ArgumentParser(description="GRNN Predictor — TN Potato Prices")
@@ -101,7 +101,7 @@ def main():
     data_path = Path(__file__).resolve().parent / "data" / "potato21_26.csv"
     series=load_potato(data_path)
     lp=float(series.iloc[-1])
-    print(f"  Last data point: {series.index[-1].date()} → ₹{lp:,.0f}/Quintal")
+    print(f"  Last data point: {series.index[-1].date()} -> Rs.{lp:,.0f}/Quintal")
     model=get_model(series)
     if days_input is not None: days=days_input
     else:
@@ -112,7 +112,7 @@ def main():
             print("  Please enter a positive integer.")
     if days<1: print("  Error: days must be ≥ 1"); sys.exit(1)
     if days>365: print("  Warning: horizons > 365 days may be unreliable.")
-    print(f"\n  Forecasting +{days} days ahead…")
+    print(f"\n  Forecasting +{days} days ahead...")
     df=run_forecast(series,model,days)
     print_table(df,lp,days)
     if args.plot or (days_input is None and input("  Save plot? [y/N]: ").strip().lower()=="y"):

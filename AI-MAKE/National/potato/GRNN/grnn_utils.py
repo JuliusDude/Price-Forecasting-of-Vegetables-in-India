@@ -66,7 +66,7 @@ def _generate_synthetic_potato_prices(
     Incorporates:
       - Seasonal cycle (harvest dips Apr–Jun, Oct–Dec; peak Jul–Sep, Jan–Mar)
       - Long-term upward trend (~8% per year)
-      - Weekly periodicity (markets close Sunday → carried forward)
+      - Weekly periodicity (markets close Sunday -> carried forward)
       - Random shocks (weather events, transport strikes)
     """
     rng = np.random.default_rng(seed)

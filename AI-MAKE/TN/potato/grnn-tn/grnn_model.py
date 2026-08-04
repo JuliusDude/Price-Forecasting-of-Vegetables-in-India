@@ -6,21 +6,21 @@ General Regression Neural Network (GRNN) implementation from scratch.
 Architecture
 ------------
 GRNN (Specht, 1991) is a one-pass, memory-based neural network with four layers:
-  Input layer   → feature vector x
-  Pattern layer → one neuron per training sample; computes Gaussian kernel
-                  K(x, xᵢ) = exp( -||x - xᵢ||² / (2σ²) )
-  Summation layer → two neurons:
-                    S_D = Σ yᵢ · K(x, xᵢ)   (weighted sum)
+  Input layer   -> feature vector x
+  Pattern layer -> one neuron per training sample; computes Gaussian kernel
+                  K(x, xᵢ) = exp( -||x - xᵢ||² / (2sigma²) )
+  Summation layer -> two neurons:
+                    S_D = Σ yᵢ - K(x, xᵢ)   (weighted sum)
                     S_N = Σ K(x, xᵢ)         (normalisation)
-  Output layer  → ŷ = S_D / S_N
+  Output layer  -> ŷ = S_D / S_N
 
 For time-series forecasting, the input x is a lag window:
-  x = [price(t-1), price(t-2), ..., price(t-lag)]  →  predict price(t)
+  x = [price(t-1), price(t-2), ..., price(t-lag)]  ->  predict price(t)
 
-Key hyperparameter: σ (bandwidth / smoothing parameter)
-  Small σ → interpolates training points (overfitting)
-  Large σ → global average (underfitting)
-  Optimal σ found by leave-one-out cross-validation on training set.
+Key hyperparameter: sigma (bandwidth / smoothing parameter)
+  Small sigma -> interpolates training points (overfitting)
+  Large sigma -> global average (underfitting)
+  Optimal sigma found by leave-one-out cross-validation on training set.
 """
 
 import numpy as np
@@ -37,8 +37,8 @@ class GRNN:
     sigma : float or None
         Bandwidth. If None, optimised automatically by LOO-CV.
         TUNE: To fix manually, pass a specific value (e.g. sigma=0.1).
-        Small sigma → overfitting (memorises data).
-        Large sigma → underfitting (predicts global mean).
+        Small sigma -> overfitting (memorises data).
+        Large sigma -> underfitting (predicts global mean).
 
     lag : int
         Number of lagged values used as input features.
@@ -97,8 +97,8 @@ class GRNN:
         """
         if sigmas is None:
             # TUNE: Adjust search range for sigma.
-            # Narrower range → faster but may miss optimal sigma.
-            # Wider range → thorough but slower.
+            # Narrower range -> faster but may miss optimal sigma.
+            # Wider range -> thorough but slower.
             # Current: [data_std × 0.05, data_std × 5.0] over 30 points.
             scale = np.std(X) + 1e-8
             sigmas = np.logspace(
@@ -162,13 +162,13 @@ class GRNN:
         if self.sigma is not None:
             self._sigma_ = self.sigma
             if verbose:
-                print(f"  Using fixed σ = {self._sigma_:.5f}")
+                print(f"  Using fixed sigma = {self._sigma_:.5f}")
         else:
             if verbose:
-                print("  Searching optimal σ by LOO-CV …", end="", flush=True)
+                print("  Searching optimal sigma by LOO-CV ...", end="", flush=True)
             self._sigma_ = self._loo_cv_sigma(X, y)
             if verbose:
-                print(f"  σ* = {self._sigma_:.5f}")
+                print(f"  sigma* = {self._sigma_:.5f}")
 
         self._X_train  = X
         self._y_train  = y

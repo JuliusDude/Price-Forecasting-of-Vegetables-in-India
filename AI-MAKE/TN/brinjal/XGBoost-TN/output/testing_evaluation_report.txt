@@ -4,7 +4,7 @@
   Model       : XGBoost Regressor
   Dataset     : TN Brinjal Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 19:00:13
+  Generated   : 2026-05-23 12:48:13
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION

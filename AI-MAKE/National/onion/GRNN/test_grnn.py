@@ -112,16 +112,16 @@ def build_wf_frame(
     # Title
     if is_final:
         title_txt = (
-            f"GRNN  ·  σ={sigma:.4f}  ·  FINAL {len(forecast_mean)}-Day Forecast  ·  "
-            f"Train: {len(train)} days  ·  "
+            f"GRNN  -  sigma={sigma:.4f}  -  FINAL {len(forecast_mean)}-Day Forecast  -  "
+            f"Train: {len(train)} days  -  "
             f"RMSE: {fold_metrics.get('rmse','—')}  "
             f"MAPE: {fold_metrics.get('mape','—')}%"
         )
         title_color = STYLE["best"]
     else:
         title_txt = (
-            f"GRNN  ·  σ={sigma:.4f}  ·  Fold {fold}/{total_folds}  ·  "
-            f"Train: {len(train)} days  ·  "
+            f"GRNN  -  sigma={sigma:.4f}  -  Fold {fold}/{total_folds}  -  "
+            f"Train: {len(train)} days  -  "
             f"RMSE: {fold_metrics.get('rmse','—')}  "
             f"MAPE: {fold_metrics.get('mape','—')}%"
         )
@@ -131,7 +131,7 @@ def build_wf_frame(
                  fontweight="bold", pad=10)
     ax.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
     ax.yaxis.set_major_formatter(
-        mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}")
+        mticker.FuncFormatter(lambda x, _: f"Rs.{x:,.0f}")
     )
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
@@ -160,7 +160,7 @@ def build_wf_frame(
 
     fig.text(
         0.5, 0.005,
-        "National Onion Price Forecasting  ·  GRNN Walk-Forward  ·  Data: AGMARKET 2024–2026",
+        "National Onion Price Forecasting  -  GRNN Walk-Forward  -  Data: AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -289,14 +289,14 @@ def final_forecast_plot(series: pd.Series, model: GRNN, horizon: int):
 
     last_price = series.iloc[-1]
     ax.annotate(
-        f"Last: ₹{last_price:,.0f}",
+        f"Last: Rs.{last_price:,.0f}",
         xy=(series.index[-1], last_price),
         xytext=(-70, 20), textcoords="offset points",
         color=STYLE["actual"], fontsize=9,
         arrowprops=dict(arrowstyle="->", color=STYLE["actual"], lw=1.2),
     )
     ax.annotate(
-        f"+{horizon}d: ₹{fc_mean.iloc[-1]:,.0f}",
+        f"+{horizon}d: Rs.{fc_mean.iloc[-1]:,.0f}",
         xy=(fc_mean.index[-1], fc_mean.iloc[-1]),
         xytext=(10, -30), textcoords="offset points",
         color=STYLE["best"], fontsize=9,
@@ -304,12 +304,12 @@ def final_forecast_plot(series: pd.Series, model: GRNN, horizon: int):
     )
 
     ax.set_title(
-        f"GRNN  ·  σ={sigma:.4f}  ·  {horizon}-Day Price Forecast  ·  National Onion",
+        f"GRNN  -  sigma={sigma:.4f}  -  {horizon}-Day Price Forecast  -  National Onion",
         color=STYLE["best"], fontsize=13, fontweight="bold", pad=10,
     )
     ax.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
     ax.yaxis.set_major_formatter(
-        mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}")
+        mticker.FuncFormatter(lambda x, _: f"Rs.{x:,.0f}")
     )
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b %Y"))
     ax.xaxis.set_major_locator(mdates.WeekdayLocator(interval=2))
@@ -319,7 +319,7 @@ def final_forecast_plot(series: pd.Series, model: GRNN, horizon: int):
 
     fig.text(
         0.5, 0.01,
-        "National Onion Price Forecasting  ·  GRNN  ·  AGMARKET 2024–2026",
+        "National Onion Price Forecasting  -  GRNN  -  AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -327,9 +327,9 @@ def final_forecast_plot(series: pd.Series, model: GRNN, horizon: int):
     out = OUTPUT_DIR / "final_forecast.png"
     fig.savefig(out, dpi=DPI, bbox_inches="tight", facecolor=STYLE["bg"])
     plt.close(fig)
-    print(f"\nFinal forecast plot → {out}")
+    print(f"\nFinal forecast plot -> {out}")
 
-    print(f"\n  {'Date':<14} {'Forecast ₹/Q':<18} {'Low (−RMSE)':<16} {'High (+RMSE)'}")
+    print(f"\n  {'Date':<14} {'Forecast Rs./Q':<18} {'Low (−RMSE)':<16} {'High (+RMSE)'}")
     print("  " + "─" * 64)
     for dt, v in zip(fc_mean.index, fc_mean.values):
         print(f"  {str(dt.date()):<14} {v:>14,.0f}   {v-rmse_est:>12,.0f}   {v+rmse_est:>12,.0f}")
@@ -358,7 +358,7 @@ def main():
     data_path = Path(__file__).resolve().parent / "data" / "N_onion21_26.csv"
     series = load_onion(data_path)
     print(f"\nLoaded: {len(series)} days  "
-          f"({series.index[0].date()} → {series.index[-1].date()})")
+          f"({series.index[0].date()} -> {series.index[-1].date()})")
 
     # Try loading saved sigma from trained model
     model_path = MODEL_DIR / "best_grnn.pkl"
@@ -366,9 +366,9 @@ def main():
     if model_path.exists():
         saved_model = GRNN.load(model_path)
         saved_sigma = saved_model._sigma_
-        print(f"Loaded saved model σ={saved_sigma:.5f}")
+        print(f"Loaded saved model sigma={saved_sigma:.5f}")
     else:
-        print("No saved model found — σ will be found by LOO-CV on first fold.")
+        print("No saved model found — sigma will be found by LOO-CV on first fold.")
 
     horizon = args.horizon
     lag     = args.lag
@@ -391,10 +391,10 @@ def main():
     print(f"  Worst MAPE : {df_metrics['mape'].max():.2f}%")
 
     df_metrics.to_csv(OUTPUT_DIR / "walk_forward_metrics.csv", index=False)
-    print(f"Metrics → {OUTPUT_DIR / 'walk_forward_metrics.csv'}")
+    print(f"Metrics -> {OUTPUT_DIR / 'walk_forward_metrics.csv'}")
 
     # ── Generate Testing Evaluation Report ──────────────────────────────────
-    print("\n[Report]  Generating Testing Evaluation Report…")
+    print("\n[Report]  Generating Testing Evaluation Report...")
     generate_testing_report(
         output_dir=OUTPUT_DIR,
         model_name="GRNN (General Regression Neural Network)",
@@ -418,7 +418,7 @@ def main():
         },
         fold_metrics_df=df_metrics,
     )
-    print(f"Metrics → {OUTPUT_DIR / 'walk_forward_metrics.csv'}")
+    print(f"Metrics -> {OUTPUT_DIR / 'walk_forward_metrics.csv'}")
 
     # ── Final forecast ────────────────────────────────────────────────────────
     if model_path.exists():
@@ -449,7 +449,7 @@ def main():
 
     # ── Save GIF ──────────────────────────────────────────────────────────────
     gif_path = OUTPUT_DIR / "walk_forward.gif"
-    print(f"\nBuilding GIF ({len(frames)} frames) → {gif_path}")
+    print(f"\nBuilding GIF ({len(frames)} frames) -> {gif_path}")
 
     images    = [f[0] for f in frames]
     durations = [int(f[1] * 1000) for f in frames]

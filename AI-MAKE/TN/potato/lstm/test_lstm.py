@@ -75,10 +75,10 @@ def main():
 
     scaler = joblib.load(Path(__file__).resolve().parent / "data" / "processed" / "scaler.pkl")
     predicted_price = scaler.inverse_transform(prediction)
-    print(f"\nNext Day Predicted Price: ₹{predicted_price[0][0]:.2f}")
+    print(f"\nNext Day Predicted Price: Rs.{predicted_price[0][0]:.2f}")
 
     # Full test set evaluation
-    print("\n[Test]  Evaluating on full test set…")
+    print("\n[Test]  Evaluating on full test set...")
     test_predictions = model.predict(X_test, verbose=0)
 
     y_test_inv = scaler.inverse_transform(y_test.reshape(-1, 1))
@@ -93,7 +93,7 @@ def main():
     print(f"  Test MAPE : {mape_val:.2f}%")
 
     # ── Generate Testing Evaluation Report ──────────────────────────────────
-    print("\n[Report]  Generating Testing Evaluation Report…")
+    print("\n[Report]  Generating Testing Evaluation Report...")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     generate_testing_report(
@@ -108,7 +108,7 @@ def main():
             "Test Samples": n_test,
         },
         extra_info={
-            "Next Day Prediction": f"₹{predicted_price[0][0]:.2f}",
+            "Next Day Prediction": f"Rs.{predicted_price[0][0]:.2f}",
             "Last Known Date": str(df["date"].iloc[-1]),
         },
     )

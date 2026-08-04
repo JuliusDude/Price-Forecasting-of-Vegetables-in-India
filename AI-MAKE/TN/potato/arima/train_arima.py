@@ -59,7 +59,7 @@ from statsmodels.tsa.stattools import adfuller
 # ARIMA(p, d, q) has three key parameters:
 #
 # p (AR order): Number of autoregressive lag terms.
-#   TUNE: range(0, 5) → try range(0, 7) for longer memory.
+#   TUNE: range(0, 5) -> try range(0, 7) for longer memory.
 #   Higher p captures longer-term dependencies but risks overfitting.
 #   Start with 0-4, expand only if AIC keeps improving at the boundary.
 #
@@ -69,7 +69,7 @@ from statsmodels.tsa.stattools import adfuller
 #   DO NOT set d>2; over-differencing destroys signal.
 #
 # q (MA order): Number of moving average lag terms.
-#   TUNE: range(0, 5) → try range(0, 7) for longer error corrections.
+#   TUNE: range(0, 5) -> try range(0, 7) for longer error corrections.
 #   Higher q smooths out short-term noise. Similar risk to high p.
 #
 # TRAIN_FRAC: Fraction of data used for training (rest = validation).
@@ -195,7 +195,7 @@ def build_frame(series: pd.Series,
         color=title_color, fontsize=13, fontweight="bold", pad=10,
     )
     ax_main.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
-    ax_main.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}"))
+    ax_main.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"Rs.{x:,.0f}"))
     ax_main.legend(facecolor=STYLE["panel"], labelcolor=STYLE["text"],
                    edgecolor=STYLE["grid"], fontsize=9)
 
@@ -245,7 +245,7 @@ def build_frame(series: pd.Series,
     # Footer
     fig.text(
         0.5, 0.01,
-        "TN Potato Price Forecasting  ·  ARIMA Parameter Search  ·  Data: AGMARKET 2024–2026",
+        "TN Potato Price Forecasting  -  ARIMA Parameter Search  -  Data: AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -394,7 +394,7 @@ def main():
     print(f"Summary saved  -> {summary_path}")
 
     # ── Generate Evaluation Reports ───────────────────────────────────────────
-    print("\n[Report]  Generating Training Evaluation Report…")
+    print("\n[Report]  Generating Training Evaluation Report...")
     fitted_vals = model_obj.fittedvalues
     y_actual = series.reindex(fitted_vals.index).values
     y_fitted = fitted_vals.values

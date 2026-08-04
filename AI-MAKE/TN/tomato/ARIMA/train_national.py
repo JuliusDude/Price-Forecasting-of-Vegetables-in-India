@@ -32,8 +32,8 @@ from evaluation_report import generate_training_report, generate_comparison_repo
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.stattools import adfuller
 
-P_RANGE  = range(0, 6)
-Q_RANGE  = range(0, 6)
+P_RANGE  = range(0, 8)
+Q_RANGE  = range(0, 8)
 FIG_W, FIG_H = 14, 7
 DPI      = 120
 FRAME_DUR = 0.45
@@ -235,7 +235,7 @@ def main():
     print(f"Summary saved -> {OUTPUT_DIR / 'best_model_summary.txt'}")
 
     # ── Generate Evaluation Reports ───────────────────────────────────────────
-    print("\n[Report]  Generating Training Evaluation Report…")
+    print("\n[Report]  Generating Training Evaluation Report...")
     fitted_vals = final_fit["model"].fittedvalues
     y_actual = series.reindex(fitted_vals.index).values
     y_fitted = fitted_vals.values

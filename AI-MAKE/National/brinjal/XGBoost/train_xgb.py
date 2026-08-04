@@ -55,7 +55,7 @@ import xgboost as xgb
 # ══════════════════════════════════════════════════════════════════════════════
 
 # ── Feature engineering ───────────────────────────────────────────────────────
-# TUNE: add or remove lag days. More lags → more memory, slower training.
+# TUNE: add or remove lag days. More lags -> more memory, slower training.
 #       Try [1,2,3,5,7,14,21,30] for a richer model.
 LAG_FEATURES  = [1, 2, 3, 5, 7, 14, 21]
 
@@ -206,13 +206,13 @@ def build_fit_frame(
     dep  = params.get("max_depth", "?")
     est  = params.get("n_estimators", "?")
     ax_main.set_title(
-        f"XGBoost  ·  lr={lr}  depth={dep}  trees={est}  ·  "
-        f"RMSE: {metrics.get('rmse','—')}  MAPE: {metrics.get('mape','—')}%  ·  {status}",
+        f"XGBoost  -  lr={lr}  depth={dep}  trees={est}  -  "
+        f"RMSE: {metrics.get('rmse','—')}  MAPE: {metrics.get('mape','—')}%  -  {status}",
         color=title_color, fontsize=11, fontweight="bold", pad=10,
     )
     ax_main.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
     ax_main.yaxis.set_major_formatter(
-        mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}")
+        mticker.FuncFormatter(lambda x, _: f"Rs.{x:,.0f}")
     )
     ax_main.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     ax_main.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
@@ -250,7 +250,7 @@ def build_fit_frame(
         ax_sub.set_title("Residuals (Actual − Fitted)",
                          color=STYLE["subtext"], fontsize=9, pad=4)
         ax_sub.yaxis.set_major_formatter(
-            mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}")
+            mticker.FuncFormatter(lambda x, _: f"Rs.{x:,.0f}")
         )
         ax_sub.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
         ax_sub.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
@@ -258,7 +258,7 @@ def build_fit_frame(
 
     fig.text(
         0.5, 0.01,
-        "National Brinjal Price Forecasting  ·  XGBoost Fitting  ·  Data: AGMARKET 2024–2026",
+        "National Brinjal Price Forecasting  -  XGBoost Fitting  -  Data: AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
     plt.tight_layout(rect=[0, 0.03, 1, 1])
@@ -324,7 +324,7 @@ def search_params(X_train: pd.DataFrame, y_train: pd.Series) -> tuple[dict, floa
         marker    = "  ← best" if mean_rmse < best_rmse else ""
 
         print(f"    [{i:>2}/{n_combos}]  n_est={n_est:<4}  depth={depth}  "
-              f"lr={lr:.2f}  →  CV-RMSE={mean_rmse:>7.1f}{marker}")
+              f"lr={lr:.2f}  ->  CV-RMSE={mean_rmse:>7.1f}{marker}")
 
         if mean_rmse < best_rmse:
             best_rmse   = mean_rmse
@@ -365,13 +365,13 @@ def main():
     print(f"Train rows: {len(X_train)}  |  Test rows: {len(X_test)}")
 
     # ── Hyperparameter search ─────────────────────────────────────────────────
-    print("\n[1/3]  Hyperparameter search…")
+    print("\n[1/3]  Hyperparameter search...")
     best_params, cv_rmse = search_params(X_train, y_train)
     print(f"\n  Best params : {best_params}")
     print(f"  CV RMSE     : {cv_rmse:.2f}")
 
     # ── Fit best model on full training set ──────────────────────────────────
-    print("\n[2/3]  Fitting best model on full training set…")
+    print("\n[2/3]  Fitting best model on full training set...")
     model      = fit_xgb(X_train, y_train, best_params)
     fitted     = model.predict(X_train)
     m_train    = metrics_dict(y_train.values, fitted)
@@ -392,7 +392,7 @@ def main():
         print(f"    {fname:<22}  {score:.1f}")
 
     # ── Build progressive-fit GIF ──────────────────────────────────────────────
-    print(f"\n[3/3]  Building {N_FRAMES}-frame fitting GIF…")
+    print(f"\n[3/3]  Building {N_FRAMES}-frame fitting GIF...")
 
     full_price  = df["price"]
     min_pts     = max(LAG_FEATURES) + max(ROLL_WINDOWS) + 20
@@ -452,7 +452,7 @@ def main():
                  for img in images]
     gif_imgs[0].save(gif_path, save_all=True, append_images=gif_imgs[1:],
                      duration=durations, loop=0, optimize=False)
-    print(f"\n  GIF saved  ({gif_path.stat().st_size // 1024} KB)  → {gif_path}")
+    print(f"\n  GIF saved  ({gif_path.stat().st_size // 1024} KB)  -> {gif_path}")
 
     # ── Save model ─────────────────────────────────────────────────────────────
     model_path = MODEL_DIR / "best_xgb.pkl"
@@ -466,7 +466,7 @@ def main():
             "series_end":  df.index[-1],
             "feat_imp":    feat_imp,
         }, f)
-    print(f"  Model saved → {model_path}")
+    print(f"  Model saved -> {model_path}")
 
     # ── Save summary ───────────────────────────────────────────────────────────
     summary_path = OUTPUT_DIR / "xgb_fit_summary.txt"
@@ -493,10 +493,10 @@ def main():
         f.write(f"\nTop Feature Importances (gain):\n")
         for fname, score in feat_imp.head(10).items():
             f.write(f"  {fname:<22}  {score:.1f}\n")
-    print(f"  Summary → {summary_path}")
+    print(f"  Summary -> {summary_path}")
 
     # ── Generate Evaluation Reports ───────────────────────────────────────────
-    print("\n[Report]  Generating Evaluation Reports…")
+    print("\n[Report]  Generating Evaluation Reports...")
     all_hparams = {**best_params, **{k: v for k, v in XGB_FIXED_PARAMS.items() if k != 'verbosity'}}
     all_hparams["Lag Features"] = str(LAG_FEATURES)
     all_hparams["Roll Windows"] = str(ROLL_WINDOWS)
@@ -540,8 +540,8 @@ def main():
     )
 
     print("\n" + "=" * 60)
-    print("  Done. Run test_xgb.py → walk-forward GIF")
-    print("        predict_xgb.py --days N → N-day forecast")
+    print("  Done. Run test_xgb.py -> walk-forward GIF")
+    print("        predict_xgb.py --days N -> N-day forecast")
     print("=" * 60)
 
 

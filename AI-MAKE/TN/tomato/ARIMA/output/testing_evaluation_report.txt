@@ -1,15 +1,15 @@
 ========================================================================
   TESTING EVALUATION REPORT
 ========================================================================
-  Model       : ARIMA(1, 0, 5)
+  Model       : ARIMA(3, 0, 7)
   Dataset     : TN Tomato Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 19:07:57
+  Generated   : 2026-05-24 12:20:32
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
-    Order (p,d,q)                 : (1, 0, 5)
+    Order (p,d,q)                 : (3, 0, 7)
     Forecast Horizon              : 30 days
     Init Train Days               : 180
     Step Days                     : 14
@@ -17,52 +17,52 @@
 
   TESTING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 1115.4588
-    MAE                   : 721.4958
-    MAPE (%)              : 24.3242
-    R²                    : 0.163737
-    Median AE             : 393.0368
-    Max AE                : 5321.0986
-    RMSLE                 : 0.351016
-    Theil's U             : 3.728604
+    RMSE                  : 1105.8663
+    MAE                   : 705.0943
+    MAPE (%)              : 22.8972
+    R²                    : 0.178058
+    Median AE             : 393.9441
+    Max AE                : 5795.3292
+    RMSLE                 : 0.362205
+    Theil's U             : 3.69654
     N_samples             : 1530
     Mean Actual           : 2712.6594
-    Mean Predicted        : 2481.8004
+    Mean Predicted        : 2373.5006
     Std Actual            : 1219.7815
-    Std Predicted         : 903.7029
+    Std Predicted         : 836.0746
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 1115.4588 Rs/Quintal
+    RMSE         : 1105.8663 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 721.4958 Rs/Quintal
+    MAE          : 705.0943 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 24.3242%
+    MAPE         : 22.8972%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : 0.163737
+    R²           : 0.178058
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 3.728604
+    Theil's U    : 3.69654
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
 
   FOLD-LEVEL SUMMARY (Walk-Forward Validation)
 ------------------------------------------------------------------------
          fold      rmse       mae    mape
 count 51.0000   51.0000   51.0000 51.0000
-mean  26.0000  852.3757  721.4957 24.3245
-std   14.8661  726.6760  637.7099 17.5738
-min    1.0000  108.8900   91.2600  4.5600
-25%   13.5000  352.9450  290.8650 13.2750
-50%   26.0000  573.9300  491.0400 19.7900
-75%   38.5000 1093.4650  899.4550 33.5050
-max   51.0000 2936.9600 2562.6400 89.1400
+mean  26.0000  832.6053  705.0941 22.8975
+std   14.8661  735.0526  637.8406 15.2069
+min    1.0000  112.1400   93.6200  4.6900
+25%   13.5000  289.4300  246.8650 11.5850
+50%   26.0000  579.8500  518.2600 19.1000
+75%   38.5000 1078.7450  876.7850 30.3800
+max   51.0000 3078.3500 2665.9300 81.1100
 
   ADDITIONAL INFORMATION
 ------------------------------------------------------------------------
-    Mean RMSE                     : 852.38
-    Mean MAE                      : 721.50
-    Mean MAPE                     : 24.32%
-    Best MAPE                     : 4.56%
-    Worst MAPE                    : 89.14%
+    Mean RMSE                     : 832.61
+    Mean MAE                      : 705.09
+    Mean MAPE                     : 22.90%
+    Best MAPE                     : 4.69%
+    Worst MAPE                    : 81.11%
 
 ========================================================================
   END OF REPORT

@@ -22,7 +22,7 @@ import pickle
 import argparse
 import warnings
 
-# Fix Windows console encoding for Unicode characters (₹, ▲, ▼, box-drawing)
+# Fix Windows console encoding for Unicode characters (Rs., ▲, ▼, box-drawing)
 if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -107,7 +107,7 @@ def get_model_and_order(series: pd.Series):
         order = saved["order"]
         print(f"  [model] Loaded saved ARIMA{order}  AIC={saved['aic']}")
         # Re-fit on the current full series for fresh forecasting
-        print(f"  [model] Refitting ARIMA{order} on latest data…")
+        print(f"  [model] Refitting ARIMA{order} on latest data...")
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             model = ARIMA(series, order=order,
@@ -116,7 +116,7 @@ def get_model_and_order(series: pd.Series):
             result = model.fit(method_kwargs={"warn_convergence": False})
         return result, order
     else:
-        print("  [model] No saved model found. Fitting ARIMA(2,1,2) as default…")
+        print("  [model] No saved model found. Fitting ARIMA(2,1,2) as default...")
         order = (2, 1, 2)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -158,7 +158,7 @@ def print_table(df: pd.DataFrame, last_price: float, days: int, order: tuple):
     print(f"│{'TN POTATO PRICE FORECAST — ARIMA' + str(order):^66}│")
     print(f"│{'Next ' + str(days) + ' Days':^66}│")
     print("├" + "─" * 14 + "┬" + "─" * 16 + "┬" + "─" * 16 + "┬" + "─" * 17 + "┤")
-    print(f"│{'Date':^14}│{'Forecast (₹/Q)':^16}│{'Low 95% (₹/Q)':^16}│{'High 95% (₹/Q)':^17}│")
+    print(f"│{'Date':^14}│{'Forecast (Rs./Q)':^16}│{'Low 95% (Rs./Q)':^16}│{'High 95% (Rs./Q)':^17}│")
     print("├" + "─" * 14 + "┼" + "─" * 16 + "┼" + "─" * 16 + "┼" + "─" * 17 + "┤")
 
     for dt, row in df.iterrows():
@@ -176,9 +176,9 @@ def print_table(df: pd.DataFrame, last_price: float, days: int, order: tuple):
     change    = last_fc - last_price
     change_pct = change / last_price * 100 if last_price != 0 else 0
     direction = "▲" if change >= 0 else "▼"
-    print(f"\n  Last observed price : ₹{last_price:,.0f}/Quintal")
-    print(f"  Day +{days} forecast     : ₹{last_fc:,.0f}/Quintal  "
-          f"{direction} {abs(change_pct):.1f}%  (₹{abs(change):,.0f} {'gain' if change>=0 else 'drop'})")
+    print(f"\n  Last observed price : Rs.{last_price:,.0f}/Quintal")
+    print(f"  Day +{days} forecast     : Rs.{last_fc:,.0f}/Quintal  "
+          f"{direction} {abs(change_pct):.1f}%  (Rs.{abs(change):,.0f} {'gain' if change>=0 else 'drop'})")
     print()
 
 
@@ -212,12 +212,12 @@ def save_plot(series: pd.Series, df: pd.DataFrame, days: int, order: tuple):
 
     # Annotate first and last forecast
     ax.annotate(
-        f"  Day +1\n  ₹{df['forecast'].iloc[0]:,}",
+        f"  Day +1\n  Rs.{df['forecast'].iloc[0]:,}",
         xy=(df.index[0], df["forecast"].iloc[0]),
         color=STYLE["forecast"], fontsize=8,
     )
     ax.annotate(
-        f"  Day +{days}\n  ₹{df['forecast'].iloc[-1]:,}",
+        f"  Day +{days}\n  Rs.{df['forecast'].iloc[-1]:,}",
         xy=(df.index[-1], df["forecast"].iloc[-1]),
         color=STYLE["best"], fontsize=9, fontweight="bold",
     )
@@ -226,15 +226,15 @@ def save_plot(series: pd.Series, df: pd.DataFrame, days: int, order: tuple):
     last_price = series.iloc[-1]
     ax.scatter([series.index[-1]], [last_price],
                color=STYLE["actual"], s=60, zorder=5,
-               label=f"Last Observed ₹{last_price:,.0f}")
+               label=f"Last Observed Rs.{last_price:,.0f}")
 
     ax.set_title(
-        f"TN Potato Price  ·  ARIMA{order}  ·  {days}-Day Ahead Forecast",
+        f"TN Potato Price  -  ARIMA{order}  -  {days}-Day Ahead Forecast",
         color=STYLE["best"], fontsize=13, fontweight="bold", pad=10,
     )
     ax.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
     ax.yaxis.set_major_formatter(
-        mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}")
+        mticker.FuncFormatter(lambda x, _: f"Rs.{x:,.0f}")
     )
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
     ax.xaxis.set_major_locator(mdates.WeekdayLocator(interval=1))
@@ -244,7 +244,7 @@ def save_plot(series: pd.Series, df: pd.DataFrame, days: int, order: tuple):
 
     fig.text(
         0.5, 0.01,
-        "ARIMA Model  ·  TN Potato Prices  ·  AGMARKET 2024–2026",
+        "ARIMA Model  -  TN Potato Prices  -  AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -252,7 +252,7 @@ def save_plot(series: pd.Series, df: pd.DataFrame, days: int, order: tuple):
     out = OUTPUT_DIR / f"prediction_{days}d.png"
     fig.savefig(out, dpi=DPI, bbox_inches="tight", facecolor=STYLE["bg"])
     plt.close(fig)
-    print(f"  Plot saved → {out}")
+    print(f"  Plot saved -> {out}")
     return out
 
 
@@ -296,7 +296,7 @@ def main():
     series = load_potato_local()
     last_date  = series.index[-1].date()
     last_price = float(series.iloc[-1])
-    print(f"  Last data point : {last_date}  →  ₹{last_price:,.0f}/Quintal")
+    print(f"  Last data point : {last_date}  ->  Rs.{last_price:,.0f}/Quintal")
 
     # Load model and get order
     result, order = get_model_and_order(series)
@@ -319,7 +319,7 @@ def main():
     if days > 365:
         print("  Warning: horizons > 365 days may be unreliable for ARIMA.")
 
-    print(f"\n  Forecasting +{days} days ahead…")
+    print(f"\n  Forecasting +{days} days ahead...")
     df = run_forecast(series, result, days)
     print_table(df, last_price, days, order)
 

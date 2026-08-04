@@ -4,7 +4,7 @@
   Model       : ARIMA(3, 1, 5)
   Dataset     : National Potato Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 18:49:52
+  Generated   : 2026-05-23 13:21:03
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION

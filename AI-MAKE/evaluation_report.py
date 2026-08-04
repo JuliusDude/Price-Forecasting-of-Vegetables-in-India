@@ -372,7 +372,7 @@ def generate_comparison_report(
         gap = test_mape - train_mape
         lines.append("")
         if gap > 10:
-            lines.append("  ⚠  WARNING: Large train-test MAPE gap (>10%) → possible OVERFITTING")
+            lines.append("  ⚠  WARNING: Large train-test MAPE gap (>10%) -> possible OVERFITTING")
             lines.append("     Consider: more regularisation, less model complexity, or more data.")
         elif gap > 5:
             lines.append("  ⚠  NOTE: Moderate train-test gap (5-10%) — monitor for overfitting.")

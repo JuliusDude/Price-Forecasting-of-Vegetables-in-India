@@ -235,7 +235,7 @@ def main():
     print(f"Summary saved -> {OUTPUT_DIR / 'best_model_summary.txt'}")
 
     # ── Generate Evaluation Reports ───────────────────────────────────────────
-    print("\n[Report]  Generating Training Evaluation Report…")
+    print("\n[Report]  Generating Training Evaluation Report...")
     fitted_vals = final_fit["model"].fittedvalues
     y_actual = series.reindex(fitted_vals.index).values
     y_fitted = fitted_vals.values

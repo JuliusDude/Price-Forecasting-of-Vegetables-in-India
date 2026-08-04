@@ -4,7 +4,7 @@
   Model       : GRNN (General Regression Neural Network)
   Dataset     : TN Potato Price (AGMARKET)
   Report Type : Testing
-  Generated   : 2026-05-22 18:41:37
+  Generated   : 2026-05-23 12:25:31
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION

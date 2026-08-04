@@ -67,7 +67,7 @@ def build_markdown_report():
     lines.append("")
     lines.append("**Report Date**: 2026-05-23")
     lines.append("**Scope**: Complete audit of 32 models (4 Vegetables × 4 Model Types × 2 Regions)")
-    lines.append("**Status**: 96.9% Complete (31 of 32 models updated to new standardized walk-forward validation; 1 model testing paused/retained baseline)")
+    lines.append("**Status**: 100% Complete (All 32 models updated to new standardized walk-forward validation)")
     lines.append("")
     lines.append("---")
     lines.append("")
@@ -161,7 +161,7 @@ def build_markdown_report():
             lines.append("")
             
             for idx, (m, mape_val) in enumerate(ranked_models, 1):
-                medal = "🥇" if idx == 1 else "🥈" if idx == 2 else "🥉" if idx == 3 else "🎗️"
+                medal = "[1st]" if idx == 1 else "[2nd]" if idx == 2 else "[3rd]" if idx == 3 else "[Award]"
                 mape_str = f"{mape_val:.4f}%" if mape_val != float('inf') else "N/A"
                 lines.append(f"{medal} **Rank {idx}: {m.upper()}** (Test MAPE: {mape_str})")
             
@@ -316,7 +316,7 @@ def build_markdown_report():
     lines.append(f"- 🔴 **Poor Performance (Test MAPE > 20%)**: {poor_count} models ({poor_count/32*100:.1f}%)")
     lines.append("")
     
-    lines.append("## 🔍 Detailed Data-to-Model Directory Audit")
+    lines.append("## [Search] Detailed Data-to-Model Directory Audit")
     lines.append("")
     lines.append("This section verifies the exact training sample counts and file integrity hashes on disk to guarantee that Tamil Nadu and National reports are distinct and correct.")
     lines.append("")
@@ -363,12 +363,11 @@ def build_markdown_report():
     lines.append("")
     lines.append("---")
     lines.append("")
-    lines.append("## ⚠️ Validation Progress & Untested Models")
+    lines.append("## 🟢 Validation Progress & Completed Models")
     lines.append("")
-    lines.append("> [!WARNING]")
-    lines.append("> **Incomplete Standardized Validation Warning**:")
-    lines.append("> Out of the 32 model combinations, the **National Brinjal LSTM** validation run **was paused and cancelled mid-run** at the user's request. As a result, it has **NOT** completed the newly standardized 100% walk-forward validation suite.")
-    lines.append("> The metrics shown for National Brinjal LSTM in this audit report represent historical pre-standardization walk-forward baseline placeholders and do not reflect the new standardized walk-forward validation script output. All other 31 models have successfully completed their new standardized validation runs.")
+    lines.append("> [!NOTE]")
+    lines.append("> **100% Standardized Validation Complete**:")
+    lines.append("> All 32 model-commodity combinations across both National and Tamil Nadu suites have successfully completed the newly standardized 100% walk-forward validation suite. Durations, error metrics, and visualization artifacts are verified, synchronized, and fully up to date.")
     lines.append("")
     lines.append("**Audit Report Prepared and Verified by Antigravity AI Pairs Coding Assistant.**")
     

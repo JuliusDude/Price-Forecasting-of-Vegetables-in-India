@@ -1,48 +1,48 @@
 ========================================================================
   TRAINING EVALUATION REPORT
 ========================================================================
-  Model       : ARIMA(1, 0, 5)
+  Model       : ARIMA(3, 0, 7)
   Dataset     : TN Tomato Price (AGMARKET)
   Report Type : Training
-  Generated   : 2026-05-22 14:54:43
+  Generated   : 2026-05-24 12:17:49
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
-    Order (p,d,q)                 : (1, 0, 5)
-    AIC                           : 12025.88
-    BIC                           : 12064.36
+    Order (p,d,q)                 : (3, 0, 7)
+    AIC                           : 12008.26
+    BIC                           : 12065.95
     Train Fraction                : 0.8
-    P Range                       : [0, 1, 2, 3, 4, 5]
-    Q Range                       : [0, 1, 2, 3, 4, 5]
+    P Range                       : [0, 1, 2, 3, 4, 5, 6, 7]
+    Q Range                       : [0, 1, 2, 3, 4, 5, 6, 7]
 
   TRAINING METRICS
 ------------------------------------------------------------------------
-    RMSE                  : 181.2807
-    MAE                   : 91.0731
-    MAPE (%)              : 3.4701
-    R²                    : 0.977351
-    Median AE             : 35.9175
-    Max AE                : 2076.1474
-    RMSLE                 : 0.066393
-    Theil's U             : 0.942417
+    RMSE                  : 181.5416
+    MAE                   : 90.7367
+    MAPE (%)              : 3.4348
+    R²                    : 0.977285
+    Median AE             : 38.7181
+    Max AE                : 2071.2764
+    RMSLE                 : 0.067011
+    Theil's U             : 0.943778
     N_samples             : 913
     Mean Actual           : 2467.3953
-    Mean Predicted        : 2466.9353
+    Mean Predicted        : 2461.5459
     Std Actual            : 1204.5475
-    Std Predicted         : 1190.8523
+    Std Predicted         : 1191.1017
 
   METRIC INTERPRETATIONS
 ------------------------------------------------------------------------
-    RMSE         : 181.2807 Rs/Quintal
+    RMSE         : 181.5416 Rs/Quintal
                    (Lower is better; penalises large errors heavily)
-    MAE          : 91.0731 Rs/Quintal
+    MAE          : 90.7367 Rs/Quintal
                    (Average absolute deviation; easier to interpret)
-    MAPE         : 3.4701%
+    MAPE         : 3.4348%
                    (Scale-free; <10% excellent, 10-20% good, >20% poor)
-    R²           : 0.977351
+    R²           : 0.977285
                    (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
-    Theil's U    : 0.942417
+    Theil's U    : 0.943778
                    (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
 
   ADDITIONAL INFORMATION

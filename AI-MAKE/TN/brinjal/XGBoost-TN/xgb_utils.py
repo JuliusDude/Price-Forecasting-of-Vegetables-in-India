@@ -90,7 +90,7 @@ def load_brinjal(csv_path: Path | None = None) -> pd.DataFrame:
         # Forward-fill gaps (market holidays, weekends)
         df = df.asfreq("D").ffill()
         print(f"[data] Loaded {len(df)} days  "
-              f"({df.index[0].date()} → {df.index[-1].date()})")
+              f"({df.index[0].date()} -> {df.index[-1].date()})")
     else:
         print("[data] No CSV found — generating synthetic data.")
         df = _synthetic_data()
@@ -152,12 +152,12 @@ def build_features(df: pd.DataFrame, lags: list[int], roll_wins: list[int]) -> p
 
     # ── Lag features ─────────────────────────────────────────────────────────
     for k in lags:
-        # TUNE: extend lags list in train_xgb.py → LAG_FEATURES
+        # TUNE: extend lags list in train_xgb.py -> LAG_FEATURES
         feat[f"lag_{k}"] = feat["price"].shift(k)
 
     # ── Rolling statistics ────────────────────────────────────────────────────
     for w in roll_wins:
-        # TUNE: extend roll_wins list in train_xgb.py → ROLL_WINDOWS
+        # TUNE: extend roll_wins list in train_xgb.py -> ROLL_WINDOWS
         feat[f"roll_mean_{w}"] = feat["price"].shift(1).rolling(w).mean()
         feat[f"roll_std_{w}"]  = feat["price"].shift(1).rolling(w).std()
 
@@ -167,7 +167,7 @@ def build_features(df: pd.DataFrame, lags: list[int], roll_wins: list[int]) -> p
     feat["momentum_14"] = feat["price"].pct_change(14)  * 100
 
     # ── Calendar features ─────────────────────────────────────────────────────
-    feat["dayofweek"]   = feat.index.dayofweek        # 0=Mon … 6=Sun
+    feat["dayofweek"]   = feat.index.dayofweek        # 0=Mon ... 6=Sun
     feat["dayofmonth"]  = feat.index.day
     feat["month"]       = feat.index.month
     feat["quarter"]     = feat.index.quarter

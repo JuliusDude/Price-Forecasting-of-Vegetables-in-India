@@ -1,0 +1,29 @@
+# Irrelevant and temporary files
+Irrelevant/
+skills/
+ARTIFACTS/
+.mimocode/
+extracted__*
+~$*
+*.tmp
+*.log
+
+# Large binary files & models
+*.pkl
+*.gif
+Docs/*.pptx
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+env/
+venv/
+
+# Node / Frontend dependencies & builds
+node_modules/
+dist/
+.env
+.env.local

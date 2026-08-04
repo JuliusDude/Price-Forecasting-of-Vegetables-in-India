@@ -4,13 +4,13 @@
   Model       : GRNN (General Regression Neural Network)
   Dataset     : TN Tomato Price (AGMARKET)
   Report Type : Training
-  Generated   : 2026-05-22 18:45:59
+  Generated   : 2026-05-25 09:21:30
 ========================================================================
 
   HYPERPARAMETERS / CONFIGURATION
 ------------------------------------------------------------------------
     Lag (input window)            : 14
-    Optimal σ (bandwidth)         : 0.043175
+    Optimal sigma (bandwidth)     : 0.043175
     Train Fraction                : 0.8
     Training Patterns             : 506
 
@@ -45,7 +45,7 @@
 
   ADDITIONAL INFORMATION
 ------------------------------------------------------------------------
-    Data Period                   : 2023-10-31 → 2026-04-30
+    Data Period                   : 2023-10-31 -> 2026-04-30
     Total Observations            : 650
 
 ========================================================================

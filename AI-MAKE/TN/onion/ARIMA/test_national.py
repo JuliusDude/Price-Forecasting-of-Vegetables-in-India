@@ -318,7 +318,7 @@ def main():
 
     df_m.to_csv(OUTPUT_DIR / "walk_forward_metrics_tn.csv", index=False)
     # ── Generate Testing Evaluation Report ──────────────────────────────────
-    print("\n[Report]  Generating Testing Evaluation Report…")
+    print("\n[Report]  Generating Testing Evaluation Report...")
     generate_testing_report(
         output_dir=OUTPUT_DIR,
         model_name=f"ARIMA{order}",

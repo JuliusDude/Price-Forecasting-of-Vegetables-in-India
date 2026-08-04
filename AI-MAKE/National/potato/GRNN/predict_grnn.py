@@ -54,9 +54,9 @@ def get_model(series: pd.Series) -> GRNN:
     model_path = MODEL_DIR / "best_grnn.pkl"
     if model_path.exists():
         model = GRNN.load(model_path)
-        print(f"  [model] Loaded from {model_path}  (σ={model._sigma_:.5f})")
+        print(f"  [model] Loaded from {model_path}  (sigma={model._sigma_:.5f})")
     else:
-        print("  [model] No saved model found. Training now…")
+        print("  [model] No saved model found. Training now...")
         model = GRNN(sigma=None, lag=LAG)
         model.fit(series.values, verbose=True)
         ensure_dirs()
@@ -91,7 +91,7 @@ def print_table(df: pd.DataFrame, last_price: float, days: int):
     print(f"│{'TN POTATO PRICE FORECAST — GRNN':^66}│")
     print(f"│{'Next ' + str(days) + ' Days':^66}│")
     print("├" + "─" * 14 + "┬" + "─" * 16 + "┬" + "─" * 16 + "┬" + "─" * 17 + "┤")
-    print(f"│{'Date':^14}│{'Forecast (₹/Q)':^16}│{'Low (₹/Q)':^16}│{'High (₹/Q)':^17}│")
+    print(f"│{'Date':^14}│{'Forecast (Rs./Q)':^16}│{'Low (Rs./Q)':^16}│{'High (Rs./Q)':^17}│")
     print("├" + "─" * 14 + "┼" + "─" * 16 + "┼" + "─" * 16 + "┼" + "─" * 17 + "┤")
 
     for dt, row in df.iterrows():
@@ -109,9 +109,9 @@ def print_table(df: pd.DataFrame, last_price: float, days: int):
     change    = last_fc - last_price
     change_pct = change / last_price * 100
     direction = "▲" if change >= 0 else "▼"
-    print(f"\n  Last observed price : ₹{last_price:,.0f}/Quintal")
-    print(f"  Day +{days} forecast     : ₹{last_fc:,.0f}/Quintal  "
-          f"{direction} {abs(change_pct):.1f}%  (₹{abs(change):,.0f} {'gain' if change>=0 else 'drop'})")
+    print(f"\n  Last observed price : Rs.{last_price:,.0f}/Quintal")
+    print(f"  Day +{days} forecast     : Rs.{last_fc:,.0f}/Quintal  "
+          f"{direction} {abs(change_pct):.1f}%  (Rs.{abs(change):,.0f} {'gain' if change>=0 else 'drop'})")
     print()
 
 
@@ -145,12 +145,12 @@ def save_plot(series: pd.Series, df: pd.DataFrame, days: int):
 
     # Annotate first and last forecast point
     ax.annotate(
-        f"  Day +1\n  ₹{df['forecast'].iloc[0]:,}",
+        f"  Day +1\n  Rs.{df['forecast'].iloc[0]:,}",
         xy=(df.index[0], df["forecast"].iloc[0]),
         color=STYLE["forecast"], fontsize=8,
     )
     ax.annotate(
-        f"  Day +{days}\n  ₹{df['forecast'].iloc[-1]:,}",
+        f"  Day +{days}\n  Rs.{df['forecast'].iloc[-1]:,}",
         xy=(df.index[-1], df["forecast"].iloc[-1]),
         color=STYLE["best"], fontsize=9, fontweight="bold",
     )
@@ -159,15 +159,15 @@ def save_plot(series: pd.Series, df: pd.DataFrame, days: int):
     last_price = series.iloc[-1]
     ax.scatter([series.index[-1]], [last_price],
                color=STYLE["actual"], s=60, zorder=5,
-               label=f"Last Observed ₹{last_price:,.0f}")
+               label=f"Last Observed Rs.{last_price:,.0f}")
 
     ax.set_title(
-        f"TN Potato Price  ·  GRNN  ·  {days}-Day Ahead Forecast",
+        f"TN Potato Price  -  GRNN  -  {days}-Day Ahead Forecast",
         color=STYLE["best"], fontsize=13, fontweight="bold", pad=10,
     )
     ax.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
     ax.yaxis.set_major_formatter(
-        mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}")
+        mticker.FuncFormatter(lambda x, _: f"Rs.{x:,.0f}")
     )
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
     ax.xaxis.set_major_locator(mdates.WeekdayLocator(interval=1))
@@ -177,7 +177,7 @@ def save_plot(series: pd.Series, df: pd.DataFrame, days: int):
 
     fig.text(
         0.5, 0.01,
-        "GRNN Model  ·  TN Potato Prices  ·  AGMARKET 2024–2026",
+        "GRNN Model  -  TN Potato Prices  -  AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -185,7 +185,7 @@ def save_plot(series: pd.Series, df: pd.DataFrame, days: int):
     out = OUTPUT_DIR / f"prediction_{days}d.png"
     fig.savefig(out, dpi=DPI, bbox_inches="tight", facecolor=STYLE["bg"])
     plt.close(fig)
-    print(f"  Plot saved → {out}")
+    print(f"  Plot saved -> {out}")
     return out
 
 
@@ -226,7 +226,7 @@ def main():
 
     last_date  = series.index[-1].date()
     last_price = float(series.iloc[-1])
-    print(f"  Last data point : {last_date}  →  ₹{last_price:,.0f}/Quintal")
+    print(f"  Last data point : {last_date}  ->  Rs.{last_price:,.0f}/Quintal")
 
     # Get horizon
     if args.days is not None:
@@ -246,7 +246,7 @@ def main():
     if days > 365:
         print("  Warning: horizons > 365 days may be unreliable for GRNN.")
 
-    print(f"\n  Forecasting +{days} days ahead…")
+    print(f"\n  Forecasting +{days} days ahead...")
     df = run_forecast(series, model, days)
     print_table(df, last_price, days)
 

@@ -90,7 +90,7 @@ def print_table(df, last_price, days):
     print(f"│{'TN POTATO PRICE FORECAST — LSTM':^66}│")
     print(f"│{f'Seq={SEQ_LENGTH} | Next {days} Days':^66}│")
     print("├"+"─"*14+"┬"+"─"*16+"┬"+"─"*16+"┬"+"─"*17+"┤")
-    print(f"│{'Date':^14}│{'Forecast (₹/Q)':^16}│{'Low (₹/Q)':^16}│{'High (₹/Q)':^17}│")
+    print(f"│{'Date':^14}│{'Forecast (Rs./Q)':^16}│{'Low (Rs./Q)':^16}│{'High (Rs./Q)':^17}│")
     print("├"+"─"*14+"┼"+"─"*16+"┼"+"─"*16+"┼"+"─"*17+"┤")
     for dt,row in df.iterrows():
         d=dt.strftime("%d %b %Y")
@@ -98,8 +98,8 @@ def print_table(df, last_price, days):
     print("└"+"─"*14+"┴"+"─"*16+"┴"+"─"*16+"┴"+"─"*17+"┘")
     lf=df["forecast"].iloc[-1]; ch=lf-last_price; cp=ch/last_price*100 if last_price else 0
     d="▲" if ch>=0 else "▼"
-    print(f"\n  Last observed: ₹{last_price:,.0f}/Q")
-    print(f"  Day +{days} forecast: ₹{lf:,.0f}/Q  {d} {abs(cp):.1f}% (₹{abs(ch):,.0f} {'gain' if ch>=0 else 'drop'})\n")
+    print(f"\n  Last observed: Rs.{last_price:,.0f}/Q")
+    print(f"  Day +{days} forecast: Rs.{lf:,.0f}/Q  {d} {abs(cp):.1f}% (Rs.{abs(ch):,.0f} {'gain' if ch>=0 else 'drop'})\n")
 
 def save_plot(dates, prices, df_fc, days):
     fig,ax=plt.subplots(figsize=(FIG_W,FIG_H),dpi=DPI); apply_style(fig,ax)
@@ -111,17 +111,17 @@ def save_plot(dates, prices, df_fc, days):
     ax.fill_between(df_fc.index,df_fc["low"],df_fc["high"],alpha=0.20,color=STYLE["best"],zorder=2,
                     label=f"±{int(BAND_FACTOR*100)}% Band")
     lp=prices[-1]
-    ax.scatter([dates[-1]],[lp],color=STYLE["actual"],s=60,zorder=5,label=f"Last ₹{lp:,.0f}")
-    ax.set_title(f"TN Potato · LSTM · {days}-Day Forecast",color=STYLE["best"],fontsize=13,fontweight="bold",pad=10)
-    ax.set_ylabel("Price (₹/Quintal)",color=STYLE["text"],fontsize=10)
-    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f"₹{x:,.0f}"))
+    ax.scatter([dates[-1]],[lp],color=STYLE["actual"],s=60,zorder=5,label=f"Last Rs.{lp:,.0f}")
+    ax.set_title(f"TN Potato - LSTM - {days}-Day Forecast",color=STYLE["best"],fontsize=13,fontweight="bold",pad=10)
+    ax.set_ylabel("Price (Rs./Quintal)",color=STYLE["text"],fontsize=10)
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f"Rs.{x:,.0f}"))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
     plt.xticks(rotation=35,ha="right")
     ax.legend(facecolor=STYLE["panel"],labelcolor=STYLE["text"],edgecolor=STYLE["grid"],fontsize=9)
     plt.tight_layout(rect=[0,0.04,1,1])
     out=OUTPUT_DIR/f"prediction_{days}d.png"
     fig.savefig(out,dpi=DPI,bbox_inches="tight",facecolor=STYLE["bg"]); plt.close(fig)
-    print(f"  Plot saved → {out}")
+    print(f"  Plot saved -> {out}")
 
 def parse_args():
     p=argparse.ArgumentParser(description="LSTM Predictor — TN Potato Prices")
@@ -138,7 +138,7 @@ def main():
     df=load_data()
     dates=df["date"].values; prices=df["price"].values
     last_date=pd.Timestamp(dates[-1]).date(); last_price=float(prices[-1])
-    print(f"  Last data point: {last_date} → ₹{last_price:,.0f}/Quintal")
+    print(f"  Last data point: {last_date} -> Rs.{last_price:,.0f}/Quintal")
     model,scaler=get_model_and_scaler()
     if days_input is not None: days=days_input
     else:
@@ -149,7 +149,7 @@ def main():
             print("  Please enter a positive integer.")
     if days<1: print("  Error: days must be ≥ 1"); sys.exit(1)
     if days>90: print("  Warning: horizons > 90 days may be unreliable for LSTM.")
-    print(f"\n  Forecasting +{days} days ahead…")
+    print(f"\n  Forecasting +{days} days ahead...")
     fc_vals=run_forecast(prices,model,scaler,days)
     idx=pd.date_range(pd.Timestamp(dates[-1])+pd.Timedelta(days=1),periods=days,freq="D")
     band=fc_vals*BAND_FACTOR

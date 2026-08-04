@@ -164,7 +164,7 @@ def build_wf_frame(
         forecast_mean.values - err_est,
         forecast_mean.values + err_est,
         alpha=0.15, color=fc_color, zorder=2,
-        label=f"±RMSE ({err_est:.0f} ₹)",
+        label=f"±RMSE ({err_est:.0f} Rs.)",
     )
 
     ax.axvline(train.index[-1], color=STYLE["grid"],
@@ -173,12 +173,12 @@ def build_wf_frame(
     title_color = STYLE["best"] if is_final else STYLE["text"]
     label = "FINAL FORECAST" if is_final else f"Fold {fold}/{total_folds}"
     ax.set_title(
-        f"XGBoost  ·  {label}  ·  Train: {len(train)} days  ·  "
+        f"XGBoost  -  {label}  -  Train: {len(train)} days  -  "
         f"RMSE: {fold_metrics.get('rmse','—')}  MAPE: {fold_metrics.get('mape','—')}%",
         color=title_color, fontsize=12, fontweight="bold", pad=10,
     )
     ax.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
-    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}"))
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"Rs.{x:,.0f}"))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
     plt.xticks(rotation=30, ha="right")
@@ -200,7 +200,7 @@ def build_wf_frame(
                 fontsize=8, transform=bar_ax.transAxes)
 
     fig.text(0.5, 0.005,
-             "National Brinjal Price Forecasting  ·  XGBoost Walk-Forward  ·  AGMARKET 2024–2026",
+             "National Brinjal Price Forecasting  -  XGBoost Walk-Forward  -  AGMARKET 2024–2026",
              ha="center", color=STYLE["subtext"], fontsize=8)
 
     plt.tight_layout(rect=[0, 0.06, 1, 1])
@@ -340,24 +340,24 @@ def final_forecast_plot(df: pd.DataFrame, saved: dict, horizon: int,
                     fc_mean.values - mean_rmse,
                     fc_mean.values + mean_rmse,
                     alpha=0.20, color=STYLE["best"],
-                    label=f"±Avg RMSE ({mean_rmse:.0f} ₹)", zorder=2)
+                    label=f"±Avg RMSE ({mean_rmse:.0f} Rs.)", zorder=2)
 
     last_price = df["price"].iloc[-1]
-    ax.annotate(f"Last: ₹{last_price:,.0f}",
+    ax.annotate(f"Last: Rs.{last_price:,.0f}",
                 xy=(df.index[-1], last_price),
                 xytext=(-70, 20), textcoords="offset points",
                 color=STYLE["actual"], fontsize=9,
                 arrowprops=dict(arrowstyle="->", color=STYLE["actual"], lw=1.2))
-    ax.annotate(f"+{horizon}d: ₹{fc_mean.iloc[-1]:,.0f}",
+    ax.annotate(f"+{horizon}d: Rs.{fc_mean.iloc[-1]:,.0f}",
                 xy=(fc_mean.index[-1], fc_mean.iloc[-1]),
                 xytext=(10, -30), textcoords="offset points",
                 color=STYLE["best"], fontsize=9,
                 arrowprops=dict(arrowstyle="->", color=STYLE["best"], lw=1.2))
 
-    ax.set_title(f"XGBoost  ·  {horizon}-Day Price Forecast  ·  National Brinjal",
+    ax.set_title(f"XGBoost  -  {horizon}-Day Price Forecast  -  National Brinjal",
                  color=STYLE["best"], fontsize=13, fontweight="bold", pad=10)
     ax.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
-    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"₹{x:,.0f}"))
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"Rs.{x:,.0f}"))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b %Y"))
     ax.xaxis.set_major_locator(mdates.WeekdayLocator(interval=2))
     plt.xticks(rotation=30, ha="right")
@@ -365,16 +365,16 @@ def final_forecast_plot(df: pd.DataFrame, saved: dict, horizon: int,
               edgecolor=STYLE["grid"], fontsize=10)
 
     fig.text(0.5, 0.01,
-             "National Brinjal Price Forecasting  ·  XGBoost  ·  AGMARKET 2024–2026",
+             "National Brinjal Price Forecasting  -  XGBoost  -  AGMARKET 2024–2026",
              ha="center", color=STYLE["subtext"], fontsize=8)
 
     plt.tight_layout(rect=[0, 0.03, 1, 1])
     out = OUTPUT_DIR / "final_forecast.png"
     fig.savefig(out, dpi=DPI, bbox_inches="tight", facecolor=STYLE["bg"])
     plt.close(fig)
-    print(f"\nFinal forecast plot → {out}")
+    print(f"\nFinal forecast plot -> {out}")
 
-    print(f"\n  {'Date':<14} {'Forecast ₹/Q':<16} {'Low':<14} {'High'}")
+    print(f"\n  {'Date':<14} {'Forecast Rs./Q':<16} {'Low':<14} {'High'}")
     print("  " + "─" * 60)
     for dt, v in zip(fc_mean.index, fc_mean.values):
         print(f"  {str(dt.date()):<14} {v:>13,.0f}   {v-mean_rmse:>11,.0f}   {v+mean_rmse:>11,.0f}")
@@ -426,7 +426,7 @@ def main():
     df_m.to_csv(OUTPUT_DIR / "walk_forward_metrics.csv", index=False)
 
     # ── Generate Testing Evaluation Report ──────────────────────────────────
-    print("\n[Report]  Generating Testing Evaluation Report…")
+    print("\n[Report]  Generating Testing Evaluation Report...")
     generate_testing_report(
         output_dir=OUTPUT_DIR,
         model_name="XGBoost Regressor",
@@ -475,7 +475,7 @@ def main():
                  for img in images]
     gif_imgs[0].save(gif_path, save_all=True, append_images=gif_imgs[1:],
                      duration=durations, loop=0, optimize=False)
-    print(f"\nGIF saved  ({gif_path.stat().st_size // 1024} KB)  → {gif_path}")
+    print(f"\nGIF saved  ({gif_path.stat().st_size // 1024} KB)  -> {gif_path}")
 
     print("\n" + "=" * 60)
     print("  DONE")

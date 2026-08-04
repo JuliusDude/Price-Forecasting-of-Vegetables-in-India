@@ -126,16 +126,16 @@ def build_wf_frame(
 
     if is_final:
         title_txt = (
-            f"ARIMA{order}  ·  FINAL 30-Day Forecast  ·  "
-            f"Train: {n_train} days  ·  "
+            f"ARIMA{order}  -  FINAL 30-Day Forecast  -  "
+            f"Train: {n_train} days  -  "
             f"RMSE: {fold_metrics.get('rmse','—')}  "
             f"MAPE: {fold_metrics.get('mape','—')}%"
         )
         title_color = STYLE["best"]
     else:
         title_txt = (
-            f"ARIMA{order}  ·  Walk-Forward Fold {fold}/{total_folds}  ·  "
-            f"Train: {n_train} days  ·  "
+            f"ARIMA{order}  -  Walk-Forward Fold {fold}/{total_folds}  -  "
+            f"Train: {n_train} days  -  "
             f"RMSE: {fold_metrics.get('rmse','—')}  "
             f"MAPE: {fold_metrics.get('mape','—')}%"
         )
@@ -173,7 +173,7 @@ def build_wf_frame(
 
     fig.text(
         0.5, 0.005,
-        "TN Potato Price Forecasting  ·  Walk-Forward Validation  ·  Data: AGMARKET 2024–2026",
+        "TN Potato Price Forecasting  -  Walk-Forward Validation  -  Data: AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -336,7 +336,7 @@ def final_forecast(series: pd.Series, order: tuple, horizon: int = 30) -> None:
     )
 
     ax.set_title(
-        f"ARIMA{order}  ·  {horizon}-Day Price Forecast  ·  TN Potato",
+        f"ARIMA{order}  -  {horizon}-Day Price Forecast  -  TN Potato",
         color=STYLE["best"], fontsize=13, fontweight="bold", pad=10,
     )
     ax.set_ylabel("Price (Rs/Quintal)", color=STYLE["text"], fontsize=10)
@@ -351,7 +351,7 @@ def final_forecast(series: pd.Series, order: tuple, horizon: int = 30) -> None:
 
     fig.text(
         0.5, 0.01,
-        "TN Potato Price Forecasting  ·  AGMARKET 2024–2026",
+        "TN Potato Price Forecasting  -  AGMARKET 2024–2026",
         ha="center", color=STYLE["subtext"], fontsize=8,
     )
 
@@ -434,7 +434,7 @@ def main():
     print(f"Metrics saved -> {OUTPUT_DIR / 'walk_forward_metrics.csv'}")
 
     # ── Generate Testing Evaluation Report ──────────────────────────────────
-    print("\n[Report]  Generating Testing Evaluation Report…")
+    print("\n[Report]  Generating Testing Evaluation Report...")
     # Aggregate all fold actuals/predictions for overall test metrics
     all_actuals = []
     all_preds   = []

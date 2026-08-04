@@ -26,7 +26,7 @@ def main():
 
     predicted_price = scaler.inverse_transform(prediction)
 
-    print(f"\nNext Day Predicted Price: ₹{predicted_price[0][0]:.2f}")
+    print(f"\nNext Day Predicted Price: Rs.{predicted_price[0][0]:.2f}")
 
 
 if __name__ == "__main__":
