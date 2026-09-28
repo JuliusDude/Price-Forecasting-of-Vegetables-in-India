@@ -1,0 +1,14 @@
+GRNN Model Summary — TN Brinjal Price Forecasting
+==================================================
+
+Lag (input window)  : 14 days
+Optimal sigma (bandwidth): 0.200000
+Training samples    : 500
+
+Training Metrics
+  RMSE : 339.85 Rs/Quintal
+  MAE  : 262.61 Rs/Quintal
+  MAPE : 6.28%
+
+Data period: 2024-07-08 -> 2026-04-30
+Total observations: 643

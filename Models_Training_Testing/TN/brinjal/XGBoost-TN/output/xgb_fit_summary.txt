@@ -1,0 +1,66 @@
+XGBoost Model Summary — TN Brinjal Price Forecasting
+====================================================
+
+Best hyperparameters:
+  n_estimators        : 300
+  max_depth           : 2
+  learning_rate       : 0.05
+
+Fixed params:
+  objective           : reg:squarederror
+  subsample           : 0.6
+  colsample_bytree    : 0.6
+  min_child_weight    : 10
+  gamma               : 1.0
+  reg_alpha           : 2.0
+  reg_lambda          : 10.0
+  random_state        : 42
+  n_jobs              : -1
+  verbosity           : 0
+
+Features (23):
+  lag_1
+  lag_2
+  lag_3
+  lag_5
+  lag_7
+  lag_14
+  lag_21
+  roll_mean_3
+  roll_std_3
+  roll_mean_7
+  roll_std_7
+  roll_mean_14
+  roll_std_14
+  roll_mean_21
+  roll_std_21
+  momentum_7
+  momentum_14
+  dayofweek
+  dayofmonth
+  month
+  quarter
+  arrivals_lag1
+  arrivals_lag7
+
+Training Metrics:
+  RMSE : 123.66
+  MAE  : 93.35
+  MAPE : 2.17%
+
+Test (held-out) Metrics:
+  RMSE : 153.50
+  MAE  : 114.87
+  MAPE : 3.33%
+
+Top Feature Importances (gain):
+  lag_1                   10605611.0
+  roll_mean_3             9759029.0
+  lag_2                   4582537.0
+  lag_3                   3754985.2
+  month                   689184.2
+  momentum_7              552136.9
+  momentum_14             522880.7
+  arrivals_lag1           295102.0
+  roll_mean_7             232879.4
+  roll_mean_21            231691.7

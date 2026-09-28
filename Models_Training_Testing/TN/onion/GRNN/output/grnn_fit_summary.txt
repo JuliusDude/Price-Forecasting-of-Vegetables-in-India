@@ -1,0 +1,14 @@
+GRNN Model Summary — TN Onion Price Forecasting
+==================================================
+
+Lag (input window)  : 14 days
+Optimal sigma (bandwidth): 0.150000
+Training samples    : 523
+
+Training Metrics
+  RMSE : 302.54 Rs/Quintal
+  MAE  : 164.19 Rs/Quintal
+  MAPE : 4.38%
+
+Data period: 2023-08-17 -> 2026-04-30
+Total observations: 672

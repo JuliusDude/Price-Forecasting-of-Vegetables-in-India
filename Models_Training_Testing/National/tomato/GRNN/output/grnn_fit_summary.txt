@@ -1,0 +1,14 @@
+GRNN Model Summary — National Tomato Price Forecasting
+==================================================
+
+Lag (input window)  : 14 days
+Optimal sigma (bandwidth): 0.200000
+Training samples    : 642
+
+Training Metrics
+  RMSE : 124.36 Rs/Quintal
+  MAE  : 85.49 Rs/Quintal
+  MAPE : 4.06%
+
+Data period: 2024-01-01 -> 2026-03-31
+Total observations: 821

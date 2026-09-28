@@ -1,0 +1,53 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : GRNN (General Regression Neural Network)
+  Dataset     : National Tomato Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-08-06 03:09:32
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Lag (input window)            : 14
+    Optimal sigma (bandwidth)     : 0.200000
+    Train Fraction                : 0.8
+    Training Patterns             : 642
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 124.3628
+    MAE                   : 85.4944
+    MAPE (%)              : 4.0614
+    R²                    : 0.866505
+    Median AE             : 62.3157
+    Max AE                : 745.3634
+    RMSLE                 : 0.060398
+    Theil's U             : 1.345261
+    N_samples             : 642
+    Mean Actual           : 2171.2507
+    Mean Predicted        : 2168.4186
+    Std Actual            : 340.3758
+    Std Predicted         : 290.5849
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 124.3628 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 85.4944 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 4.0614%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.866505
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 1.345261
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Data Period                   : 2024-01-01 -> 2026-03-31
+    Total Observations            : 821
+
+========================================================================
+  END OF REPORT
+========================================================================

@@ -1,0 +1,66 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : XGBoost Regressor
+  Dataset     : TN Tomato Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-08-06 03:02:47
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    n_estimators                  : 300
+    max_depth                     : 2
+    learning_rate                 : 0.05
+    objective                     : reg:squarederror
+    subsample                     : 0.6
+    colsample_bytree              : 0.6
+    min_child_weight              : 10
+    gamma                         : 1.0
+    reg_alpha                     : 2.0
+    reg_lambda                    : 10.0
+    random_state                  : 42
+    n_jobs                        : -1
+    Lag Features                  : [1, 2, 3, 5, 7, 14, 21]
+    Roll Windows                  : [3, 7, 14, 21]
+    N Features                    : 23
+    Train Fraction                : 0.8
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 147.3844
+    MAE                   : 76.0078
+    MAPE (%)              : 3.1955
+    R²                    : 0.983251
+    Median AE             : 43.7765
+    Max AE                : 1627.3144
+    RMSLE                 : 0.060167
+    Theil's U             : 0.754554
+    N_samples             : 713
+    Mean Actual           : 2376.2617
+    Mean Predicted        : 2375.8013
+    Std Actual            : 1138.8283
+    Std Predicted         : 1121.8237
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 147.3844 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 76.0078 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 3.1955%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.983251
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 0.754554
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Data Period                   : 2023-10-31 to 2026-04-30
+    Total Features                : 23
+    Top Feature                   : lag_3
+
+========================================================================
+  END OF REPORT
+========================================================================

@@ -1,0 +1,53 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : GRNN (General Regression Neural Network)
+  Dataset     : National Potato Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-08-06 03:04:00
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Lag (input window)            : 14
+    Optimal sigma (bandwidth)     : 0.150000
+    Train Fraction                : 0.8
+    Training Patterns             : 1542
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 63.7357
+    MAE                   : 46.983
+    MAPE (%)              : 4.1311
+    R²                    : 0.978619
+    Median AE             : 34.6986
+    Max AE                : 329.376
+    RMSLE                 : 0.057255
+    Theil's U             : 1.229255
+    N_samples             : 1542
+    Mean Actual           : 1262.5471
+    Mean Predicted        : 1264.6815
+    Std Actual            : 435.8781
+    Std Predicted         : 425.8971
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 63.7357 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 46.983 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 4.1311%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.978619
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 1.229255
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Data Period                   : 2021-01-01 -> 2026-04-30
+    Total Observations            : 1946
+
+========================================================================
+  END OF REPORT
+========================================================================

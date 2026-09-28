@@ -1,0 +1,69 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : XGBoost Regressor
+  Dataset     : National Brinjal Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-08-06 02:55:23
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Model Params                  : {'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.03}
+    Forecast Horizon              : 30 days
+    Init Train Days               : 120
+    Step Days                     : 7
+    Total Folds                   : 257
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 543.7581
+    MAE                   : 395.8247
+    MAPE (%)              : 16.257
+    R²                    : 0.359036
+    Median AE             : 286.3818
+    Max AE                : 2807.0309
+    RMSLE                 : 0.211817
+    Theil's U             : 1.107073
+    N_samples             : 7710
+    Mean Actual           : 2422.9961
+    Mean Predicted        : 2336.2253
+    Std Actual            : 679.1861
+    Std Predicted         : 438.2083
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 543.7581 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 395.8247 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 16.257%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.359036
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 1.107073
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+          fold      rmse       mae     mape
+count 257.0000  257.0000  257.0000 257.0000
+mean  129.0000  476.3090  395.8246  16.2570
+std    74.3337  262.8149  235.0179   9.3738
+min     1.0000  115.6200   97.6700   5.5500
+25%    65.0000  285.8800  222.5600  10.6100
+50%   129.0000  413.0700  335.4800  14.0100
+75%   193.0000  570.2700  478.9400  20.2100
+max   257.0000 1442.7000 1400.1700  89.7900
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean RMSE                     : 476.31
+    Mean MAE                      : 395.82
+    Mean MAPE                     : 16.26%
+    Best MAPE                     : 5.55%
+    Worst MAPE                    : 89.79%
+
+========================================================================
+  END OF REPORT
+========================================================================

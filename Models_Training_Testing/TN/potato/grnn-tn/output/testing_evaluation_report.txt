@@ -1,0 +1,70 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : GRNN (General Regression Neural Network)
+  Dataset     : TN Potato Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-08-06 02:53:18
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Lag                           : 14
+    Sigma                         : 0.150000
+    Forecast Horizon              : 30 days
+    Init Train Days               : 90
+    Step Days                     : 7
+    Total Folds                   : 75
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 388.8037
+    MAE                   : 310.9029
+    MAPE (%)              : 7.836
+    R²                    : 0.722723
+    Median AE             : 277.3483
+    Max AE                : 2213.6412
+    RMSLE                 : 0.094977
+    Theil's U             : 2.210076
+    N_samples             : 2250
+    Mean Actual           : 4079.7878
+    Mean Predicted        : 4165.754
+    Std Actual            : 738.3688
+    Std Predicted         : 699.1456
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 388.8037 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 310.9029 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 7.836%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.722723
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 2.210076
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+         fold     lag   sigma     rmse      mae    mape
+count 75.0000 75.0000 75.0000  75.0000  75.0000 75.0000
+mean  38.0000 14.0000  0.1556 356.3216 310.9024  7.8359
+std   21.7945  0.0000  0.0152 156.6203 148.7855  3.8419
+min    1.0000 14.0000  0.1500 101.3600  77.5200  1.9400
+25%   19.5000 14.0000  0.1500 243.5400 200.0000  4.7250
+50%   38.0000 14.0000  0.1500 331.6500 301.5800  7.2600
+75%   56.5000 14.0000  0.1500 462.8900 404.6650 10.6650
+max   75.0000 14.0000  0.1966 785.4000 710.9200 17.9300
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean RMSE                     : 356.32
+    Mean MAE                      : 310.90
+    Mean MAPE                     : 7.84%
+    Best MAPE                     : 1.94%
+    Worst MAPE                    : 17.93%
+
+========================================================================
+  END OF REPORT
+========================================================================

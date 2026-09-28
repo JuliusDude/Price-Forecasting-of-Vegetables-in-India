@@ -1,9 +1,0 @@
-National Training Summary — 2026-05-22 14:57:30.908829
-============================================================
-
-potato       arima        SUCCESS    52.6s
-onion        arima        SUCCESS    67.3s
-tomato       arima        SUCCESS    49.8s
-brinjal      arima        SUCCESS    48.9s
-
-Total: 4 succeeded, 0 failed, 0 skipped

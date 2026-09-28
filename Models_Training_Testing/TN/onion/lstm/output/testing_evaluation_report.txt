@@ -1,0 +1,68 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : LSTM (Long Short-Term Memory)
+  Dataset     : TN Onion Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-08-06 03:01:30
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Sequence Length               : 30
+    Forecast Horizon              : 30 days
+    Init Train Days               : 90
+    Step Days                     : 7
+    Total Folds                   : 79
+    OOS Folds                     : 15
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 238.8739
+    MAE                   : 212.2858
+    MAPE (%)              : 7.6194
+    R²                    : 0.557291
+    Median AE             : 205.6172
+    Max AE                : 570.3004
+    RMSLE                 : 0.082508
+    Theil's U             : 4.445058
+    N_samples             : 450
+    Mean Actual           : 2852.6598
+    Mean Predicted        : 3013.5266
+    Std Actual            : 359.0125
+    Std Predicted         : 276.1977
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 238.8739 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 212.2858 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 7.6194%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.557291
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 4.445058
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+         fold     rmse      mae    mape
+count 15.0000  15.0000  15.0000 15.0000
+mean  72.0000 230.5013 212.2867  7.6207
+std    4.4721  64.8831  64.0926  2.0970
+min   65.0000 103.5900  86.3900  2.5900
+25%   68.5000 200.4100 186.8950  6.4950
+50%   72.0000 225.9200 206.6300  7.9800
+75%   75.5000 254.0300 231.9550  8.8400
+max   79.0000 390.3500 367.2500 10.3100
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean OOS RMSE                 : 230.50
+    Mean OOS MAE                  : 212.29
+    Mean OOS MAPE                 : 7.62%
+
+========================================================================
+  END OF REPORT
+========================================================================

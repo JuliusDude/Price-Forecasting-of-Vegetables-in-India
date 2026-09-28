@@ -1,0 +1,68 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : LSTM (Long Short-Term Memory)
+  Dataset     : National Brinjal Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-08-06 03:01:00
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Sequence Length               : 30
+    Forecast Horizon              : 30 days
+    Init Train Days               : 90
+    Step Days                     : 7
+    Total Folds                   : 261
+    OOS Folds                     : 51
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 453.8816
+    MAE                   : 345.1796
+    MAPE (%)              : 12.7909
+    R²                    : 0.50563
+    Median AE             : 264.484
+    Max AE                : 1585.8759
+    RMSLE                 : 0.163179
+    Theil's U             : 1.170628
+    N_samples             : 1530
+    Mean Actual           : 2667.6756
+    Mean Predicted        : 2592.5142
+    Std Actual            : 645.5303
+    Std Predicted         : 378.456
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 453.8816 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 345.1796 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 12.7909%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.50563
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 1.170628
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+          fold      rmse       mae    mape
+count  51.0000   51.0000   51.0000 51.0000
+mean  236.0000  414.5194  345.1790 12.7910
+std    14.8661  186.7232  179.6196  4.9692
+min   211.0000  161.0300  134.0900  6.5100
+25%   223.5000  289.4000  221.8250 10.0100
+50%   236.0000  375.8800  320.6900 11.8000
+75%   248.5000  477.7550  396.7750 13.4300
+max   261.0000 1116.5000 1041.6200 29.5100
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean OOS RMSE                 : 414.52
+    Mean OOS MAE                  : 345.18
+    Mean OOS MAPE                 : 12.79%
+
+========================================================================
+  END OF REPORT
+========================================================================

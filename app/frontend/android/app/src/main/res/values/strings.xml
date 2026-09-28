@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">AgriForecast</string>
-    <string name="title_activity_main">AgriForecast</string>
-    <string name="package_name">com.agriforecast.app</string>
-    <string name="custom_url_scheme">com.agriforecast.app</string>
-</resources>

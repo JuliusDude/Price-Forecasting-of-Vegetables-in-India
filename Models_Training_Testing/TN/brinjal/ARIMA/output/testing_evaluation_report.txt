@@ -1,0 +1,69 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : ARIMA(0, 1, 3)
+  Dataset     : TN Brinjal Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-08-06 02:46:26
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Order (p,d,q)                 : (0, 1, 3)
+    Forecast Horizon              : 30 days
+    Init Train Days               : 180
+    Step Days                     : 14
+    Total Folds                   : 33
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 695.4049
+    MAE                   : 504.4358
+    MAPE (%)              : 12.9078
+    R²                    : 0.349025
+    Median AE             : 362.829
+    Max AE                : 2788.9679
+    RMSLE                 : 0.166771
+    Theil's U             : 3.548584
+    N_samples             : 990
+    Mean Actual           : 3934.13
+    Mean Predicted        : 3956.8678
+    Std Actual            : 861.8975
+    Std Predicted         : 844.213
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 695.4049 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 504.4358 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 12.9078%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.349025
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 3.548584
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+         fold      rmse       mae    mape
+count 33.0000   33.0000   33.0000 33.0000
+mean  17.0000  607.6218  504.4358 12.9067
+std    9.6695  343.4504  281.2669  6.8771
+min    1.0000  160.8300  132.1600  3.2800
+25%    9.0000  374.9700  279.0200  9.0400
+50%   17.0000  515.1900  451.3300 12.0200
+75%   25.0000  766.7800  702.1000 15.3900
+max   33.0000 1529.8800 1191.0500 31.3000
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean RMSE                     : 607.62
+    Mean MAE                      : 504.44
+    Mean MAPE                     : 12.91%
+    Best MAPE                     : 3.28%
+    Worst MAPE                    : 31.30%
+
+========================================================================
+  END OF REPORT
+========================================================================

@@ -1,0 +1,14 @@
+GRNN Model Summary — National Onion Price Forecasting
+==================================================
+
+Lag (input window)  : 14 days
+Optimal sigma (bandwidth): 0.150000
+Training samples    : 1542
+
+Training Metrics
+  RMSE : 169.33 Rs/Quintal
+  MAE  : 122.94 Rs/Quintal
+  MAPE : 7.44%
+
+Data period: 2021-01-01 -> 2026-04-30
+Total observations: 1946

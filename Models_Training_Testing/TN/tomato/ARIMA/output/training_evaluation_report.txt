@@ -1,0 +1,55 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : ARIMA(2, 1, 7)
+  Dataset     : TN Tomato Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-08-06 02:51:37
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Order (p,d,q)                 : (2, 1, 7)
+    AIC                           : 11980.32
+    BIC                           : 12028.39
+    Train Fraction                : 0.8
+    P Range                       : [0, 1, 2, 3, 4, 5, 6, 7]
+    Q Range                       : [0, 1, 2, 3, 4, 5, 6, 7]
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 204.3678
+    MAE                   : 84.4158
+    MAPE (%)              : 3.1439
+    R²                    : 0.967497
+    Median AE             : 26.2756
+    Max AE                : 2150.0
+    RMSLE                 : nan
+    Theil's U             : 0.963959
+    N_samples             : 730
+    Mean Actual           : 2352.5878
+    Mean Predicted        : 2348.8722
+    Std Actual            : 1133.5798
+    Std Predicted         : 1144.8705
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 204.3678 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 84.4158 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 3.1439%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.967497
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 0.963959
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Data Period                   : 2023-10-31 to 2026-04-30
+    Total Observations            : 913
+
+========================================================================
+  END OF REPORT
+========================================================================

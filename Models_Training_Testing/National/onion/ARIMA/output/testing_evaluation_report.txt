@@ -1,0 +1,69 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : ARIMA(2, 1, 3)
+  Dataset     : National Onion Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-08-06 02:51:51
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Order (p,d,q)                 : (2, 1, 3)
+    Forecast Horizon              : 30 days
+    Init Train Days               : 180
+    Step Days                     : 14
+    Total Folds                   : 124
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 361.761
+    MAE                   : 223.2077
+    MAPE (%)              : 12.98
+    R²                    : 0.780259
+    Median AE             : 125.0962
+    Max AE                : 2254.9473
+    RMSLE                 : 0.181084
+    Theil's U             : 2.375058
+    N_samples             : 3720
+    Mean Actual           : 1678.349
+    Mean Predicted        : 1677.6436
+    Std Actual            : 771.732
+    Std Predicted         : 764.81
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 361.761 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 223.2077 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 12.98%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.780259
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 2.375058
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+          fold      rmse       mae     mape
+count 124.0000  124.0000  124.0000 124.0000
+mean   62.5000  267.1053  223.2077  12.9799
+std    35.9398  244.9681  217.1137   9.6925
+min     1.0000   48.1900   33.9900   1.8600
+25%    31.7500  111.5975   84.6475   6.2025
+50%    62.5000  194.5000  153.4550  10.1500
+75%    93.2500  299.5625  248.2375  17.0525
+max   124.0000 1308.8200 1239.9300  56.2400
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean RMSE                     : 267.11
+    Mean MAE                      : 223.21
+    Mean MAPE                     : 12.98%
+    Best MAPE                     : 1.86%
+    Worst MAPE                    : 56.24%
+
+========================================================================
+  END OF REPORT
+========================================================================

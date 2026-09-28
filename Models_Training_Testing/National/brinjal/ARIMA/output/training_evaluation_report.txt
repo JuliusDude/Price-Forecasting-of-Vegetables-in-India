@@ -1,0 +1,55 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : ARIMA(0, 1, 3)
+  Dataset     : National Brinjal Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-08-06 02:46:12
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Order (p,d,q)                 : (0, 1, 3)
+    AIC                           : 28619.16
+    BIC                           : 28641.44
+    Train Fraction                : 0.8
+    P Range                       : [0, 1, 2, 3]
+    Q Range                       : [0, 1, 2, 3]
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 398.9741
+    MAE                   : 247.7214
+    MAPE (%)              : 10.6549
+    R²                    : 0.685929
+    Median AE             : 133.6788
+    Max AE                : 2619.1379
+    RMSLE                 : nan
+    Theil's U             : 0.816679
+    N_samples             : 1556
+    Mean Actual           : 2276.6863
+    Mean Predicted        : 2275.2927
+    Std Actual            : 711.919
+    Std Predicted         : 629.1718
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 398.9741 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 247.7214 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 10.6549%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.685929
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 0.816679
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Data Period                   : 2021-01-01 to 2026-04-30
+    Total Observations            : 1946
+
+========================================================================
+  END OF REPORT
+========================================================================

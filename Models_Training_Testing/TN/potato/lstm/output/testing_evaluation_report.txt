@@ -1,0 +1,68 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : LSTM (Long Short-Term Memory)
+  Dataset     : TN Potato Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-08-06 03:02:48
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Sequence Length               : 30
+    Forecast Horizon              : 30 days
+    Init Train Days               : 90
+    Step Days                     : 7
+    Total Folds                   : 81
+    OOS Folds                     : 16
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 335.9981
+    MAE                   : 280.7724
+    MAPE (%)              : 9.1986
+    R²                    : -0.034666
+    Median AE             : 268.725
+    Max AE                : 685.0851
+    RMSLE                 : 0.104361
+    Theil's U             : 3.901347
+    N_samples             : 480
+    Mean Actual           : 3241.8138
+    Mean Predicted        : 3507.6641
+    Std Actual            : 330.3215
+    Std Predicted         : 197.3757
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 335.9981 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 280.7724 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 9.1986%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : -0.034666
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 3.901347
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+         fold     rmse      mae    mape
+count 16.0000  16.0000  16.0000 16.0000
+mean  73.5000 309.7306 280.7731  9.2000
+std    4.7610 134.5076 131.7848  4.7166
+min   66.0000  70.9000  57.6200  1.5600
+25%   69.7500 209.3750 167.1675  4.8600
+50%   73.5000 371.5550 343.9000 11.1100
+75%   77.2500 403.4425 380.9675 12.6175
+max   81.0000 437.9400 403.3900 14.1600
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean OOS RMSE                 : 309.73
+    Mean OOS MAE                  : 280.77
+    Mean OOS MAPE                 : 9.20%
+
+========================================================================
+  END OF REPORT
+========================================================================

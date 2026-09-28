@@ -27,3 +27,6 @@ node_modules/
 dist/
 .env
 .env.local
+
+# Deployment & App/Landing Page
+Deployment_Folder/

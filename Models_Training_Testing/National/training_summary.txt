@@ -1,0 +1,21 @@
+National Training Summary — 2026-08-05 21:24:14.115738
+============================================================
+
+potato       arima        SUCCESS    39.1s
+potato       xgboost      SUCCESS    62.4s
+potato       grnn         SUCCESS    41.2s
+potato       lstm         SUCCESS    19.4s
+onion        arima        SUCCESS    58.0s
+onion        xgboost      SUCCESS    57.9s
+onion        grnn         SUCCESS    40.5s
+onion        lstm         SUCCESS    22.4s
+tomato       arima        SUCCESS    45.5s
+tomato       xgboost      SUCCESS    75.3s
+tomato       grnn         SUCCESS    62.2s
+tomato       lstm         SUCCESS    85.6s
+brinjal      arima        SUCCESS    70.7s
+brinjal      xgboost      SUCCESS    105.8s
+brinjal      grnn         SUCCESS    71.6s
+brinjal      lstm         SUCCESS    59.8s
+
+Total: 16 succeeded, 0 failed, 0 skipped

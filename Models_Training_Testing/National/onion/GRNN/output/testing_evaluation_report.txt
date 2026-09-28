@@ -1,0 +1,70 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : GRNN (General Regression Neural Network)
+  Dataset     : National Onion Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-08-06 03:02:28
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Lag                           : 14
+    Sigma                         : 0.150000
+    Forecast Horizon              : 30 days
+    Init Train Days               : 90
+    Step Days                     : 7
+    Total Folds                   : 261
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 401.311
+    MAE                   : 260.9301
+    MAPE (%)              : 15.3909
+    R²                    : 0.719718
+    Median AE             : 167.4453
+    Max AE                : 2354.7658
+    RMSLE                 : 0.205111
+    Theil's U             : 2.585013
+    N_samples             : 7830
+    Mean Actual           : 1662.1517
+    Mean Predicted        : 1632.9631
+    Std Actual            : 758.0253
+    Std Predicted         : 700.0813
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 401.311 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 260.9301 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 15.3909%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.719718
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 2.585013
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+          fold      lag    sigma      rmse       mae     mape
+count 261.0000 261.0000 261.0000  261.0000  261.0000 261.0000
+mean  131.0000  14.0000   0.1500  301.6735  260.9302  15.3908
+std    75.4884   0.0000   0.0000  265.1659  240.9378  10.1865
+min     1.0000  14.0000   0.1500   63.2100   45.8300   3.0300
+25%    66.0000  14.0000   0.1500  140.2200  114.2900   7.9100
+50%   131.0000  14.0000   0.1500  211.3000  179.5300  12.7400
+75%   196.0000  14.0000   0.1500  352.7400  303.4000  20.3400
+max   261.0000  14.0000   0.1500 1621.2100 1555.3900  70.7300
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean RMSE                     : 301.67
+    Mean MAE                      : 260.93
+    Mean MAPE                     : 15.39%
+    Best MAPE                     : 3.03%
+    Worst MAPE                    : 70.73%
+
+========================================================================
+  END OF REPORT
+========================================================================

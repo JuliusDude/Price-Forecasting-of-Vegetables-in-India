@@ -1,0 +1,55 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : ARIMA(3, 1, 2)
+  Dataset     : National Tomato Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-08-06 02:54:38
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Order (p,d,q)                 : (3, 1, 2)
+    AIC                           : 26258.39
+    BIC                           : 26291.82
+    Train Fraction                : 0.8
+    P Range                       : [0, 1, 2, 3]
+    Q Range                       : [0, 1, 2, 3]
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 198.2362
+    MAE                   : 119.2303
+    MAPE (%)              : 6.8687
+    R²                    : 0.976033
+    Median AE             : 68.3638
+    Max AE                : 1568.1371
+    RMSLE                 : nan
+    Theil's U             : 0.97731
+    N_samples             : 1556
+    Mean Actual           : 1818.7273
+    Mean Predicted        : 1817.4809
+    Std Actual            : 1280.498
+    Std Predicted         : 1281.245
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 198.2362 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 119.2303 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 6.8687%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.976033
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 0.97731
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Data Period                   : 2021-01-01 to 2026-04-30
+    Total Observations            : 1946
+
+========================================================================
+  END OF REPORT
+========================================================================

@@ -1,0 +1,66 @@
+XGBoost Model Summary — TN Potato Price Forecasting
+====================================================
+
+Best hyperparameters:
+  n_estimators        : 300
+  max_depth           : 4
+  learning_rate       : 0.03
+
+Fixed params:
+  objective           : reg:squarederror
+  subsample           : 0.6
+  colsample_bytree    : 0.6
+  min_child_weight    : 10
+  gamma               : 1.0
+  reg_alpha           : 2.0
+  reg_lambda          : 10.0
+  random_state        : 42
+  n_jobs              : -1
+  verbosity           : 0
+
+Features (23):
+  lag_1
+  lag_2
+  lag_3
+  lag_5
+  lag_7
+  lag_14
+  lag_21
+  roll_mean_3
+  roll_std_3
+  roll_mean_7
+  roll_std_7
+  roll_mean_14
+  roll_std_14
+  roll_mean_21
+  roll_std_21
+  momentum_7
+  momentum_14
+  dayofweek
+  dayofmonth
+  month
+  quarter
+  arrivals_lag1
+  arrivals_lag7
+
+Training Metrics:
+  RMSE : 87.99
+  MAE  : 47.72
+  MAPE : 1.07%
+
+Test (held-out) Metrics:
+  RMSE : 360.31
+  MAE  : 289.86
+  MAPE : 9.75%
+
+Top Feature Importances (gain):
+  lag_1                   5434214.0
+  roll_mean_7             4594800.5
+  roll_mean_14            4196519.0
+  lag_3                   2925607.2
+  roll_mean_3             1829443.8
+  lag_7                   1330368.1
+  lag_5                   1017291.4
+  lag_2                   840413.1
+  roll_mean_21            436391.5
+  momentum_14             58288.1

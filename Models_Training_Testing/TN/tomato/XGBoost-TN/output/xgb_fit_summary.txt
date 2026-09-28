@@ -1,0 +1,66 @@
+XGBoost Model Summary — TN Tomato Price Forecasting
+====================================================
+
+Best hyperparameters:
+  n_estimators        : 300
+  max_depth           : 2
+  learning_rate       : 0.05
+
+Fixed params:
+  objective           : reg:squarederror
+  subsample           : 0.6
+  colsample_bytree    : 0.6
+  min_child_weight    : 10
+  gamma               : 1.0
+  reg_alpha           : 2.0
+  reg_lambda          : 10.0
+  random_state        : 42
+  n_jobs              : -1
+  verbosity           : 0
+
+Features (23):
+  lag_1
+  lag_2
+  lag_3
+  lag_5
+  lag_7
+  lag_14
+  lag_21
+  roll_mean_3
+  roll_std_3
+  roll_mean_7
+  roll_std_7
+  roll_mean_14
+  roll_std_14
+  roll_mean_21
+  roll_std_21
+  momentum_7
+  momentum_14
+  dayofweek
+  dayofmonth
+  month
+  quarter
+  arrivals_lag1
+  arrivals_lag7
+
+Training Metrics:
+  RMSE : 147.38
+  MAE  : 76.01
+  MAPE : 3.20%
+
+Test (held-out) Metrics:
+  RMSE : 199.26
+  MAE  : 143.12
+  MAPE : 4.59%
+
+Top Feature Importances (gain):
+  lag_3                   24502922.0
+  roll_mean_3             20865192.0
+  lag_1                   18444774.0
+  lag_2                   13129713.0
+  momentum_7              1196333.2
+  momentum_14             739299.7
+  lag_5                   532004.7
+  roll_mean_21            461613.0
+  roll_std_3              284570.6
+  roll_std_21             264514.6

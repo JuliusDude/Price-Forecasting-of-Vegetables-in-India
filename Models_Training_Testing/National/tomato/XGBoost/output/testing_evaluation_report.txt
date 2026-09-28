@@ -1,0 +1,69 @@
+========================================================================
+  TESTING EVALUATION REPORT
+========================================================================
+  Model       : XGBoost Regressor
+  Dataset     : National Tomato Price (AGMARKET)
+  Report Type : Testing
+  Generated   : 2026-08-06 03:10:39
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Model Params                  : {'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.05}
+    Forecast Horizon              : 30 days
+    Init Train Days               : 120
+    Step Days                     : 7
+    Total Folds                   : 257
+
+  TESTING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 911.9667
+    MAE                   : 525.3883
+    MAPE (%)              : 25.1541
+    R²                    : 0.446088
+    Median AE             : 282.1943
+    Max AE                : 6974.3598
+    RMSLE                 : 0.338989
+    Theil's U             : 3.109407
+    N_samples             : 7710
+    Mean Actual           : 1936.3417
+    Mean Predicted        : 1848.1009
+    Std Actual            : 1225.3453
+    Std Predicted         : 1072.3675
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 911.9667 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 525.3883 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 25.1541%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.446088
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 3.109407
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  FOLD-LEVEL SUMMARY (Walk-Forward Validation)
+------------------------------------------------------------------------
+          fold      rmse       mae     mape
+count 257.0000  257.0000  257.0000 257.0000
+mean  129.0000  611.1081  525.3883  25.1540
+std    74.3337  678.2480  605.5490  19.6770
+min     1.0000   41.0300   32.6300   3.4300
+25%    65.0000  218.0000  188.2000  12.9400
+50%   129.0000  413.1000  340.0100  19.5200
+75%   193.0000  724.8400  620.1100  30.8800
+max   257.0000 4840.7000 4350.4800 180.2000
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Mean RMSE                     : 611.11
+    Mean MAE                      : 525.39
+    Mean MAPE                     : 25.15%
+    Best MAPE                     : 3.43%
+    Worst MAPE                    : 180.20%
+
+========================================================================
+  END OF REPORT
+========================================================================

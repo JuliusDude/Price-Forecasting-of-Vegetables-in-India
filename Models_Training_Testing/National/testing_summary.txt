@@ -1,0 +1,21 @@
+National Testing Summary — 2026-08-05 22:08:06.721112
+============================================================
+
+potato       arima        SUCCESS    216.5s
+potato       xgboost      SUCCESS    178.3s
+potato       grnn         FAILED     122.2s
+potato       lstm         SUCCESS    54.5s
+onion        arima        SUCCESS    443.0s
+onion        xgboost      SUCCESS    187.8s
+onion        grnn         SUCCESS    281.2s
+onion        lstm         SUCCESS    30.1s
+tomato       arima        SUCCESS    206.6s
+tomato       xgboost      SUCCESS    190.1s
+tomato       grnn         FAILED     1.4s
+tomato       lstm         SUCCESS    33.5s
+brinjal      arima        SUCCESS    269.3s
+brinjal      xgboost      SUCCESS    161.4s
+brinjal      grnn         SUCCESS    224.2s
+brinjal      lstm         SUCCESS    27.1s
+
+Total: 14 succeeded, 2 failed, 0 skipped

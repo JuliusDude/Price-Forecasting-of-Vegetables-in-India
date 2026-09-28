@@ -1,0 +1,53 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : GRNN (General Regression Neural Network)
+  Dataset     : TN Brinjal Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-08-06 02:48:12
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Lag (input window)            : 14
+    Optimal sigma (bandwidth)     : 0.200000
+    Train Fraction                : 0.8
+    Training Patterns             : 500
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 339.8473
+    MAE                   : 262.611
+    MAPE (%)              : 6.2819
+    R²                    : 0.86828
+    Median AE             : 215.3802
+    Max AE                : 1247.1385
+    RMSLE                 : 0.07933
+    Theil's U             : 2.000953
+    N_samples             : 500
+    Mean Actual           : 4294.1681
+    Mean Predicted        : 4292.5177
+    Std Actual            : 936.3913
+    Std Predicted         : 782.6234
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 339.8473 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 262.611 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 6.2819%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.86828
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 2.000953
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Data Period                   : 2024-07-08 -> 2026-04-30
+    Total Observations            : 643
+
+========================================================================
+  END OF REPORT
+========================================================================

@@ -1,0 +1,62 @@
+{
+  "tn": {
+    "potato": {
+      "champion_model": "ARIMA",
+      "test_mape": 5.4552,
+      "test_rmse": 297.5077,
+      "test_r2": 0.676561,
+      "model_dir": "arima"
+    },
+    "onion": {
+      "champion_model": "ARIMA",
+      "test_mape": 7.2553,
+      "test_rmse": 501.3599,
+      "test_r2": 0.854854,
+      "model_dir": "ARIMA"
+    },
+    "tomato": {
+      "champion_model": "GRNN",
+      "test_mape": 26.4053,
+      "test_rmse": 1038.2063,
+      "test_r2": 0.249007,
+      "model_dir": "GRNN"
+    },
+    "brinjal": {
+      "champion_model": "ARIMA",
+      "test_mape": 12.9078,
+      "test_rmse": 695.4049,
+      "test_r2": 0.349025,
+      "model_dir": "ARIMA"
+    }
+  },
+  "national": {
+    "potato": {
+      "champion_model": "XGBoost",
+      "test_mape": 8.0934,
+      "test_rmse": 139.9641,
+      "test_r2": 0.885049,
+      "model_dir": "XGBoost"
+    },
+    "onion": {
+      "champion_model": "ARIMA",
+      "test_mape": 12.98,
+      "test_rmse": 361.761,
+      "test_r2": 0.780259,
+      "model_dir": "ARIMA"
+    },
+    "tomato": {
+      "champion_model": "GRNN",
+      "test_mape": 8.4266,
+      "test_rmse": 238.7011,
+      "test_r2": 0.447544,
+      "model_dir": "GRNN"
+    },
+    "brinjal": {
+      "champion_model": "lstm",
+      "test_mape": 12.7909,
+      "test_rmse": 453.8816,
+      "test_r2": 0.50563,
+      "model_dir": "lstm"
+    }
+  }
+}

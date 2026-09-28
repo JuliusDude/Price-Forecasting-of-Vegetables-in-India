@@ -1,0 +1,57 @@
+name: Weekly Retraining & Deployment Pipeline
+
+on:
+  schedule:
+    # Runs every Sunday at midnight UTC (00:00)
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+    # Allows manual trigger from GitHub UI
+
+jobs:
+  retrain-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas numpy scikit-learn xgboost matplotlib scipy requests fastapi uvicorn
+
+      - name: Step 1 - Daily Market Data Ingestion & Scrape
+        run: |
+          python Py-Data-scrapper/Data_organise.py
+
+      - name: Step 2 - Zero Data Leakage Audit
+        run: |
+          python AI-MAKE/data_leakage_audit.py
+
+      - name: Step 3 - Retrain TN Models
+        run: |
+          python AI-MAKE/TN/run_train.py
+
+      - name: Step 4 - Select Champion Models
+        run: |
+          python AI-MAKE/select_champion_models.py
+
+      - name: Step 5 - Generate 30-Day Forecasts & Sync DB
+        run: |
+          python AI-MAKE/generate_cached_predictions.py
+
+      - name: Step 6 - Upload Retrained Champions & DB Cache Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: crofu-retrained-models-and-db
+          path: |
+            AI-MAKE/champions.json
+            app/backend/data/crofu_forecasts.db
+            Model_Outputs/
+          retention-days: 30

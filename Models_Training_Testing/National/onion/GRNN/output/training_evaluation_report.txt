@@ -1,0 +1,53 @@
+========================================================================
+  TRAINING EVALUATION REPORT
+========================================================================
+  Model       : GRNN (General Regression Neural Network)
+  Dataset     : National Onion Price (AGMARKET)
+  Report Type : Training
+  Generated   : 2026-08-06 02:56:27
+========================================================================
+
+  HYPERPARAMETERS / CONFIGURATION
+------------------------------------------------------------------------
+    Lag (input window)            : 14
+    Optimal sigma (bandwidth)     : 0.150000
+    Train Fraction                : 0.8
+    Training Patterns             : 1542
+
+  TRAINING METRICS
+------------------------------------------------------------------------
+    RMSE                  : 169.3347
+    MAE                   : 122.9398
+    MAPE (%)              : 7.4444
+    R²                    : 0.955353
+    Median AE             : 90.2312
+    Max AE                : 980.6338
+    RMSLE                 : 0.0971
+    Theil's U             : 1.198985
+    N_samples             : 1542
+    Mean Actual           : 1791.3494
+    Mean Predicted        : 1789.6861
+    Std Actual            : 801.4011
+    Std Predicted         : 767.9439
+
+  METRIC INTERPRETATIONS
+------------------------------------------------------------------------
+    RMSE         : 169.3347 Rs/Quintal
+                   (Lower is better; penalises large errors heavily)
+    MAE          : 122.9398 Rs/Quintal
+                   (Average absolute deviation; easier to interpret)
+    MAPE         : 7.4444%
+                   (Scale-free; <10% excellent, 10-20% good, >20% poor)
+    R²           : 0.955353
+                   (>0.9 excellent, 0.7-0.9 good, <0.7 needs improvement)
+    Theil's U    : 1.198985
+                   (<1.0 = beats naïve forecast, >1.0 = worse than naïve)
+
+  ADDITIONAL INFORMATION
+------------------------------------------------------------------------
+    Data Period                   : 2021-01-01 -> 2026-04-30
+    Total Observations            : 1946
+
+========================================================================
+  END OF REPORT
+========================================================================
